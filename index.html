@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>고객 정보 입력 - 보험 설계 안내</title>
+  <style>
+    :root {
+      --bg-page: #f0f6fc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f7faff;
+      --primary: #1d6fe8;
+      --primary-dark: #1557ba;
+      --primary-light: #e8f1fe;
+      --accent: #0ea5a4;
+      --accent-light: #e6f7f6;
+      --text-main: #182230;
+      --text-sub: #4b5b70;
+      --text-muted: #7b8a9e;
+      --border: #d9e4f0;
+      --border-focus: #1d6fe8;
+      --danger: #d93848;
+      --danger-bg: #fff2f3;
+      --success: #0d8a6a;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-card: 0 10px 30px rgba(24, 58, 108, 0.08);
+      --shadow-btn: 0 6px 18px rgba(29, 111, 232, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #e7f1fd 0%, var(--bg-page) 280px, #f7faff 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1d6fe8 0%, #2589e8 65%, #16a394 100%);
+      color: #ffffff;
+      padding: 24px 20px 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .planner-box {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .planner-box strong {
+      font-weight: 700;
+    }
+
+    .form-body {
+      padding: 20px 18px 24px;
+    }
+
+    .notice-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      font-size: 13px;
+      color: #163a6b;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 7px;
+    }
+
+    .label .req {
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .label .note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .input, .select {
+      width: 100%;
+      height: 46px;
+      padding: 0 13px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(29, 111, 232, 0.14);
+    }
+
+    .input::placeholder {
+      color: #9aa8ba;
+      font-size: 13.5px;
+    }
+
+    .rrn-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .rrn-front {
+      flex: 0 0 44%;
+      text-align: center;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    .rrn-dash {
+      font-weight: 800;
+      color: var(--text-muted);
+      flex: 0 0 auto;
+    }
+
+    .rrn-back-group {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .rrn-back {
+      flex: 1 1 auto;
+      min-width: 0;
+      text-align: center;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .eye-toggle-btn {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 46px;
+      border: 1.5px solid var(--border);
+      border-left: none;
+      border-top-right-radius: var(--radius-sm);
+      border-bottom-right-radius: var(--radius-sm);
+      background: #f4f8fd;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .eye-toggle-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .eye-toggle-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--border-focus);
+    }
+
+    .privacy-note {
+      margin-top: 7px;
+      padding: 8px 11px;
+      background: var(--accent-light);
+      border: 1px solid #bfe8e5;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: #0b5c59;
+    }
+
+    .chip-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .chip-group.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chip-group.cols-5 {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .chip-btn {
+      height: 42px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .chip-btn:hover {
+      border-color: #9ec0f5;
+      background: var(--bg-subtle);
+    }
+
+    .chip-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(29, 111, 232, 0.22);
+    }
+
+    .addr-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .email-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .email-id {
+      flex: 1 1 44%;
+      min-width: 0;
+    }
+
+    .email-at {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .email-domain-wrap {
+      flex: 1 1 50%;
+      min-width: 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .unit-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .unit-input-wrap .input {
+      padding-right: 44px;
+    }
+
+    .unit-tag {
+      position: absolute;
+      right: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .field.invalid .input,
+    .field.invalid .select {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .field.invalid .error-msg {
+      display: block;
+    }
+
+    .btn-area {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      height: 46px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 27, 46, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 45px rgba(15, 27, 46, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+    }
+
+    .preview-box {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-main);
+      margin: 0 0 14px;
+      font-family: inherit;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(24, 34, 48, 0.94);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 400px) {
+      .chip-group.cols-5 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="badge">맞춤형 보험 설계 안내</div>
+        <h1>고객 정보 입력</h1>
+        <p>아래의 내용을 작성해 주세요. 개인정보 동의 및 고객입력을 위해서 필요한 정보 입니다. 작성후 보내주시면 개인정보동의를 위해서 인증번호를 보내드립니다. 미동의 하시면 정확한 설계를 할수가 없습니다.</p>
+        <div class="planner-box">
+          <span>담당 설계사: <strong>장석근</strong></span>
+          <span>연락처: <strong>010-3166-4270</strong></span>
+        </div>
+      </div>
+
+      <form id="infoForm" class="form-body" novalidate>
+        <div class="notice-box">
+          작성 완료 후 <strong>설계사에게 문자 보내기</strong>를 누르시면 문자 작성 화면으로 연결되며, 발송 후 인증번호 안내가 진행됩니다.
+        </div>
+
+        <!-- 1. 성명 -->
+        <div class="field" data-field="name">
+          <label class="label" for="name">■성명 <span class="req">*</span></label>
+          <input id="name" name="name" type="text" class="input" placeholder="성명을 입력해 주세요" autocomplete="name" />
+          <div class="error-msg">성명을 입력해 주세요.</div>
+        </div>
+
+        <!-- 2. 주민등록번호 -->
+        <div class="field" data-field="rrn">
+          <label class="label" for="rrnFront">■주민등록번호 <span class="req">*</span></label>
+          <div class="rrn-wrap">
+            <input
+              id="rrnFront"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              class="input rrn-front"
+              placeholder="앞 6자리"
+              aria-label="주민등록번호 앞 6자리"
+            />
+            <span class="rrn-dash">-</span>
+            <div class="rrn-back-group">
+              <input
+                id="rrnBack"
+                type="password"
+                inputmode="numeric"
+                maxlength="7"
+                class="input rrn-back"
+                placeholder="뒤 7자리"
+                aria-label="주민등록번호 뒤 7자리"
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                id="toggleRrnBtn"
+                class="eye-toggle-btn"
+                aria-label="주민등록번호 뒤 7자리 보기 또는 숨기기"
+                aria-pressed="false"
+                title="보기 / 숨기기"
+              >
+                <!-- 눈 감김 아이콘 (기본: 숨김 상태) -->
+                <svg id="eyeClosedIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+                <!-- 눈 열림 아이콘 (표시 상태) -->
+                <svg id="eyeOpenIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="privacy-note">
+            입력하신 정보는 별도 서버에 저장되지 않으며, 고객님의 휴대폰 문자 앱을 통해 담당 설계사에게 직접 발송됩니다. (우측 눈 버튼으로 뒷자리 확인 가능)
+          </div>
+          <div class="error-msg" id="rrnError">주민등록번호 앞 6자리와 뒤 7자리를 정확히 입력해 주세요.</div>
+        </div>
+
+        <!-- 3. 휴대폰번호 -->
+        <div class="field" data-field="phone">
+          <label class="label" for="phone">■휴대폰번호 <span class="req">*</span></label>
+          <input
+            id="phone"
+            type="tel"
+            inputmode="numeric"
+            maxlength="13"
+            class="input"
+            placeholder="010-0000-0000"
+            autocomplete="tel"
+          />
+          <div class="error-msg">휴대폰번호를 정확히 입력해 주세요.</div>
+        </div>
+
+        <!-- 4. 통신사 -->
+        <div class="field" data-field="carrier">
+          <label class="label">■통신사 <span class="req">*</span></label>
+          <div class="chip-group" id="carrierGroup">
+            <button type="button" class="chip-btn" data-value="SKT">SKT</button>
+            <button type="button" class="chip-btn" data-value="KT">KT</button>
+            <button type="button" class="chip-btn" data-value="LGU+">LGU+</button>
+            <button type="button" class="chip-btn" data-value="SKT 알뜰폰">SKT 알뜰폰</button>
+            <button type="button" class="chip-btn" data-value="KT 알뜰폰">KT 알뜰폰</button>
+            <button type="button" class="chip-btn" data-value="LGU+ 알뜰폰">LGU+ 알뜰폰</button>
+          </div>
+          <input type="hidden" id="carrier" />
+          <div class="error-msg">통신사를 선택해 주세요.</div>
+        </div>
+
+        <!-- 5. 휴대폰 본인명의 여부 -->
+        <div class="field" data-field="ownPhone">
+          <label class="label">■휴대폰 본인명의 여부 <span class="req">*</span></label>
+          <div class="chip-group cols-2" id="ownPhoneGroup">
+            <button type="button" class="chip-btn" data-value="본인명의">본인명의</button>
+            <button type="button" class="chip-btn" data-value="타인명의(가족 등)">타인명의(가족 등)</button>
+          </div>
+          <input type="hidden" id="ownPhone" />
+          <div class="error-msg">휴대폰 본인명의 여부를 선택해 주세요.</div>
+        </div>
+
+        <!-- 6. 주소 -->
+        <div class="field" data-field="address">
+          <label class="label" for="addressBase">■주소 <span class="req">*</span></label>
+          <div class="addr-stack">
+            <input
+              id="addressBase"
+              type="text"
+              class="input"
+              placeholder="도로명 또는 지번 주소를 직접 입력해 주세요"
+              autocomplete="street-address"
+            />
+            <input
+              id="addressDetail"
+              type="text"
+              class="input"
+              placeholder="상세주소 입력 (예: 101동 1002호, 건물명)"
+            />
+          </div>
+          <div class="error-msg">주소를 입력해 주세요.</div>
+        </div>
+
+        <!-- 7. 이메일 -->
+        <div class="field" data-field="email">
+          <label class="label" for="emailId">■이메일</label>
+          <div class="email-row">
+            <input id="emailId" type="text" class="input email-id" placeholder="이메일 아이디" autocomplete="email" />
+            <span class="email-at">@</span>
+            <div class="email-domain-wrap">
+              <select id="emailDomainSelect" class="select" aria-label="이메일 도메인 선택">
+                <option value="">선택</option>
+                <option value="naver.com">naver.com</option>
+                <option value="gmail.com">gmail.com</option>
+                <option value="daum.net">daum.net</option>
+                <option value="hanmail.net">hanmail.net</option>
+                <option value="kakao.com">kakao.com</option>
+                <option value="nate.com">nate.com</option>
+                <option value="custom">직접입력</option>
+              </select>
+            </div>
+          </div>
+          <input
+            id="emailDomainCustom"
+            type="text"
+            class="input"
+            placeholder="도메인 직접 입력 (예: company.co.kr)"
+            style="display:none; margin-top:8px;"
+          />
+          <div class="error-msg">올바른 이메일 형식을 입력해 주세요.</div>
+        </div>
+
+        <!-- 8. 직업(하시는일) -->
+        <div class="field" data-field="job">
+          <label class="label" for="job">■직업(하시는일) <span class="req">*</span></label>
+          <input id="job" type="text" class="input" placeholder="예: 사무직, 자영업, 주부, 운전직, 현장직 등" />
+          <div class="error-msg">직업(하시는일)을 입력해 주세요.</div>
+        </div>
+
+        <!-- 8-1. 키 (cm) / 체중 (kg) -->
+        <div class="field" data-field="bodySpec">
+          <div class="two-col">
+            <div>
+              <label class="label" for="heightCm">■키 (cm)</label>
+              <div class="unit-input-wrap">
+                <input
+                  id="heightCm"
+                  type="text"
+                  inputmode="decimal"
+                  maxlength="6"
+                  class="input"
+                  placeholder="예: 170"
+                />
+                <span class="unit-tag">cm</span>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="weightKg">■체중 (kg)</label>
+              <div class="unit-input-wrap">
+                <input
+                  id="weightKg"
+                  type="text"
+                  inputmode="decimal"
+                  maxlength="6"
+                  class="input"
+                  placeholder="예: 65"
+                />
+                <span class="unit-tag">kg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. 은행명 -->
+        <div class="field" data-field="bank">
+          <label class="label" for="bankSelect">■은행명</label>
+          <select id="bankSelect" class="select">
+            <option value="">은행을 선택해 주세요</option>
+            <option value="KB국민은행">KB국민은행</option>
+            <option value="신한은행">신한은행</option>
+            <option value="우리은행">우리은행</option>
+            <option value="하나은행">하나은행</option>
+            <option value="NH농협은행">NH농협은행</option>
+            <option value="IBK기업은행">IBK기업은행</option>
+            <option value="카카오뱅크">카카오뱅크</option>
+            <option value="토스뱅크">토스뱅크</option>
+            <option value="케이뱅크">케이뱅크</option>
+            <option value="SC제일은행">SC제일은행</option>
+            <option value="새마을금고">새마을금고</option>
+            <option value="신협">신협</option>
+            <option value="우체국">우체국</option>
+            <option value="iM뱅크(대구)">iM뱅크(대구)</option>
+            <option value="부산은행">부산은행</option>
+            <option value="경남은행">경남은행</option>
+            <option value="광주은행">광주은행</option>
+            <option value="전북은행">전북은행</option>
+            <option value="수협">수협</option>
+            <option value="custom">직접입력</option>
+          </select>
+          <input
+            id="bankCustom"
+            type="text"
+            class="input"
+            placeholder="은행명을 직접 입력해 주세요"
+            style="display:none; margin-top:8px;"
+          />
+        </div>
+
+        <!-- 10. 계좌번호 -->
+        <div class="field" data-field="account">
+          <label class="label" for="account">■계좌번호</label>
+          <input
+            id="account"
+            type="text"
+            inputmode="numeric"
+            class="input"
+            placeholder="숫자 또는 하이픈(-) 포함 입력"
+          />
+        </div>
+
+        <!-- 11. 보험료 희망이체일 -->
+        <div class="field" data-field="payDay">
+          <label class="label">■보험료 희망이체일 <span class="note">(보험사별 상이)</span></label>
+          <div class="chip-group cols-5" id="payDayGroup">
+            <button type="button" class="chip-btn" data-value="5일">5일</button>
+            <button type="button" class="chip-btn" data-value="10일">10일</button>
+            <button type="button" class="chip-btn" data-value="15일">15일</button>
+            <button type="button" class="chip-btn" data-value="20일">20일</button>
+            <button type="button" class="chip-btn" data-value="25일">25일</button>
+          </div>
+          <input type="hidden" id="payDay" />
+        </div>
+
+        <div class="btn-area">
+          <button type="button" id="sendSmsBtn" class="btn-primary">
+            작성 완료 및 설계사(장석근)에게 문자 보내기
+          </button>
+          <button type="button" id="previewBtn" class="btn-secondary">
+            작성 내용 미리보기 및 전체 복사
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 미리보기 및 복사 모달 -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">문자 전송 내용 확인</h2>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre id="previewText" class="preview-box"></pre>
+        <div class="modal-actions">
+          <button type="button" id="copyTextBtn" class="btn-secondary">전체 내용 복사</button>
+          <button type="button" id="modalSmsBtn" class="btn-primary" style="height:46px; font-size:14px;">문자 앱 열기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PLANNER_PHONE = "01031664270";
+
+      const nameEl = document.getElementById("name");
+      const rrnFrontEl = document.getElementById("rrnFront");
+      const rrnBackEl = document.getElementById("rrnBack");
+      const rrnErrorEl = document.getElementById("rrnError");
+      const toggleRrnBtn = document.getElementById("toggleRrnBtn");
+      const eyeClosedIcon = document.getElementById("eyeClosedIcon");
+      const eyeOpenIcon = document.getElementById("eyeOpenIcon");
+
+      const phoneEl = document.getElementById("phone");
+      const carrierEl = document.getElementById("carrier");
+      const ownPhoneEl = document.getElementById("ownPhone");
+      const addressBaseEl = document.getElementById("addressBase");
+      const addressDetailEl = document.getElementById("addressDetail");
+      const emailIdEl = document.getElementById("emailId");
+      const emailDomainSelectEl = document.getElementById("emailDomainSelect");
+      const emailDomainCustomEl = document.getElementById("emailDomainCustom");
+      const jobEl = document.getElementById("job");
+      const heightCmEl = document.getElementById("heightCm");
+      const weightKgEl = document.getElementById("weightKg");
+      const bankSelectEl = document.getElementById("bankSelect");
+      const bankCustomEl = document.getElementById("bankCustom");
+      const accountEl = document.getElementById("account");
+      const payDayEl = document.getElementById("payDay");
+
+      const sendSmsBtn = document.getElementById("sendSmsBtn");
+      const previewBtn = document.getElementById("previewBtn");
+      const previewModal = document.getElementById("previewModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const previewTextEl = document.getElementById("previewText");
+      const copyTextBtn = document.getElementById("copyTextBtn");
+      const modalSmsBtn = document.getElementById("modalSmsBtn");
+      const toastEl = document.getElementById("toast");
+
+      let isRrnVisible = false;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2200);
+      }
+
+      function setFieldInvalid(fieldKey, invalid, customMsg) {
+        const fieldBox = document.querySelector('.field[data-field="' + fieldKey + '"]');
+        if (!fieldBox) return;
+        if (invalid) {
+          fieldBox.classList.add("invalid");
+          if (customMsg && fieldKey === "rrn") {
+            rrnErrorEl.textContent = customMsg;
+          }
+        } else {
+          fieldBox.classList.remove("invalid");
+          if (fieldKey === "rrn") {
+            rrnErrorEl.textContent = "주민등록번호 앞 6자리와 뒤 7자리를 정확히 입력해 주세요.";
+          }
+        }
+      }
+
+      // 주민등록번호 뒤 7자리 보기/숨김 토글
+      toggleRrnBtn.addEventListener("click", function () {
+        isRrnVisible = !isRrnVisible;
+        rrnBackEl.type = isRrnVisible ? "text" : "password";
+        toggleRrnBtn.setAttribute("aria-pressed", String(isRrnVisible));
+        toggleRrnBtn.classList.toggle("active", isRrnVisible);
+        eyeClosedIcon.style.display = isRrnVisible ? "none" : "block";
+        eyeOpenIcon.style.display = isRrnVisible ? "block" : "none";
+        rrnBackEl.focus();
+      });
+
+      // 주민등록번호 앞자리 입력 및 자동 이동
+      rrnFrontEl.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 6);
+        setFieldInvalid("rrn", false);
+        if (this.value.length === 6) {
+          rrnBackEl.focus();
+        }
+      });
+
+      // 주민등록번호 뒷자리 입력
+      rrnBackEl.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 7);
+        setFieldInvalid("rrn", false);
+      });
+
+      // 휴대폰번호 자동 하이픈
+      phoneEl.addEventListener("input", function () {
+        const digits = this.value.replace(/[^0-9]/g, "").slice(0, 11);
+        let formatted = digits;
+        if (digits.length > 3 && digits.length <= 7) {
+          formatted = digits.slice(0, 3) + "-" + digits.slice(3);
+        } else if (digits.length > 7) {
+          if (digits.startsWith("02")) {
+            formatted = digits.slice(0, 2) + "-" + digits.slice(2, 6) + "-" + digits.slice(6);
+          } else {
+            formatted = digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7);
+          }
+        }
+        this.value = formatted;
+        setFieldInvalid("phone", false);
+      });
+
+      // 키 / 체중 숫자 및 소수점 입력 제한
+      function sanitizeDecimalInput(el) {
+        el.value = el.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
+      }
+      heightCmEl.addEventListener("input", function () {
+        sanitizeDecimalInput(this);
+      });
+      weightKgEl.addEventListener("input", function () {
+        sanitizeDecimalInput(this);
+      });
+
+      // 칩 버튼 그룹 선택 로직
+      function setupChipGroup(groupId, hiddenInputId, fieldKey) {
+        const group = document.getElementById(groupId);
+        const hiddenInput = document.getElementById(hiddenInputId);
+        const buttons = group.querySelectorAll(".chip-btn");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const val = this.getAttribute("data-value");
+            const alreadySelected = hiddenInput.value === val && fieldKey !== "carrier" && fieldKey !== "ownPhone";
+            buttons.forEach((b) => b.classList.remove("selected"));
+            if (alreadySelected) {
+              hiddenInput.value = "";
+            } else {
+              this.classList.add("selected");
+              hiddenInput.value = val;
+            }
+            if (fieldKey) {
+              setFieldInvalid(fieldKey, false);
+            }
+          });
+        });
+      }
+
+      setupChipGroup("carrierGroup", "carrier", "carrier");
+      setupChipGroup("ownPhoneGroup", "ownPhone", "ownPhone");
+      setupChipGroup("payDayGroup", "payDay", null);
+
+      // 이메일 도메인 직접입력 토글
+      emailDomainSelectEl.addEventListener("change", function () {
+        if (this.value === "custom") {
+          emailDomainCustomEl.style.display = "block";
+          emailDomainCustomEl.focus();
+        } else {
+          emailDomainCustomEl.style.display = "none";
+          emailDomainCustomEl.value = "";
+        }
+        setFieldInvalid("email", false);
+      });
+
+      emailIdEl.addEventListener("input", () => setFieldInvalid("email", false));
+      emailDomainCustomEl.addEventListener("input", () => setFieldInvalid("email", false));
+
+      // 은행 직접입력 토글
+      bankSelectEl.addEventListener("change", function () {
+        if (this.value === "custom") {
+          bankCustomEl.style.display = "block";
+          bankCustomEl.focus();
+        } else {
+          bankCustomEl.style.display = "none";
+          bankCustomEl.value = "";
+        }
+      });
+
+      // 계좌번호 숫자/하이픈 정리
+      accountEl.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9-]/g, "");
+      });
+
+      nameEl.addEventListener("input", () => setFieldInvalid("name", false));
+      addressBaseEl.addEventListener("input", () => setFieldInvalid("address", false));
+      jobEl.addEventListener("input", () => setFieldInvalid("job", false));
+
+      function getEmailValue() {
+        const id = emailIdEl.value.trim();
+        const domain = emailDomainSelectEl.value === "custom"
+          ? emailDomainCustomEl.value.trim()
+          : emailDomainSelectEl.value.trim();
+        if (!id && !domain) return "";
+        if (!id || !domain) return "__INVALID__";
+        return id + "@" + domain;
+      }
+
+      function getBankValue() {
+        if (bankSelectEl.value === "custom") {
+          return bankCustomEl.value.trim();
+        }
+        return bankSelectEl.value.trim();
+      }
+
+      function getAddressValue() {
+        const base = addressBaseEl.value.trim();
+        const detail = addressDetailEl.value.trim();
+        return [base, detail].filter(Boolean).join(" ");
+      }
+
+      function validateForm(showAlerts) {
+        let firstInvalidEl = null;
+        let isValid = true;
+
+        const nameVal = nameEl.value.trim();
+        if (!nameVal) {
+          setFieldInvalid("name", true);
+          if (!firstInvalidEl) firstInvalidEl = nameEl;
+          isValid = false;
+        }
+
+        const rrnFront = rrnFrontEl.value.trim();
+        const rrnBack = rrnBackEl.value.trim();
+        if (rrnFront.length !== 6 || rrnBack.length !== 7) {
+          setFieldInvalid("rrn", true, "주민등록번호 앞 6자리와 뒤 7자리를 정확히 입력해 주세요.");
+          if (!firstInvalidEl) firstInvalidEl = rrnFront.length !== 6 ? rrnFrontEl : rrnBackEl;
+          isValid = false;
+        }
+
+        const phoneDigits = phoneEl.value.replace(/[^0-9]/g, "");
+        if (phoneDigits.length < 10 || phoneDigits.length > 11) {
+          setFieldInvalid("phone", true);
+          if (!firstInvalidEl) firstInvalidEl = phoneEl;
+          isValid = false;
+        }
+
+        if (!carrierEl.value) {
+          setFieldInvalid("carrier", true);
+          if (!firstInvalidEl) firstInvalidEl = document.getElementById("carrierGroup");
+          isValid = false;
+        }
+
+        if (!ownPhoneEl.value) {
+          setFieldInvalid("ownPhone", true);
+          if (!firstInvalidEl) firstInvalidEl = document.getElementById("ownPhoneGroup");
+          isValid = false;
+        }
+
+        if (!addressBaseEl.value.trim()) {
+          setFieldInvalid("address", true);
+          if (!firstInvalidEl) firstInvalidEl = addressBaseEl;
+          isValid = false;
+        }
+
+        const emailVal = getEmailValue();
+        if (emailVal === "__INVALID__" || (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal))) {
+          setFieldInvalid("email", true);
+          if (!firstInvalidEl) firstInvalidEl = emailIdEl;
+          isValid = false;
+        }
+
+        if (!jobEl.value.trim()) {
+          setFieldInvalid("job", true);
+          if (!firstInvalidEl) firstInvalidEl = jobEl;
+          isValid = false;
+        }
+
+        if (!isValid && showAlerts) {
+          showToast("필수 입력 항목을 확인해 주세요.");
+          if (firstInvalidEl && typeof firstInvalidEl.scrollIntoView === "function") {
+            firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (typeof firstInvalidEl.focus === "function") {
+              setTimeout(() => firstInvalidEl.focus(), 250);
+            }
+          }
+        }
+
+        return isValid;
+      }
+
+      function buildMessageText() {
+        const nameVal = nameEl.value.trim();
+        const rrnVal = (rrnFrontEl.value.trim() || rrnBackEl.value.trim())
+          ? rrnFrontEl.value.trim() + "-" + rrnBackEl.value.trim()
+          : "";
+        const phoneVal = phoneEl.value.trim();
+        const carrierVal = carrierEl.value;
+        const ownPhoneVal = ownPhoneEl.value;
+        const addrVal = getAddressValue();
+        const emailRaw = getEmailValue();
+        const emailVal = emailRaw === "__INVALID__" ? "" : emailRaw;
+        const jobVal = jobEl.value.trim();
+        const heightVal = heightCmEl.value.trim() ? heightCmEl.value.trim() + "cm" : "";
+        const weightVal = weightKgEl.value.trim() ? weightKgEl.value.trim() + "kg" : "";
+        const bankVal = getBankValue();
+        const accountVal = accountEl.value.trim();
+        const payDayVal = payDayEl.value;
+
+        return [
+          "[보험 설계 고객 정보 입력]",
+          "■성명 : " + nameVal,
+          "■주민등록번호 : " + rrnVal,
+          "■휴대폰번호 : " + phoneVal,
+          "■통신사 : " + carrierVal,
+          "■휴대폰 본인명의 여부 : " + ownPhoneVal,
+          "■주소 : " + addrVal,
+          "■이메일 : " + emailVal,
+          "■직업(하시는일) : " + jobVal,
+          "■키 (cm) : " + heightVal,
+          "■체중 (kg) : " + weightVal,
+          "■은행명 : " + bankVal,
+          "■계좌번호 : " + accountVal,
+          "■보험료 희망이체일(보험사별 상이) : " + payDayVal
+        ].join("
+");
+      }
+
+      function openSmsApp(text) {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        const sep = isIOS ? "&" : "?";
+        const smsUrl = "sms:" + PLANNER_PHONE + sep + "body=" + encodeURIComponent(text);
+        window.location.href = smsUrl;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(() => {
+            showToast("작성 내용이 복사되었습니다.");
+          }).catch(() => {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+          return Promise.resolve();
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("작성 내용이 복사되었습니다.");
+        } catch (err) {
+          showToast("내용을 길게 눌러 복사해 주세요.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      sendSmsBtn.addEventListener("click", function () {
+        if (!validateForm(true)) return;
+        const msg = buildMessageText();
+        openSmsApp(msg);
+      });
+
+      previewBtn.addEventListener("click", function () {
+        previewTextEl.textContent = buildMessageText();
+        previewModal.classList.add("open");
+      });
+
+      closeModalBtn.addEventListener("click", function () {
+        previewModal.classList.remove("open");
+      });
+
+      previewModal.addEventListener("click", function (e) {
+        if (e.target === previewModal) {
+          previewModal.classList.remove("open");
+        }
+      });
+
+      copyTextBtn.addEventListener("click", function () {
+        copyText(previewTextEl.textContent);
+      });
+
+      modalSmsBtn.addEventListener("click", function () {
+        if (!validateForm(true)) {
+          previewModal.classList.remove("open");
+          return;
+        }
+        openSmsApp(buildMessageText());
+      });
+    })();
+  </script>
+</body>
+</html>
