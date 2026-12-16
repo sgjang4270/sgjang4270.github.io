@@ -32,6 +32,7 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      font-style: normal;
     }
 
     html, body {
@@ -121,7 +122,32 @@
       padding: 12px 13px;
       font-size: 13px;
       color: #163a6b;
+      margin-bottom: 12px;
+    }
+
+    .required-guide-box {
+      background: #fff8eb;
+      border: 1.5px solid #f6c96b;
+      border-left: 4px solid #e69500;
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #4a3200;
       margin-bottom: 20px;
+      font-style: normal;
+    }
+
+    .required-guide-title {
+      font-weight: 800;
+      color: #8a5300;
+      margin-bottom: 4px;
+      font-size: 13.5px;
+    }
+
+    .required-star {
+      color: var(--danger);
+      font-weight: 800;
     }
 
     .field {
@@ -537,6 +563,11 @@
           작성 완료 후 <strong>설계사에게 문자 보내기</strong>를 누르시면 문자 작성 화면으로 연결되며, 발송 후 인증번호 안내가 진행됩니다.
         </div>
 
+        <div class="required-guide-box">
+          <div class="required-guide-title">📌 입력 전 확인해 주세요</div>
+          빨간 별표(<span class="required-star">*</span>)가 붙은 항목은 정확한 설계를 위해 반드시 입력하셔야 합니다. 나머지 항목은 아시는 부분만 편하게 적어주세요. (전부 입력 추천)
+        </div>
+
         <!-- 1. 성명 -->
         <div class="field" data-field="name">
           <label class="label" for="name">■성명 <span class="req">*</span></label>
@@ -577,14 +608,12 @@
                 aria-pressed="false"
                 title="보기 / 숨기기"
               >
-                <!-- 눈 감김 아이콘 (기본: 숨김 상태) -->
                 <svg id="eyeClosedIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
                   <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
                   <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
                   <line x1="1" y1="1" x2="23" y2="23"/>
                 </svg>
-                <!-- 눈 열림 아이콘 (표시 상태) -->
                 <svg id="eyeOpenIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
                   <circle cx="12" cy="12" r="3"/>
@@ -689,11 +718,11 @@
           <div class="error-msg">올바른 이메일 형식을 입력해 주세요.</div>
         </div>
 
-        <!-- 8. 직업(하시는일) -->
+        <!-- 8. 직업(하시는일을 구체적으로 입력) -->
         <div class="field" data-field="job">
-          <label class="label" for="job">■직업(하시는일) <span class="req">*</span></label>
+          <label class="label" for="job">■직업(하시는일을 구체적으로 입력) <span class="req">*</span></label>
           <input id="job" type="text" class="input" placeholder="예: 사무직, 자영업, 주부, 운전직, 현장직 등" />
-          <div class="error-msg">직업(하시는일)을 입력해 주세요.</div>
+          <div class="error-msg">직업(하시는일을 구체적으로 입력)을 입력해 주세요.</div>
         </div>
 
         <!-- 8-1. 키 (cm) / 체중 (kg) -->
@@ -885,7 +914,6 @@
         }
       }
 
-      // 주민등록번호 뒤 7자리 보기/숨김 토글
       toggleRrnBtn.addEventListener("click", function () {
         isRrnVisible = !isRrnVisible;
         rrnBackEl.type = isRrnVisible ? "text" : "password";
@@ -896,7 +924,6 @@
         rrnBackEl.focus();
       });
 
-      // 주민등록번호 앞자리 입력 및 자동 이동
       rrnFrontEl.addEventListener("input", function () {
         this.value = this.value.replace(/[^0-9]/g, "").slice(0, 6);
         setFieldInvalid("rrn", false);
@@ -905,13 +932,11 @@
         }
       });
 
-      // 주민등록번호 뒷자리 입력
       rrnBackEl.addEventListener("input", function () {
         this.value = this.value.replace(/[^0-9]/g, "").slice(0, 7);
         setFieldInvalid("rrn", false);
       });
 
-      // 휴대폰번호 자동 하이픈
       phoneEl.addEventListener("input", function () {
         const digits = this.value.replace(/[^0-9]/g, "").slice(0, 11);
         let formatted = digits;
@@ -928,7 +953,6 @@
         setFieldInvalid("phone", false);
       });
 
-      // 키 / 체중 숫자 및 소수점 입력 제한
       function sanitizeDecimalInput(el) {
         el.value = el.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
       }
@@ -939,7 +963,6 @@
         sanitizeDecimalInput(this);
       });
 
-      // 칩 버튼 그룹 선택 로직
       function setupChipGroup(groupId, hiddenInputId, fieldKey) {
         const group = document.getElementById(groupId);
         const hiddenInput = document.getElementById(hiddenInputId);
@@ -966,7 +989,6 @@
       setupChipGroup("ownPhoneGroup", "ownPhone", "ownPhone");
       setupChipGroup("payDayGroup", "payDay", null);
 
-      // 이메일 도메인 직접입력 토글
       emailDomainSelectEl.addEventListener("change", function () {
         if (this.value === "custom") {
           emailDomainCustomEl.style.display = "block";
@@ -981,7 +1003,6 @@
       emailIdEl.addEventListener("input", () => setFieldInvalid("email", false));
       emailDomainCustomEl.addEventListener("input", () => setFieldInvalid("email", false));
 
-      // 은행 직접입력 토글
       bankSelectEl.addEventListener("change", function () {
         if (this.value === "custom") {
           bankCustomEl.style.display = "block";
@@ -992,7 +1013,6 @@
         }
       });
 
-      // 계좌번호 숫자/하이픈 정리
       accountEl.addEventListener("input", function () {
         this.value = this.value.replace(/[^0-9-]/g, "");
       });
@@ -1121,14 +1141,13 @@
           "■휴대폰 본인명의 여부 : " + ownPhoneVal,
           "■주소 : " + addrVal,
           "■이메일 : " + emailVal,
-          "■직업(하시는일) : " + jobVal,
+          "■직업(하시는일을 구체적으로 입력) : " + jobVal,
           "■키 (cm) : " + heightVal,
           "■체중 (kg) : " + weightVal,
           "■은행명 : " + bankVal,
           "■계좌번호 : " + accountVal,
           "■보험료 희망이체일(보험사별 상이) : " + payDayVal
-        ].join("
-");
+        ].join("\n");
       }
 
       function openSmsApp(text) {
