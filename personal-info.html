@@ -668,28 +668,10 @@
         </div>
       </section>
 
-      <!-- 5. 은행 및 계좌번호 -->
+      <!-- 5. 보험료 희망이체일 -->
       <section class="form-card">
         <div class="card-header">
           <span class="card-badge">5</span>
-          <h2 class="card-title">은행 및 계좌번호</h2>
-        </div>
-        <div class="grid-2">
-          <div class="field-group" style="margin-bottom:0;">
-            <label class="field-label" for="custBank">은행명</label>
-            <input type="text" class="input-control" id="custBank" placeholder="예: 농협, 국민은행, 신한은행" />
-          </div>
-          <div class="field-group" style="margin-bottom:0;">
-            <label class="field-label" for="custAccount">계좌번호</label>
-            <input type="text" class="input-control" id="custAccount" placeholder="숫자만 입력 또는 - 포함 입력" />
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. 보험료 희망이체일 -->
-      <section class="form-card">
-        <div class="card-header">
-          <span class="card-badge">6</span>
           <h2 class="card-title">보험료 희망이체일 (보험사별 상이)</h2>
         </div>
         <div class="toggle-pill-group" id="transferDayGroup">
@@ -701,10 +683,10 @@
         </div>
       </section>
 
-      <!-- 7. 희망 조건 및 상담 요청사항 (맨 아래) -->
+      <!-- 6. 희망 조건 및 상담 요청사항 (맨 아래) -->
       <section class="form-card">
         <div class="card-header">
-          <span class="card-badge">7</span>
+          <span class="card-badge">6</span>
           <h2 class="card-title">희망 조건 및 상담 요청사항 <span class="card-title-sub">( 24시간 언제든 문의 가능 )</span></h2>
         </div>
         <div class="grid-2">
@@ -850,9 +832,6 @@
 
       const address = document.getElementById("custAddress").value.trim();
 
-      const bank = document.getElementById("custBank").value.trim();
-      const account = document.getElementById("custAccount").value.trim();
-
       const budget = document.getElementById("custBudget").value;
       const time = document.getElementById("custTime").value;
       const memo = document.getElementById("custMemo").value.trim();
@@ -876,7 +855,6 @@
         `· 주소: ${address || "미입력"}`,
         "━━━━━━━━━━━━━━",
         `· 희망보험: ${insurances.length > 0 ? insurances.join(", ") : "미선택"}`,
-        `· 은행/계좌: ${(bank || account) ? `${bank || ""} ${account || ""}`.trim() : "미입력"}`,
         `· 희망이체일: ${selectedTransferDay || "미선택"}`,
         `· 희망보험료: ${budget || "미선택"}`,
         `· 연락편한시간: ${time || "미선택"}`
