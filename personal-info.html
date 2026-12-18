@@ -723,10 +723,28 @@
         </div>
       </section>
 
-      <!-- 7. 이메일 및 희망 조건·상담 요청사항 (맨 아래) -->
+      <!-- 키 및 몸무게 -->
       <section class="form-card">
         <div class="card-header">
           <span class="card-badge">7</span>
+          <h2 class="card-title">키 및 몸무게</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="custHeight">키 (cm)</label>
+            <input type="text" class="input-control" id="custHeight" placeholder="예: 170" inputmode="decimal" />
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="custWeight">몸무게 (kg)</label>
+            <input type="text" class="input-control" id="custWeight" placeholder="예: 65" inputmode="decimal" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. 이메일 및 희망 조건·상담 요청사항 (맨 아래) -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">8</span>
           <h2 class="card-title">이메일 및 희망 조건·상담 요청사항 <span class="card-title-sub">( 24시간 언제든 문의 가능 )</span></h2>
         </div>
         <div class="field-group">
@@ -917,6 +935,11 @@
       const accountRaw = document.getElementById("custAccount").value.trim();
       const accountSlash = formatAccountSlash(accountRaw);
 
+      const heightRaw = document.getElementById("custHeight").value.trim();
+      const weightRaw = document.getElementById("custWeight").value.trim();
+      const heightText = heightRaw ? (heightRaw.endsWith("cm") ? heightRaw : `${heightRaw}cm`) : "미입력";
+      const weightText = weightRaw ? (weightRaw.endsWith("kg") ? weightRaw : `${weightRaw}kg`) : "미입력";
+
       const email = getEmailAddress();
       const budget = document.getElementById("custBudget").value;
       const time = document.getElementById("custTime").value;
@@ -942,6 +965,8 @@
         `■금융기관 : ${bank || "미입력"}`,
         `■자동이체번호 : ${accountSlash || "미입력"}`,
         `■희망이체일 : ${selectedTransferDay || "미선택"}`,
+        `■키 (cm) : ${heightText}`,
+        `■체중 (kg) : ${weightText}`,
         `■이메일 : ${email}`,
         `■희망보험료 : ${budget || "미선택"}`,
         `■연락편한시간 : ${time || "미선택"}`
