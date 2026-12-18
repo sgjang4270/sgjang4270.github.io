@@ -155,7 +155,7 @@
 
     .step-dots {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(13, 1fr);
       gap: 5px;
     }
 
@@ -742,7 +742,7 @@
     <!-- 상단 고정 체크 진행 현황 바 -->
     <section class="progress-sticky" aria-label="체크 진행 현황">
       <div class="progress-top">
-        <span class="progress-label" id="progressLabel">체크 진행 현황: 0 / 12 문항 완료</span>
+        <span class="progress-label" id="progressLabel">체크 진행 현황: 0 / 13 문항 완료</span>
         <span class="progress-pct" id="progressPct">0%</span>
       </div>
       <div class="progress-track">
@@ -930,7 +930,8 @@
         workplace: "",
         jobDuty: "",
         workArea: "",
-        industry: ""
+        fieldHelp: null,
+        fieldHelpDetails: []
       },
       q8: {
         none: false,
@@ -959,6 +960,15 @@
         weight: "",
         income: ""
       },
+      q13: {
+        none: false,
+        drinking: false,
+        smoking: false,
+        drinkFreq: "",
+        drinkAmount: "",
+        smokeAmount: "",
+        smokePeriod: ""
+      },
       authorName: ""
     };
 
@@ -977,7 +987,7 @@
       }
       if (qNum === 7) {
         const q = state.q7;
-        return Boolean(q.workplace.trim() || q.jobDuty.trim() || q.workArea.trim() || q.industry.trim());
+        return Boolean(q.workplace.trim() || q.jobDuty.trim() || q.workArea.trim());
       }
       if (qNum === 8) {
         return state.q8.none || state.q8.vehicles.length > 0;
@@ -995,12 +1005,16 @@
         const q = state.q12;
         return Boolean(q.height.trim() && q.weight.trim() && q.income.trim());
       }
+      if (qNum === 13) {
+        const q = state.q13;
+        return q.none || q.drinking || q.smoking;
+      }
       return false;
     }
 
     function updateProgressBar() {
       let doneCount = 0;
-      for (let i = 1; i <= 12; i++) {
+      for (let i = 1; i <= 13; i++) {
         const done = isQuestionCompleted(i);
         if (done) doneCount++;
         const dot = document.getElementById(`stepDot-${i}`);
@@ -1008,8 +1022,8 @@
           dot.classList.toggle("done", done);
         }
       }
-      const pct = Math.round((doneCount / 12) * 100);
-      document.getElementById("progressLabel").textContent = `체크 진행 현황: ${doneCount} / 12 문항 완료`;
+      const pct = Math.round((doneCount / 13) * 100);
+      document.getElementById("progressLabel").textContent = `체크 진행 현황: ${doneCount} / 13 문항 완료`;
       document.getElementById("progressPct").textContent = `${pct}%`;
       document.getElementById("progressFill").style.width = `${pct}%`;
     }
@@ -1017,7 +1031,7 @@
     function renderStepDots() {
       const stepDots = document.getElementById("stepDots");
       stepDots.innerHTML = "";
-      for (let i = 1; i <= 12; i++) {
+      for (let i = 1; i <= 13; i++) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "step-btn";
@@ -1378,24 +1392,40 @@
       q7Card.innerHTML = `
         <div class="q-header">
           <span class="q-badge">7</span>
-          <h2 class="q-title">귀하의 직업은 무엇입니까?</h2>
+          <h2 class="q-title">귀하의 직업은 무엇입니까? <span style="font-size:0.84rem; color:#D32F2F; font-weight:700;">(상해담보에 중요한 영향을 주므로 정확하게 알려주세요)</span></h2>
         </div>
-        <div class="grid-2">
+        <div class="grid-3">
           <div class="field-group">
-            <label class="field-label" for="q7-workplace">근무처</label>
+            <label class="field-label" for="q7-workplace">회사명(상호명)</label>
             <input type="text" class="input-control" id="q7-workplace" placeholder="예: 자택, OO회사" />
           </div>
           <div class="field-group">
-            <label class="field-label" for="q7-jobduty">하시는 일(직접기재)</label>
+            <label class="field-label" for="q7-jobduty">직업/하시는일(구체적으로 기재)</label>
             <input type="text" class="input-control" id="q7-jobduty" placeholder="예: 전업주부, 사무직, 현장관리" />
           </div>
           <div class="field-group">
             <label class="field-label" for="q7-workarea">근무지역</label>
             <input type="text" class="input-control" id="q7-workarea" placeholder="예: 경북 예천군" />
           </div>
-          <div class="field-group">
-            <label class="field-label" for="q7-industry">업종(직접기재)</label>
-            <input type="text" class="input-control" id="q7-industry" placeholder="예: 가사, 제조업, 도소매" />
+        </div>
+        <div class="field-group" style="margin-top:8px; padding:10px 12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px;">
+          <label class="field-label" style="margin-bottom:6px; color:#1F2937;">사무직으로 기재하셨더라도 가끔이라도 현장을 도와주거나 화물차 운전을 하시나요?</label>
+          <div class="toggle-pill-group">
+            <button type="button" class="toggle-pill q7-fieldhelp-pill" data-val="예">예</button>
+            <button type="button" class="toggle-pill q7-fieldhelp-pill" data-val="아니오">아니오</button>
+          </div>
+          <div class="detail-panel" id="q7-fieldhelp-detail-wrap" style="margin-top:10px; padding-top:10px;">
+            <label class="field-label" style="margin-bottom:6px; color:#007A60;">해당하는 항목을 모두 선택해 주세요.</label>
+            <div class="chip-group">
+              <label class="chip-label q7-sub-label">
+                <input type="checkbox" class="q7-sub-cb" value="현장작업 도와줌" />
+                <span>현장작업 도와줌</span>
+              </label>
+              <label class="chip-label q7-sub-label">
+                <input type="checkbox" class="q7-sub-cb" value="화물차 운전" />
+                <span>화물차 운전</span>
+              </label>
+            </div>
           </div>
         </div>
         <div class="notice-box">
@@ -1567,6 +1597,84 @@
         </div>
       `;
       container.appendChild(q12Card);
+
+      // 13번 음주 및 흡연
+      const q13Card = document.createElement("article");
+      q13Card.className = "question-card";
+      q13Card.id = "q-card-13";
+      q13Card.innerHTML = `
+        <div class="q-header">
+          <span class="q-badge">13</span>
+          <h2 class="q-title">음주 또는 흡연을 하시는지 알려주세요.</h2>
+        </div>
+        <div class="chip-group">
+          <label class="chip-label" id="q13-drink-label">
+            <input type="checkbox" id="q13-drink-cb" />
+            <span>음주</span>
+          </label>
+          <label class="chip-label" id="q13-smoke-label">
+            <input type="checkbox" id="q13-smoke-cb" />
+            <span>흡연</span>
+          </label>
+          <label class="chip-label none-chip" id="q13-none-label">
+            <input type="checkbox" id="q13-none-cb" />
+            <span>아니오(해당 없음)</span>
+          </label>
+        </div>
+        <div class="detail-panel" id="q13-drink-wrap">
+          <div class="panel-heading" style="margin-bottom:8px;">음주량 선택</div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="q13-drink-freq">음주 빈도</label>
+              <select class="select-control" id="q13-drink-freq">
+                <option value="">선택해 주세요</option>
+                <option value="월 1~2회">월 1~2회</option>
+                <option value="주 1회">주 1회</option>
+                <option value="주 2~3회">주 2~3회</option>
+                <option value="주 4~5회">주 4~5회</option>
+                <option value="거의 매일">거의 매일</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q13-drink-amount">1회 평균 음주량</label>
+              <select class="select-control" id="q13-drink-amount">
+                <option value="">선택해 주세요</option>
+                <option value="반 병 이하">반 병 이하</option>
+                <option value="1병 정도">1병 정도</option>
+                <option value="1~2병">1~2병</option>
+                <option value="2병 이상">2병 이상</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="detail-panel" id="q13-smoke-wrap">
+          <div class="panel-heading" style="margin-bottom:8px;">흡연량 선택</div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="q13-smoke-amount">하루 흡연량</label>
+              <select class="select-control" id="q13-smoke-amount">
+                <option value="">선택해 주세요</option>
+                <option value="반 갑 미만">반 갑 미만</option>
+                <option value="반 갑 정도">반 갑 정도</option>
+                <option value="1갑 정도">1갑 정도</option>
+                <option value="1갑 초과">1갑 초과</option>
+                <option value="전자담배만 사용">전자담배만 사용</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q13-smoke-period">흡연 기간</label>
+              <select class="select-control" id="q13-smoke-period">
+                <option value="">선택해 주세요</option>
+                <option value="1년 미만">1년 미만</option>
+                <option value="1~5년">1~5년</option>
+                <option value="5~10년">5~10년</option>
+                <option value="10년 이상">10년 이상</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(q13Card);
 
       bindExtraQuestionEvents();
     }
@@ -1947,11 +2055,41 @@
 
     function bindExtraQuestionEvents() {
       // 7번
-      ["q7-workplace", "q7-jobduty", "q7-workarea", "q7-industry"].forEach((id) => {
+      ["q7-workplace", "q7-jobduty", "q7-workarea"].forEach((id) => {
         document.getElementById(id).addEventListener("input", (e) => {
           const key = id.split("-")[1];
           state.q7[key] = e.target.value;
           updateProgressBar();
+        });
+      });
+      const q7DetailWrap = document.getElementById("q7-fieldhelp-detail-wrap");
+      const q7SubCbs = document.querySelectorAll(".q7-sub-cb");
+      document.querySelectorAll(".q7-fieldhelp-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.q7.fieldHelp = btn.dataset.val;
+          document.querySelectorAll(".q7-fieldhelp-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+          const isYes = state.q7.fieldHelp === "예";
+          if (q7DetailWrap) q7DetailWrap.classList.toggle("open", isYes);
+          if (!isYes) {
+            state.q7.fieldHelpDetails = [];
+            q7SubCbs.forEach((cb) => {
+              cb.checked = false;
+              cb.closest(".chip-label").classList.remove("active");
+            });
+          }
+          updateProgressBar();
+        });
+      });
+      q7SubCbs.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) {
+            if (!state.q7.fieldHelpDetails.includes(cb.value)) {
+              state.q7.fieldHelpDetails.push(cb.value);
+            }
+          } else {
+            state.q7.fieldHelpDetails = state.q7.fieldHelpDetails.filter((item) => item !== cb.value);
+          }
+          cb.closest(".chip-label").classList.toggle("active", cb.checked);
         });
       });
 
@@ -2124,6 +2262,89 @@
         updateProgressBar();
       });
 
+      // 13번 음주 및 흡연
+      const q13DrinkCb = document.getElementById("q13-drink-cb");
+      const q13SmokeCb = document.getElementById("q13-smoke-cb");
+      const q13NoneCb = document.getElementById("q13-none-cb");
+      const q13DrinkLabel = document.getElementById("q13-drink-label");
+      const q13SmokeLabel = document.getElementById("q13-smoke-label");
+      const q13NoneLabel = document.getElementById("q13-none-label");
+      const q13DrinkWrap = document.getElementById("q13-drink-wrap");
+      const q13SmokeWrap = document.getElementById("q13-smoke-wrap");
+
+      function syncQ13UI() {
+        q13DrinkLabel.classList.toggle("active", state.q13.drinking);
+        q13SmokeLabel.classList.toggle("active", state.q13.smoking);
+        q13NoneLabel.classList.toggle("active", state.q13.none);
+        q13DrinkLabel.classList.toggle("disabled", state.q13.none);
+        q13SmokeLabel.classList.toggle("disabled", state.q13.none);
+        q13DrinkWrap.classList.toggle("open", !state.q13.none && state.q13.drinking);
+        q13SmokeWrap.classList.toggle("open", !state.q13.none && state.q13.smoking);
+      }
+
+      q13NoneCb.addEventListener("change", () => {
+        state.q13.none = q13NoneCb.checked;
+        if (state.q13.none) {
+          state.q13.drinking = false;
+          state.q13.smoking = false;
+          q13DrinkCb.checked = false;
+          q13SmokeCb.checked = false;
+          state.q13.drinkFreq = "";
+          state.q13.drinkAmount = "";
+          state.q13.smokeAmount = "";
+          state.q13.smokePeriod = "";
+          document.getElementById("q13-drink-freq").value = "";
+          document.getElementById("q13-drink-amount").value = "";
+          document.getElementById("q13-smoke-amount").value = "";
+          document.getElementById("q13-smoke-period").value = "";
+        }
+        syncQ13UI();
+        updateProgressBar();
+      });
+
+      q13DrinkCb.addEventListener("change", () => {
+        state.q13.drinking = q13DrinkCb.checked;
+        if (state.q13.drinking) {
+          state.q13.none = false;
+          q13NoneCb.checked = false;
+        } else {
+          state.q13.drinkFreq = "";
+          state.q13.drinkAmount = "";
+          document.getElementById("q13-drink-freq").value = "";
+          document.getElementById("q13-drink-amount").value = "";
+        }
+        syncQ13UI();
+        updateProgressBar();
+      });
+
+      q13SmokeCb.addEventListener("change", () => {
+        state.q13.smoking = q13SmokeCb.checked;
+        if (state.q13.smoking) {
+          state.q13.none = false;
+          q13NoneCb.checked = false;
+        } else {
+          state.q13.smokeAmount = "";
+          state.q13.smokePeriod = "";
+          document.getElementById("q13-smoke-amount").value = "";
+          document.getElementById("q13-smoke-period").value = "";
+        }
+        syncQ13UI();
+        updateProgressBar();
+      });
+
+      document.getElementById("q13-drink-freq").addEventListener("change", (e) => {
+        state.q13.drinkFreq = e.target.value;
+      });
+      document.getElementById("q13-drink-amount").addEventListener("change", (e) => {
+        state.q13.drinkAmount = e.target.value;
+      });
+      document.getElementById("q13-smoke-amount").addEventListener("change", (e) => {
+        state.q13.smokeAmount = e.target.value;
+      });
+      document.getElementById("q13-smoke-period").addEventListener("change", (e) => {
+        state.q13.smokePeriod = e.target.value;
+      });
+
       document.getElementById("author-name-input").addEventListener("input", (e) => {
         state.authorName = e.target.value;
       });
@@ -2259,11 +2480,14 @@
 
       lines.push("━━━━━━━━━━━━━━");
 
+      const fieldHelpSummary = state.q7.fieldHelp === "예"
+        ? `현장지원·화물차운전 예${state.q7.fieldHelpDetails.length > 0 ? `(${state.q7.fieldHelpDetails.join(", ")})` : ""}`
+        : (state.q7.fieldHelp === "아니오" ? "현장지원·화물차운전 아니오" : "");
       const jobParts = [
-        state.q7.workplace.trim() ? `근무처 ${state.q7.workplace.trim()}` : "",
-        state.q7.jobDuty.trim() ? `담당 ${state.q7.jobDuty.trim()}` : "",
+        state.q7.workplace.trim() ? `회사명(상호명) ${state.q7.workplace.trim()}` : "",
+        state.q7.jobDuty.trim() ? `직업/하시는일 ${state.q7.jobDuty.trim()}` : "",
         state.q7.workArea.trim() ? `지역 ${state.q7.workArea.trim()}` : "",
-        state.q7.industry.trim() ? `업종 ${state.q7.industry.trim()}` : ""
+        fieldHelpSummary
       ].filter(Boolean);
       lines.push(`7. 직업: ${jobParts.length > 0 ? jobParts.join(" / ") : "미입력"}`);
 
@@ -2319,12 +2543,29 @@
       ];
       lines.push(`12. 체격·수입: ${bodyParts.join(" / ")}`);
 
+      if (state.q13.none) {
+        lines.push("13. 음주·흡연: 아니오(해당 없음)");
+      } else if (state.q13.drinking || state.q13.smoking) {
+        const dsParts = [];
+        if (state.q13.drinking) {
+          const dInfo = [state.q13.drinkFreq, state.q13.drinkAmount].filter(Boolean).join(", ");
+          dsParts.push(`음주(${dInfo || "상세 미선택"})`);
+        }
+        if (state.q13.smoking) {
+          const sInfo = [state.q13.smokeAmount, state.q13.smokePeriod].filter(Boolean).join(", ");
+          dsParts.push(`흡연(${sInfo || "상세 미선택"})`);
+        }
+        lines.push(`13. 음주·흡연: ${dsParts.join(" / ")}`);
+      } else {
+        lines.push("13. 음주·흡연: 미선택");
+      }
+
       return lines.join("\n");
     }
 
     document.getElementById("btnSubmit").addEventListener("click", () => {
       const incomplete = [];
-      for (let i = 1; i <= 12; i++) {
+      for (let i = 1; i <= 13; i++) {
         if (!isQuestionCompleted(i)) incomplete.push(`${i}번`);
       }
       if (incomplete.length > 0) {
