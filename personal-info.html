@@ -284,25 +284,28 @@
     }
 
     .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       margin-top: 4px;
     }
 
     .chip-label {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 6px;
       border: 1.5px solid var(--border-light);
       border-radius: 10px;
       background: #FAFAFA;
-      font-size: 0.89rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       user-select: none;
       transition: all 0.15s ease;
+      text-align: center;
+      white-space: nowrap;
     }
 
     .chip-label:hover {
@@ -493,6 +496,14 @@
       }
       .grid-2 {
         grid-template-columns: 1fr;
+      }
+      .chip-group {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+      .chip-label {
+        font-size: 0.82rem;
+        padding: 8px 8px;
       }
     }
   </style>
