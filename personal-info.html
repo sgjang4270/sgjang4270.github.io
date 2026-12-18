@@ -634,6 +634,17 @@
             <button type="button" class="toggle-pill drive-pill" data-val="이륜차(오토바이)">이륜차(오토바이)</button>
             <button type="button" class="toggle-pill drive-pill" data-val="운전 안함">운전 안함</button>
           </div>
+          <div id="twoWheelSubGroup" style="display:none; margin-top:10px; padding:10px 12px; background:#F3FBF9; border:1px solid #B6DFD5; border-radius:10px;">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--accent-teal); margin-bottom:6px;">이륜차 종류 선택</div>
+            <div class="toggle-pill-group">
+              <button type="button" class="toggle-pill two-wheel-pill" data-val="소형오토바이(125cc이하)">소형오토바이(125cc이하)</button>
+              <button type="button" class="toggle-pill two-wheel-pill" data-val="오토바이(125cc이상)">오토바이(125cc이상)</button>
+              <button type="button" class="toggle-pill two-wheel-pill" data-val="전동킥보드">전동킥보드</button>
+              <button type="button" class="toggle-pill two-wheel-pill" data-val="전기자전거(PAS 페달보조)">전기자전거(PAS 페달보조)</button>
+              <button type="button" class="toggle-pill two-wheel-pill" data-val="전기자전거(스로틀 레버구동)">전기자전거(스로틀 레버구동)</button>
+              <button type="button" class="toggle-pill two-wheel-pill" data-val="배달오토바이(영업용)">배달오토바이(영업용)</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -668,10 +679,28 @@
         </div>
       </section>
 
-      <!-- 5. 보험료 희망이체일 -->
+      <!-- 5. 은행 및 계좌번호 -->
       <section class="form-card">
         <div class="card-header">
           <span class="card-badge">5</span>
+          <h2 class="card-title">은행 및 계좌번호</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="custBank">은행명</label>
+            <input type="text" class="input-control" id="custBank" placeholder="예: 농협, 국민은행, 신한은행" />
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="custAccount">계좌번호</label>
+            <input type="text" class="input-control" id="custAccount" placeholder="숫자만 입력 또는 - 포함 입력" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 보험료 희망이체일 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">6</span>
           <h2 class="card-title">보험료 희망이체일 (보험사별 상이)</h2>
         </div>
         <div class="toggle-pill-group" id="transferDayGroup">
@@ -683,15 +712,39 @@
         </div>
       </section>
 
-      <!-- 6. 희망 조건 및 상담 요청사항 (맨 아래) -->
+      <!-- 7. 이메일 및 희망 조건·상담 요청사항 (맨 아래) -->
       <section class="form-card">
         <div class="card-header">
-          <span class="card-badge">6</span>
-          <h2 class="card-title">희망 조건 및 상담 요청사항 <span class="card-title-sub">( 24시간 언제든 문의 가능 )</span></h2>
+          <span class="card-badge">7</span>
+          <h2 class="card-title">이메일 및 희망 조건·상담 요청사항 <span class="card-title-sub">( 24시간 언제든 문의 가능 )</span></h2>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="emailId">이메일</label>
+          <div class="rrn-row" style="flex-wrap: wrap;">
+            <input type="text" class="input-control" id="emailId" placeholder="이메일 아이디" style="flex: 1 1 150px;" />
+            <span class="rrn-dash">@</span>
+            <input
+              type="text"
+              class="input-control"
+              id="emailDomainCustom"
+              placeholder="도메인 직접 입력 (예: company.co.kr)"
+              style="flex: 1 1 160px; display: none;"
+            />
+            <select class="select-control" id="emailDomainSelect" style="flex: 1 1 130px;">
+              <option value="">도메인 선택</option>
+              <option value="naver.com">naver.com</option>
+              <option value="daum.net">daum.net</option>
+              <option value="hanmail.net">hanmail.net</option>
+              <option value="gmail.com">gmail.com</option>
+              <option value="kakao.com">kakao.com</option>
+              <option value="nate.com">nate.com</option>
+              <option value="직접입력">직접입력</option>
+            </select>
+          </div>
         </div>
         <div class="grid-2">
           <div class="field-group">
-            <label class="field-label" for="custBudget">희망 월 보험료</label>
+            <label class="field-label" for="custBudget">희망 월 보험료 <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent-teal);">(생활에 무리 없는 선이 좋아요, 보험은 유지가 가장 중요합니다)</span></label>
             <select class="select-control" id="custBudget">
               <option value="">선택해 주세요</option>
               <option value="5만원 이하">5만원 이하</option>
@@ -748,6 +801,7 @@
     let selectedCarrier = "";
     let selectedPhoneOwner = "";
     let selectedDrive = "";
+    let selectedTwoWheelType = "";
     let selectedTransferDay = "";
 
     // 주민등록번호 뒷자리 눈 아이콘 토글
@@ -796,10 +850,26 @@
     });
 
     // 운전 여부
+    const twoWheelSubGroup = document.getElementById("twoWheelSubGroup");
     document.querySelectorAll(".drive-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         selectedDrive = btn.dataset.val;
         document.querySelectorAll(".drive-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+        if (selectedDrive === "이륜차(오토바이)") {
+          twoWheelSubGroup.style.display = "block";
+        } else {
+          twoWheelSubGroup.style.display = "none";
+          selectedTwoWheelType = "";
+          document.querySelectorAll(".two-wheel-pill").forEach((b) => b.classList.remove("selected"));
+        }
+      });
+    });
+
+    // 이륜차 세부 종류 선택
+    document.querySelectorAll(".two-wheel-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedTwoWheelType = btn.dataset.val;
+        document.querySelectorAll(".two-wheel-pill").forEach((b) => b.classList.toggle("selected", b === btn));
       });
     });
 
@@ -832,6 +902,11 @@
 
       const address = document.getElementById("custAddress").value.trim();
 
+      const bank = document.getElementById("custBank").value.trim();
+      const accountRaw = document.getElementById("custAccount").value.trim();
+      const accountSlash = formatAccountSlash(accountRaw);
+
+      const email = getEmailAddress();
       const budget = document.getElementById("custBudget").value;
       const time = document.getElementById("custTime").value;
       const memo = document.getElementById("custMemo").value.trim();
@@ -841,31 +916,31 @@
 
       const lines = [
         `[${DESIGNER_NAME} 설계사] 고객정보 입력`,
-        "━━━━━━━━━━━━━━",
-        `· 성함: ${name || "미입력"}`,
-        `· 연락처: ${phone || "미입력"}`,
-        `· 주민등록번호: ${rrn}`,
-        `· 통신사: ${selectedCarrier || "미선택"} / 본인명의: ${selectedPhoneOwner || "미선택"}`,
-        "━━━━━━━━━━━━━━",
-        `· 직업/하시는일: ${job || "미입력"}`,
-        `· 회사명(상호명): ${workplace || "미입력"}`,
-        `· 근무지역: ${workArea || "미입력"}`,
-        `· 취급업무: ${workDuty || "미입력"}`,
-        `· 운전여부: ${selectedDrive || "미선택"}`,
-        `· 주소: ${address || "미입력"}`,
-        "━━━━━━━━━━━━━━",
-        `· 희망보험: ${insurances.length > 0 ? insurances.join(", ") : "미선택"}`,
-        `· 희망이체일: ${selectedTransferDay || "미선택"}`,
-        `· 희망보험료: ${budget || "미선택"}`,
-        `· 연락편한시간: ${time || "미선택"}`
+        `■성명 : ${name || "미입력"}`,
+        `■연락처 : ${phone || "미입력"}`,
+        `■주민등록번호 : ${rrn}`,
+        `■통신사 : ${selectedCarrier || "미선택"}`,
+        `■휴대폰 본인명의 여부 : ${selectedPhoneOwner || "미선택"}`,
+        `■직업/하시는일 : ${job || "미입력"}`,
+        `■회사명(상호명) : ${workplace || "미입력"}`,
+        `■근무지역 : ${workArea || "미입력"}`,
+        `■취급업무 : ${workDuty || "미입력"}`,
+        `■운전여부 : ${selectedDrive === "이륜차(오토바이)" && selectedTwoWheelType ? `${selectedDrive} - ${selectedTwoWheelType}` : (selectedDrive || "미선택")}`,
+        `■주소 : ${address || "미입력"}`,
+        `■희망보험 : ${insurances.length > 0 ? insurances.join(", ") : "미선택"}`,
+        `■금융기관 : ${bank || "미입력"}`,
+        `■자동이체번호 : ${accountSlash || "미입력"}`,
+        `■희망이체일 : ${selectedTransferDay || "미선택"}`,
+        `■이메일 : ${email}`,
+        `■희망보험료 : ${budget || "미선택"}`,
+        `■연락편한시간 : ${time || "미선택"}`
       ];
 
       if (memo) {
-        lines.push("━━━━━━━━━━━━━━");
-        lines.push(`· 요청사항:\\n${memo}`);
+        lines.push(`■요청사항 :\n${memo}`);
       }
 
-      return lines.join("\\n");
+      return lines.join("\n");
     }
 
     document.getElementById("btnSubmit").addEventListener("click", () => {
@@ -892,8 +967,7 @@
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
       const sep = isIOS ? "&" : "?";
       const smsLink = document.getElementById("btnSendSms");
-      const firstLine = summary.split("\\n")[0] || "고객정보 입력";
-      smsLink.href = `sms:${phoneDigits}${sep}body=${encodeURIComponent(summary)}&subject=${encodeURIComponent(firstLine)}`;
+      smsLink.href = `sms:${phoneDigits}${sep}body=${encodeURIComponent(summary)}`;
 
       document.getElementById("summaryModal").classList.add("open");
     });
@@ -901,6 +975,45 @@
     document.getElementById("btnCloseModal").addEventListener("click", () => {
       document.getElementById("summaryModal").classList.remove("open");
     });
+
+    // 이메일 도메인 직접입력 토글
+    const emailDomainSelect = document.getElementById("emailDomainSelect");
+    const emailDomainCustom = document.getElementById("emailDomainCustom");
+    emailDomainSelect.addEventListener("change", () => {
+      const isCustom = emailDomainSelect.value === "직접입력";
+      emailDomainCustom.style.display = isCustom ? "block" : "none";
+      if (!isCustom) {
+        emailDomainCustom.value = "";
+      }
+    });
+
+    // 계좌번호를 송금 버튼 오인 방지를 위해 '/' 구분 형태로 변환
+    function formatAccountSlash(rawAccount) {
+      const digits = rawAccount.replace(/[^0-9]/g, "");
+      if (!digits) return "";
+      if (digits.length <= 4) return digits;
+      // 3~4자리 단위로 끊어 슬래시(/) 삽입
+      const parts = [];
+      let idx = 0;
+      const firstLen = digits.length % 4 === 3 ? 3 : Math.min(4, digits.length);
+      parts.push(digits.slice(0, firstLen));
+      idx = firstLen;
+      while (idx < digits.length) {
+        parts.push(digits.slice(idx, idx + 4));
+        idx += 4;
+      }
+      return parts.join(" / ");
+    }
+
+    function getEmailAddress() {
+      const id = document.getElementById("emailId").value.trim();
+      const domain = emailDomainSelect.value === "직접입력"
+        ? emailDomainCustom.value.trim()
+        : emailDomainSelect.value.trim();
+      if (!id && !domain) return "미입력";
+      if (id && domain) return `${id}@${domain}`;
+      return id || `@${domain}`;
+    }
 
     document.getElementById("btnCopyText").addEventListener("click", async () => {
       const textarea = document.getElementById("summaryText");
