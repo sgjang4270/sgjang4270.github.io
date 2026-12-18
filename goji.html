@@ -24,9 +24,12 @@
     }
 
     * {
+      font-style: normal;
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
     }
 
     html {
@@ -175,6 +178,18 @@
       color: #FFFFFF;
     }
 
+    .group-banner {
+      margin-top: 14px;
+      background: #EFF6FF;
+      border: 1.5px solid #93C5FD;
+      color: #0B4A99;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
     /* 문항 카드 */
     .question-card {
       background: var(--card-bg);
@@ -312,6 +327,51 @@
 
     .detail-panel.open {
       display: block;
+    }
+
+    .q1-quick-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      border-radius: 12px;
+    }
+
+    .q1-quick-box.open {
+      display: block;
+    }
+
+    .q1-quick-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #007A60;
+      margin-bottom: 8px;
+    }
+
+    .q1-quick-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .q1-quick-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .q1-quick-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    @media (max-width: 640px) {
+      .q1-quick-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
     }
 
     .panel-top-bar {
@@ -664,6 +724,9 @@
     <div class="modal-card">
       <div class="modal-title" id="modalTitle">계약 전 알릴의무사항 요약</div>
       <textarea class="summary-textarea" id="summaryText" readonly></textarea>
+            <div id="smsLengthNotice" style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; border-radius:10px; padding:8px 12px; font-size:0.81rem; line-height:1.45; font-weight:600;">
+        ※ 내역이 길면 문자 앱에서 일부가 잘릴 수 있어요. 전송 후 누락이 보이면 <strong>내용 복사하기</strong>로 붙여넣어 주세요.
+      </div>
       <div class="modal-actions">
         <button type="button" class="btn-secondary" id="btnCloseModal">닫기</button>
         <button type="button" class="btn-copy" id="btnCopyText">내용 복사하기</button>
@@ -679,13 +742,16 @@
     const MEDICAL_QUESTIONS = [
       {
         id: 1,
+        groupBanner: "건강체 또는 간편(유병자 )보험 가입자  입력사항",
         titlePrefix: "최근 ",
         period: "3개월",
         titleSuffix: " 이내에 의사로부터 진찰 또는 검사(건강검진 포함)를 통하여 다음과 같은 의료행위를 받은 사실이 있습니까?",
-        options: ["1) 질병확정진단", "2) 질병의심소견", "3) 치료", "4) 입원", "5) 수술(제왕절개 포함)", "6) 투약"],
+        options: ["1) 질병확정진단", "2) 질병의심소견", "3) 치료", "4) 입원", "5) 수술(제왕절개 포함)", "6) 투약", "7) 추가검사 및 재검사 필요소견"],
         notices: [
+          "※ 질병확정진단이란 의사로부터 병명·질환이 최종 확정되어 진단이나 판정을 받은 경우를 말합니다.",
           "※ 질병의심소견이란 의사로부터 진단서 또는 소견서를 발급받은 경우를 말합니다.",
-          "※ 투약이란 의사가 환자에게 약을 처방하는 행위를 말하는 것으로 <span class='red-emph'>실제로 약을 구입하지 않았어도 기재해야 합니다.</span>"
+          "※ 투약이란 의사가 환자에게 약을 처방하는 행위를 말하는 것으로 <span class='red-emph'>실제로 약을 구입하지 않았어도 기재해야 합니다.</span>",
+          "※ <span class='red-emph'>건강검진</span> 및 개인건강검진시 <span class='red-emph'>병력</span>도 알려 주셔야 합니다."
         ]
       },
       {
@@ -766,9 +832,13 @@
     function createEmptyMedicalRecord(defaultCategory = "") {
       return {
         category: defaultCategory,
+        categories: defaultCategory ? [defaultCategory] : [],
         condition: "",
         treatmentDetail: "",
         hospital: "",
+        admissionDate: "",
+        dischargeDate: "",
+        stayDays: "",
         onsetDate: "",
         recoveryDate: "",
         currentlyTreating: false,
@@ -778,6 +848,7 @@
     }
 
     const state = {
+      q1QuickConditions: {},
       medical: {
         1: { none: false, selected: [], records: [createEmptyMedicalRecord()] },
         2: { none: false, selected: [], records: [createEmptyMedicalRecord()] },
@@ -785,6 +856,17 @@
         4: { none: false, selected: [], records: [createEmptyMedicalRecord()] },
         5: { none: false, selected: [], records: [createEmptyMedicalRecord()] },
         6: { none: false, selected: [], records: [createEmptyMedicalRecord()] }
+      },
+      q6b: {
+        none: false,
+        periods: [],
+        records: [createEmptyMedicalRecord()]
+      },
+      q6c: {
+        examDone: null,
+        examDate: "",
+        abnormalityHeard: null,
+        abnormalityDetail: ""
       },
       q7: {
         workplace: "",
@@ -926,6 +1008,7 @@
             <span class="q-badge">${q.id}</span>
             <h2 class="q-title">
               ${q.titlePrefix}<span class="q-period">${q.period}</span>${q.titleSuffix}
+              <span class="q-hint" style="display:inline-block; margin-left:4px; font-size:0.83rem; font-weight:700; color:#007A60;">(2개 이상 선택 시 '+ 내역 추가'로 각각 입력)</span>
             </h2>
           </div>
           <div class="chip-group">
@@ -946,8 +1029,288 @@
           </div>
         `;
 
+        if (q.groupBanner) {
+          const banner = document.createElement("div");
+          banner.className = "group-banner";
+          banner.textContent = q.groupBanner;
+          container.appendChild(banner);
+        }
         container.appendChild(card);
         bindMedicalQuestionEvents(q.id);
+      });
+
+      // 6-1번 N년 입원/수술
+      const q6bCard = document.createElement("article");
+      q6bCard.className = "question-card";
+      q6bCard.id = "q-card-6b";
+      const q6bPeriods = [
+        "0년이내", "1년이내", "2년이내", "3년이내", "4년이내", "5년이내",
+        "6년이내", "7년이내", "8년이내", "9년이내", "10년이내"
+      ];
+      const q6bChips = q6bPeriods.map(
+        (p) => `
+        <label class="chip-label q6b-period-label">
+          <input type="radio" name="q6bPeriodRadio" class="q6b-period-cb" value="${escapeHtml(p)}" />
+          <span>${escapeHtml(p)}</span>
+        </label>`
+      ).join("");
+      q6bCard.innerHTML = `
+        <div class="q-header">
+          <span class="q-badge">6-1</span>
+          <h2 class="q-title">N년 입원/수술을 받은 적이 있나요? <span style="font-size:0.84rem; color:#007A60; font-weight:700;">(1개만 선택)</span></h2>
+        </div>
+        <div class="chip-group">
+          ${q6bChips}
+          <label class="chip-label none-chip" id="q6b-none-label">
+            <input type="checkbox" id="q6b-none-cb" />
+            <span>해당 없음</span>
+          </label>
+        </div>
+        <div class="detail-panel" id="q6b-panel">
+          <div class="panel-top-bar">
+            <span class="panel-heading">의료행위 상세 내역 (병력별 추가 가능)</span>
+            <button type="button" class="btn-add-item" id="q6b-add-btn">+ 내역 추가</button>
+          </div>
+          <div id="q6b-records"></div>
+        </div>
+      `;
+      container.appendChild(q6bCard);
+
+      // 6-2번 건강검진 이상여부
+      const q6cCard = document.createElement("article");
+      q6cCard.className = "question-card";
+      q6cCard.id = "q-card-6c";
+      q6cCard.innerHTML = `
+        <div class="q-header">
+          <span class="q-badge">6-2</span>
+          <h2 class="q-title">건강검진을 받은 적이 있습니까?</h2>
+        </div>
+        <div class="toggle-pill-group">
+          <button type="button" class="toggle-pill q6c-exam-pill" data-val="예">예</button>
+          <button type="button" class="toggle-pill q6c-exam-pill" data-val="아니오">아니오</button>
+        </div>
+        <div class="detail-panel" id="q6c-followup-wrap">
+          <div class="field-group" style="margin-bottom:10px;">
+            <label class="field-label" for="q6c-exam-date">건강검진일 <span style="color:#64748B; font-weight:600;">(선택 · 기억 안 나면 비워두셔도 됩니다)</span></label>
+            <input type="text" class="input-control" id="q6c-exam-date" placeholder="예: 2025.05 또는 2025.05.12 (미입력 가능)" />
+          </div>
+          <div class="field-group" style="margin-bottom:6px;">
+            <label class="field-label">의사로부터 건강에 이상이 있다고 들으셨나요?</label>
+            <div class="toggle-pill-group">
+              <button type="button" class="toggle-pill q6c-abn-pill" data-val="예">예</button>
+              <button type="button" class="toggle-pill q6c-abn-pill" data-val="아니오">아니오</button>
+            </div>
+          </div>
+          <div class="detail-panel" id="q6c-detail-wrap">
+            <label class="field-label" for="q6c-detail">건강이상상태 입력</label>
+            <input type="text" class="input-control" id="q6c-detail" placeholder="의사로부터 들으신 건강이상상태를 입력하세요" />
+          </div>
+        </div>
+      `;
+      container.appendChild(q6cCard);
+
+      // 6-1번 N년 입원/수술
+      const q6bNoneCb = document.getElementById("q6b-none-cb");
+      const q6bNoneLabel = document.getElementById("q6b-none-label");
+      const q6bPeriodCbs = document.querySelectorAll(".q6b-period-cb");
+      const q6bPanel = document.getElementById("q6b-panel");
+      const q6bAddBtn = document.getElementById("q6b-add-btn");
+
+      function renderQ6bRecords() {
+        const containerRec = document.getElementById("q6b-records");
+        containerRec.innerHTML = "";
+        const catOptionsHtml = state.q6b.periods
+          .map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+          .join("");
+
+        state.q6b.records.forEach((rec, idx) => {
+          if (!rec.category && state.q6b.periods.length > 0) {
+            rec.category = state.q6b.periods[0];
+          }
+          const recCard = document.createElement("div");
+          recCard.className = "record-card";
+          recCard.innerHTML = `
+            <div class="record-head">
+              <span class="record-num">병력 내역 #${idx + 1}</span>
+              ${
+                state.q6b.records.length > 1
+                  ? `<button type="button" class="btn-remove" data-remove-idx="${idx}">✕ 삭제</button>`
+                  : ""
+              }
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label">시기(선택 항목)</label>
+                <select class="select-control rec-category">${catOptionsHtml}</select>
+              </div>
+              <div class="field-group">
+                <label class="field-label">질병명(증상) 또는 신체상해</label>
+                <input type="text" class="input-control rec-condition" value="${escapeHtml(rec.condition)}" placeholder="예: 충수염, 허리디스크" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label">치료내용(입원/수술)</label>
+                <input type="text" class="input-control rec-treatment" value="${escapeHtml(rec.treatmentDetail)}" placeholder="예: 복강경수술, 5일 입원" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">치료병원</label>
+                <input type="text" class="input-control rec-hospital" value="${escapeHtml(rec.hospital)}" placeholder="예: OO병원" />
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field-group">
+                <label class="field-label">입원일</label>
+                <input type="text" class="input-control rec-admission" value="${escapeHtml(rec.admissionDate || "")}" placeholder="예: 2025.05.01 또는 20250501" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">퇴원일</label>
+                <input type="text" class="input-control rec-discharge" value="${escapeHtml(rec.dischargeDate || "")}" placeholder="예: 2025.05.05 또는 20250505" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">총입원일수 (자동계산)</label>
+                <input type="text" class="input-control rec-staydays" value="${escapeHtml((calcStayDays(rec.admissionDate, rec.dischargeDate) || rec.stayDays) ? `${calcStayDays(rec.admissionDate, rec.dischargeDate) || rec.stayDays}일` : "")}" placeholder="입원·퇴원일 입력 시 자동" readonly />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label">최초발병일</label>
+                <input type="text" class="input-control rec-onset" value="${escapeHtml(rec.onsetDate)}" placeholder="예: 2023.05.10" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">완치일</label>
+                <input type="text" class="input-control rec-recovery" value="${escapeHtml(rec.currentlyTreating ? "" : rec.recoveryDate)}" placeholder="${rec.currentlyTreating ? "현재치료중 체크됨" : "예: 2023.06.01"}" ${rec.currentlyTreating ? "disabled" : ""} />
+                <label class="inline-check">
+                  <input type="checkbox" class="rec-treating" ${rec.currentlyTreating ? "checked" : ""} />
+                  <span>현재치료중</span>
+                </label>
+              </div>
+            </div>
+          `;
+          const catSelect = recCard.querySelector(".rec-category");
+          catSelect.value = rec.category;
+          catSelect.addEventListener("change", (e) => { rec.category = e.target.value; });
+          recCard.querySelector(".rec-condition").addEventListener("input", (e) => { rec.condition = e.target.value; });
+          recCard.querySelector(".rec-treatment").addEventListener("input", (e) => { rec.treatmentDetail = e.target.value; });
+          recCard.querySelector(".rec-hospital").addEventListener("input", (e) => { rec.hospital = e.target.value; });
+          const q6bAdm = recCard.querySelector(".rec-admission");
+          const q6bDis = recCard.querySelector(".rec-discharge");
+          const q6bStay = recCard.querySelector(".rec-staydays");
+          if (q6bAdm && q6bDis && q6bStay) {
+            const syncQ6bStay = () => {
+              rec.admissionDate = q6bAdm.value;
+              rec.dischargeDate = q6bDis.value;
+              const days = calcStayDays(rec.admissionDate, rec.dischargeDate);
+              rec.stayDays = days;
+              q6bStay.value = days ? `${days}일` : "";
+            };
+            q6bAdm.addEventListener("input", syncQ6bStay);
+            q6bDis.addEventListener("input", syncQ6bStay);
+          }
+          recCard.querySelector(".rec-onset").addEventListener("input", (e) => { rec.onsetDate = e.target.value; });
+          const recRecovery = recCard.querySelector(".rec-recovery");
+          recRecovery.addEventListener("input", (e) => { if (!rec.currentlyTreating) rec.recoveryDate = e.target.value; });
+          recCard.querySelector(".rec-treating").addEventListener("change", (e) => {
+            rec.currentlyTreating = e.target.checked;
+            renderQ6bRecords();
+          });
+          const remBtn = recCard.querySelector(".btn-remove");
+          if (remBtn) {
+            remBtn.addEventListener("click", () => {
+              state.q6b.records.splice(idx, 1);
+              renderQ6bRecords();
+            });
+          }
+          containerRec.appendChild(recCard);
+        });
+      }
+
+      function syncQ6bPanel() {
+        const hasPeriod = !state.q6b.none && state.q6b.periods.length > 0;
+        q6bPanel.classList.toggle("open", hasPeriod);
+        if (hasPeriod) renderQ6bRecords();
+      }
+
+      q6bNoneCb.addEventListener("change", () => {
+        state.q6b.none = q6bNoneCb.checked;
+        q6bNoneLabel.classList.toggle("active", state.q6b.none);
+        if (state.q6b.none) {
+          state.q6b.periods = [];
+          q6bPeriodCbs.forEach((cb) => {
+            cb.checked = false;
+            cb.closest(".chip-label").classList.remove("active");
+          });
+        }
+        q6bPeriodCbs.forEach((cb) => cb.closest(".chip-label").classList.toggle("disabled", state.q6b.none));
+        syncQ6bPanel();
+      });
+
+      q6bPeriodCbs.forEach((cb) => {
+        cb.addEventListener("click", () => {
+          const alreadySelected = state.q6b.periods.length === 1 && state.q6b.periods[0] === cb.value;
+          if (alreadySelected) {
+            cb.checked = false;
+            state.q6b.periods = [];
+            q6bPeriodCbs.forEach((item) => item.closest(".chip-label").classList.remove("active"));
+            syncQ6bPanel();
+            return;
+          }
+          state.q6b.none = false;
+          q6bNoneCb.checked = false;
+          q6bNoneLabel.classList.remove("active");
+          state.q6b.periods = [cb.value];
+          q6bPeriodCbs.forEach((item) => {
+            const isMatch = item.value === cb.value;
+            item.checked = isMatch;
+            item.closest(".chip-label").classList.toggle("active", isMatch);
+            item.closest(".chip-label").classList.remove("disabled");
+          });
+          state.q6b.records.forEach((rec) => { rec.category = cb.value; });
+          syncQ6bPanel();
+        });
+      });
+
+      q6bAddBtn.addEventListener("click", () => {
+        state.q6b.records.push(createEmptyMedicalRecord(state.q6b.periods[0] || ""));
+        renderQ6bRecords();
+      });
+
+      // 6-2번 건강검진 이상여부
+      document.querySelectorAll(".q6c-exam-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.q6c.examDone = btn.dataset.val;
+          document.querySelectorAll(".q6c-exam-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+          const isYes = state.q6c.examDone === "예";
+          document.getElementById("q6c-followup-wrap").classList.toggle("open", isYes);
+          if (!isYes) {
+            state.q6c.examDate = "";
+            const q6cDateEl = document.getElementById("q6c-exam-date");
+            if (q6cDateEl) q6cDateEl.value = "";
+            state.q6c.abnormalityHeard = null;
+            state.q6c.abnormalityDetail = "";
+            document.querySelectorAll(".q6c-abn-pill").forEach((b) => b.classList.remove("selected"));
+            document.getElementById("q6c-detail-wrap").classList.remove("open");
+            document.getElementById("q6c-detail").value = "";
+          }
+        });
+      });
+
+      document.querySelectorAll(".q6c-abn-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.q6c.abnormalityHeard = btn.dataset.val;
+          document.querySelectorAll(".q6c-abn-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+          document.getElementById("q6c-detail-wrap").classList.toggle("open", state.q6c.abnormalityHeard === "예");
+        });
+      });
+
+      const q6cDateInput = document.getElementById("q6c-exam-date");
+      if (q6cDateInput) {
+        q6cDateInput.addEventListener("input", (e) => {
+          state.q6c.examDate = e.target.value;
+        });
+      }
+      document.getElementById("q6c-detail").addEventListener("input", (e) => {
+        state.q6c.abnormalityDetail = e.target.value;
       });
 
       // 7번 직업
@@ -1187,9 +1550,13 @@
           }
           cb.closest(".chip-label").classList.toggle("active", cb.checked);
 
-          const defaultCat = m.selected[0] || "";
+          const hasExamNow = m.selected.some((opt) => opt.includes("추가검사") || opt.includes("재검사"));
+          const allowedCats = (qId === 3 || hasExamNow)
+            ? Array.from(new Set([...m.selected, "1) 추가검사", "2) 재검사"]))
+            : m.selected;
+          const defaultCat = allowedCats[0] || "";
           m.records.forEach((rec) => {
-            if (!rec.category || (m.selected.length > 0 && !m.selected.includes(rec.category))) {
+            if (!rec.category || (allowedCats.length > 0 && !allowedCats.includes(rec.category))) {
               rec.category = defaultCat;
             }
           });
@@ -1223,19 +1590,103 @@
       }
     }
 
+    function getCategoryExample(category, fallbackSelected = []) {
+      const text = String(category || "");
+      if (text.includes("수술")) {
+        return {
+          condition: "예: 충수염, 백내장, 자궁근종, 디스크",
+          treatment: "예: 충수절제술, 인공수정체삽입술, 복강경수술"
+        };
+      }
+      if (text.includes("입원")) {
+        return {
+          condition: "예: 폐렴, 요로결석, 골절, 급성장염",
+          treatment: "예: 4일 입원치료, 수액·항생제 치료"
+        };
+      }
+      if (text.includes("투약")) {
+        return {
+          condition: "예: 고혈압, 고지혈증, 역류성식도염, 비염",
+          treatment: "예: 혈압약 처방, 위장약 14일 처방"
+        };
+      }
+      if (text.includes("추가검사") || text.includes("재검사")) {
+        return {
+          condition: "예: 갑상선결절, 간수치상승, 용종 의심",
+          treatment: "예: 초음파 재검사, 조직검사, CT 정밀검사"
+        };
+      }
+      if (text.includes("의심소견")) {
+        return {
+          condition: "예: 당뇨병 의심, 고지혈증 의심, 결핵 의심",
+          treatment: "예: 소견서 발급, 추적관찰 권고"
+        };
+      }
+      if (text.includes("확정진단")) {
+        return {
+          condition: "예: 고혈압, 당뇨병, 갑상선기능저하증",
+          treatment: "예: 확진 판정, 약물·식이요법 안내"
+        };
+      }
+      if (text.includes("치료")) {
+        return {
+          condition: "예: 급성기관지염, 요추염좌, 장염",
+          treatment: "예: 물리치료, 통원치료, 네블라이저 치료"
+        };
+      }
+      if (fallbackSelected.length > 0 && category !== fallbackSelected[0]) {
+        return getCategoryExample(fallbackSelected[0], []);
+      }
+      return {
+        condition: "예: 고혈압, 위염, 허리염좌",
+        treatment: "예: 통원치료, 약물처방, 입원, 수술"
+      };
+    }
+
+    function parseFlexDate(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return null;
+      let m = s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/);
+      if (!m) {
+        const digits = s.replace(/\D/g, "");
+        if (digits.length === 8) {
+          m = [digits, digits.slice(0, 4), digits.slice(4, 6), digits.slice(6, 8)];
+        }
+      }
+      if (!m) return null;
+      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      const dt = new Date(Date.UTC(y, mo - 1, d));
+      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+      return dt;
+    }
+
+    function calcStayDays(admStr, disStr) {
+      const a = parseFlexDate(admStr);
+      const d = parseFlexDate(disStr);
+      if (!a || !d) return "";
+      const diff = Math.round((d.getTime() - a.getTime()) / 86400000) + 1;
+      return diff > 0 ? String(diff) : "";
+    }
+
     function renderMedicalRecords(qId) {
       const m = state.medical[qId];
       const container = document.getElementById(`med-records-${qId}`);
       container.innerHTML = "";
 
-      const catOptionsHtml = m.selected
+      const hasExamOpt = m.selected.some((opt) => opt.includes("추가검사") || opt.includes("재검사"));
+      const optionList = (qId === 3 || hasExamOpt)
+        ? Array.from(new Set([...m.selected, "1) 추가검사", "2) 재검사"]))
+        : m.selected;
+
+      const catOptionsHtml = optionList
         .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
         .join("");
 
       m.records.forEach((rec, idx) => {
-        if (!rec.category && m.selected.length > 0) {
-          rec.category = m.selected[0];
+        if (!rec.category && optionList.length > 0) {
+          rec.category = optionList[0];
         }
+        const ex = getCategoryExample(rec.category, optionList);
 
         const recCard = document.createElement("div");
         recCard.className = "record-card";
@@ -1250,26 +1701,59 @@
           </div>
           <div class="grid-2">
             <div class="field-group">
-              <label class="field-label">구분(선택 항목)</label>
-              <select class="select-control rec-category">
-                ${catOptionsHtml}
-              </select>
+              <label class="field-label">${qId === 3 ? "구분(추가검사·재검사 개별 선택 가능)" : "구분(선택 항목)"}</label>
+              ${
+                qId === 3
+                  ? `<div class="chip-group rec-q3-chips" style="margin-top:4px;">
+                       ${["1) 추가검사", "2) 재검사"].map((opt) => {
+                         const activeCats = Array.isArray(rec.categories) && rec.categories.length > 0
+                           ? rec.categories
+                           : (rec.category ? [rec.category] : []);
+                         const checked = activeCats.includes(opt);
+                         return `<label class="chip-label ${checked ? "active" : ""}" style="padding:6px 10px; font-size:0.84rem;">
+                           <input type="checkbox" class="rec-q3-cat-cb" value="${escapeHtml(opt)}" ${checked ? "checked" : ""} />
+                           <span>${escapeHtml(opt)}</span>
+                         </label>`;
+                       }).join("")}
+                     </div>`
+                  : `<select class="select-control rec-category">
+                       ${catOptionsHtml}
+                     </select>`
+              }
             </div>
             <div class="field-group">
               <label class="field-label">질병명(증상) 또는 신체상해</label>
-              <input type="text" class="input-control rec-condition" value="${escapeHtml(rec.condition)}" placeholder="예: 고혈압, 급성위염, 허리염좌" />
+              <input type="text" class="input-control rec-condition" value="${escapeHtml(rec.condition)}" placeholder="${escapeHtml(ex.condition)}" />
             </div>
           </div>
           <div class="grid-2">
             <div class="field-group">
               <label class="field-label">치료내용</label>
-              <input type="text" class="input-control rec-treatment" value="${escapeHtml(rec.treatmentDetail)}" placeholder="예: 약물처방, 통원치료, 입원, 수술" />
+              <input type="text" class="input-control rec-treatment" value="${escapeHtml(rec.treatmentDetail)}" placeholder="${escapeHtml(ex.treatment)}" />
             </div>
             <div class="field-group">
               <label class="field-label">치료병원</label>
               <input type="text" class="input-control rec-hospital" value="${escapeHtml(rec.hospital)}" placeholder="예: OO내과의원, △△병원" />
             </div>
           </div>
+          ${
+            (String(rec.category || "").includes("수술") || String(rec.category || "").includes("입원"))
+              ? `<div class="grid-3">
+                   <div class="field-group">
+                     <label class="field-label">입원일</label>
+                     <input type="text" class="input-control rec-admission" value="${escapeHtml(rec.admissionDate || "")}" placeholder="예: 2025.05.01 또는 20250501" />
+                   </div>
+                   <div class="field-group">
+                     <label class="field-label">퇴원일</label>
+                     <input type="text" class="input-control rec-discharge" value="${escapeHtml(rec.dischargeDate || "")}" placeholder="예: 2025.05.05 또는 20250505" />
+                   </div>
+                   <div class="field-group">
+                     <label class="field-label">총입원일수 (자동계산)</label>
+                     <input type="text" class="input-control rec-staydays" value="${escapeHtml(calcStayDays(rec.admissionDate, rec.dischargeDate) || rec.stayDays || "")}" placeholder="입원·퇴원일 입력 시 자동" readonly />
+                   </div>
+                 </div>`
+              : ""
+          }
           <div class="grid-2">
             <div class="field-group">
               <label class="field-label">
@@ -1311,10 +1795,25 @@
         `;
 
         const catSelect = recCard.querySelector(".rec-category");
-        catSelect.value = rec.category;
-        catSelect.addEventListener("change", (e) => {
-          rec.category = e.target.value;
-        });
+        if (catSelect) {
+          catSelect.value = rec.category;
+          catSelect.addEventListener("change", (e) => {
+            rec.category = e.target.value;
+            rec.categories = e.target.value ? [e.target.value] : [];
+            renderMedicalRecords(qId);
+          });
+        }
+        const q3Cbs = recCard.querySelectorAll(".rec-q3-cat-cb");
+        if (q3Cbs.length > 0) {
+          q3Cbs.forEach((cb) => {
+            cb.addEventListener("change", () => {
+              const picked = Array.from(recCard.querySelectorAll(".rec-q3-cat-cb:checked")).map((el) => el.value);
+              rec.categories = picked;
+              rec.category = picked.join(", ");
+              cb.closest(".chip-label").classList.toggle("active", cb.checked);
+            });
+          });
+        }
 
         recCard.querySelector(".rec-condition").addEventListener("input", (e) => {
           rec.condition = e.target.value;
@@ -1325,6 +1824,20 @@
         recCard.querySelector(".rec-hospital").addEventListener("input", (e) => {
           rec.hospital = e.target.value;
         });
+        const admInput = recCard.querySelector(".rec-admission");
+        const disInput = recCard.querySelector(".rec-discharge");
+        const stayInput = recCard.querySelector(".rec-staydays");
+        if (admInput && disInput && stayInput) {
+          const syncStay = () => {
+            rec.admissionDate = admInput.value;
+            rec.dischargeDate = disInput.value;
+            const days = calcStayDays(rec.admissionDate, rec.dischargeDate);
+            rec.stayDays = days;
+            stayInput.value = days ? `${days}일` : "";
+          };
+          admInput.addEventListener("input", syncStay);
+          disInput.addEventListener("input", syncStay);
+        }
         recCard.querySelector(".rec-onset").addEventListener("input", (e) => {
           rec.onsetDate = e.target.value;
         });
@@ -1558,6 +2071,49 @@
       });
     }
 
+    function formatQ1OptionLabel(opt) {
+      if (opt === "6) 투약") return "투약(약처방)";
+      return opt;
+    }
+
+    function renderQ1QuickRows() {
+      const wrap = document.getElementById("q1-quick-rows");
+      if (!wrap) return;
+      const selected = state.medical[1].selected;
+      wrap.innerHTML = "";
+
+      selected.forEach((opt) => {
+        const labelText = formatQ1OptionLabel(opt);
+        const row = document.createElement("div");
+        row.className = "q1-quick-row";
+
+        const lbl = document.createElement("label");
+        lbl.className = "q1-quick-label";
+        lbl.textContent = labelText;
+
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "input-control";
+        inp.placeholder = `${labelText} 병명 입력 (예: 고혈압, 감기)`;
+        inp.value = state.q1QuickConditions[opt] || "";
+        inp.addEventListener("input", (e) => {
+          state.q1QuickConditions[opt] = e.target.value;
+          if (state.medical[1].records.length > 0) {
+            const firstRec = state.medical[1].records[0];
+            if (firstRec.category === opt || !firstRec.condition.trim()) {
+              firstRec.condition = e.target.value;
+              const recCondInput = document.querySelector("#med-records-1 .rec-condition");
+              if (recCondInput) recCondInput.value = e.target.value;
+            }
+          }
+        });
+
+        row.appendChild(lbl);
+        row.appendChild(inp);
+        wrap.appendChild(row);
+      });
+    }
+
     function buildSummaryMessage() {
       const trimmedAuthor = (state.authorName || "").trim();
       const lines = [];
@@ -1576,16 +2132,28 @@
         if (m.none) {
           noneMedicalNums.push(`${q}번`);
         } else if (m.selected.length > 0) {
-          const block = [`▶ ${q}번: ${m.selected.join(", ")}`];
+          const displayOpts = q === 1
+            ? m.selected.map((opt) => formatQ1OptionLabel(opt))
+            : m.selected;
+          const block = [`▶ ${q}번: ${displayOpts.join(", ")}`];
           m.records.forEach((rec, i) => {
             const endText = rec.currentlyTreating ? "현재치료중" : (rec.recoveryDate || "미기재");
             const periodText = `${rec.onsetDate || "발병일 미기재"} ~ ${endText}`;
+            const recCatText = (q === 3 && Array.isArray(rec.categories) && rec.categories.length > 0)
+              ? rec.categories.join(" + ")
+              : (rec.category || "-");
             block.push(
-              `  · [${i + 1}] ${rec.category || "-"} | ${rec.condition || "-"}`
+              `  · [${i + 1}] ${recCatText} | ${rec.condition || "-"}`
             );
             block.push(
               `    치료: ${rec.treatmentDetail || "-"} / 병원: ${rec.hospital || "-"}`
             );
+            const daysCalc = calcStayDays(rec.admissionDate, rec.dischargeDate) || rec.stayDays;
+            if (rec.admissionDate || rec.dischargeDate || daysCalc) {
+              block.push(
+                `    입원: ${rec.admissionDate || "-"} ~ ${rec.dischargeDate || "-"} (총 ${daysCalc ? `${daysCalc}일` : "-"})`
+              );
+            }
             block.push(
               `    기간: ${periodText} (완치:${rec.cured}, 재발:${rec.recurred})`
             );
@@ -1603,6 +2171,33 @@
         lines.push(`· 미선택(1~6번): ${unselectedMedicalNums.join(", ")}`);
       }
       activeMedicalBlocks.forEach((b) => lines.push(b));
+
+      if (state.q6b.none) {
+        lines.push("6-1. N년 입원/수술: 해당 없음");
+      } else if (state.q6b.periods.length > 0) {
+        lines.push(`▶ 6-1. N년 입원/수술: ${state.q6b.periods.join(", ")}`);
+        state.q6b.records.forEach((rec, i) => {
+          const endText = rec.currentlyTreating ? "현재치료중" : (rec.recoveryDate || "미기재");
+          const daysCalc = calcStayDays(rec.admissionDate, rec.dischargeDate) || rec.stayDays;
+          const stayPart = (rec.admissionDate || rec.dischargeDate || daysCalc)
+            ? ` / 입원:${rec.admissionDate || "-"}~${rec.dischargeDate || "-"}(${daysCalc ? `${daysCalc}일` : "-"})`
+            : "";
+          lines.push(`  · [${i + 1}] ${rec.category || "-"} | ${rec.condition || "-"} (${rec.treatmentDetail || "-"}, ${rec.hospital || "-"}${stayPart}, ${rec.onsetDate || "-"} ~ ${endText})`);
+        });
+      }
+
+      if (state.q6c.examDone === "예") {
+        const examDatePart = state.q6c.examDate.trim() ? ` (검진일: ${state.q6c.examDate.trim()})` : "";
+        if (state.q6c.abnormalityHeard === "예") {
+          lines.push(`6-2. 건강검진: 예${examDatePart} / 의사 이상소견: 예 (${state.q6c.abnormalityDetail.trim() || "미기재"})`);
+        } else if (state.q6c.abnormalityHeard === "아니오") {
+          lines.push(`6-2. 건강검진: 예${examDatePart} / 의사 이상소견: 아니오`);
+        } else {
+          lines.push(`6-2. 건강검진: 예${examDatePart} / 의사 이상소견: 미선택`);
+        }
+      } else if (state.q6c.examDone === "아니오") {
+        lines.push("6-2. 건강검진: 아니오");
+      }
 
       lines.push("━━━━━━━━━━━━━━");
 
