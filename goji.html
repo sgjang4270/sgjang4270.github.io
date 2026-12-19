@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>장석근설계사와 함께하는 고지의무</title>
-  <meta property="og:title" content="장석근설계사와 함께하는 고지의무" />
-  <meta property="og:description" content="장석근 설계사 (010-3166-4270) 계약 전 알릴의무사항 체크리스트" />
+  <title>계약 전 알릴의무사항 체크리스트</title>
+  <meta property="og:title" content="계약 전 알릴의무사항 체크리스트" />
+  <meta property="og:description" content="계약 전 알릴의무사항 체크리스트" />
   <style>
     :root {
       --bg-page: #FDFDF6;
@@ -66,6 +66,28 @@
       background: rgba(255, 255, 255, 0.16);
       display: flex; align-items: center; justify-content: center;
       font-size: 1.65rem; flex-shrink: 0;
+    }
+
+    .designer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .designer-pill a {
+      color: #FFE033;
+      text-decoration: none;
+      font-weight: 800;
     }
 
     .progress-sticky {
@@ -161,6 +183,7 @@
       .hero-banner { padding: 14px 14px; border-radius: 14px; }
       .hero-title { font-size: 1.38rem; }
       .hero-icon { width: 42px; height: 42px; font-size: 1.35rem; }
+      .designer-pill { font-size: 0.76rem; padding: 3px 10px; gap: 4px; flex-wrap: wrap; justify-content: center; white-space: normal; }
       .progress-sticky { padding: 10px 12px; }
       .question-card { padding: 14px 12px 16px; border-radius: 14px; margin-top: 10px; }
       .q-title { font-size: 0.96rem; line-height: 1.4; }
@@ -173,6 +196,11 @@
       .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 6px; }
       .step-dots { grid-template-columns: repeat(7, 1fr); gap: 4px; }
       .step-btn { font-size: 0.74rem; padding: 4px 0; }
+      .modal-backdrop { align-items: flex-end; padding: 10px 8px; }
+      .modal-card { max-height: 90dvh; padding: 16px 14px; border-radius: 16px 16px 12px 12px; gap: 10px; }
+      .summary-textarea { min-height: 210px; max-height: 44dvh; font-size: 0.82rem; }
+      .modal-actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; position: sticky; bottom: 0; background: #FFFFFF; padding-top: 4px; }
+      .btn-secondary, .btn-copy { width: 100%; min-height: 46px; justify-content: center; }
     }
   </style>
 </head>
@@ -181,9 +209,9 @@
     <header class="hero-banner">
       <div class="hero-icon" aria-hidden="true">📋</div>
       <div class="hero-title-group">
-        <div class="hero-sub">장석근 설계사와 함께하는</div>
+        <div class="designer-pill" id="heroDesignerBadge">담당: 장석근 설계사 · <a href="tel:010-3166-4270">010-3166-4270</a></div>
         <h1 class="hero-title">계약 전 알릴의무사항</h1>
-        <div class="hero-desc">해당하는 항목을 체크하고 세부 내용을 정확히 입력해 주세요.</div>
+        <div class="hero-desc" style="display:inline-block; margin-top:10px; padding:6px 15px; border-radius:999px; background:rgba(255,248,214,0.22); border:1px solid rgba(255,224,130,0.75); color:#FFFDF0; font-weight:700; font-size:0.88rem; line-height:1.4; letter-spacing:-0.2px; opacity:1; box-shadow:0 2px 6px rgba(0,0,0,0.12);">※ 정확히 기재하지 않으시면 보험금이 미지급되거나 보험이 해지될 수 있습니다.</div>
       </div>
       <div class="hero-icon" aria-hidden="true">🛡️</div>
     </header>
@@ -207,14 +235,14 @@
           <span>● 작성자(고객) 성함</span>
           <span style="background:#EFF6FF; color:#1D4ED8; font-size:0.76rem; font-weight:700; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">선택 입력</span>
         </label>
-        <input type="text" class="input-control" id="author-name-input" placeholder="예: 홍길동 (입력 시 문자 내용 상단에 함께 표시됩니다)" />
+        <input type="text" class="input-control" id="author-name-input" placeholder="예: 홍길동 (입력 시 요약 내용 상단에 함께 표시됩니다)" />
       </div>
     </section>
 
     <footer class="footer-box">
-      <div class="recipient-line">문자 수신인 · 장석근 설계사 · 010-3166-4270</div>
+      <div class="recipient-line" id="footerRecipientLine">내용 복사 후 장석근 설계사(010-3166-4270)에게 전달해 주세요.</div>
       <p>입력 내용은 서버에 저장되지 않습니다. 주민등록번호는 입력하지 마세요.</p>
-      <p>입력완료를 누르면 요약 내용 확인 후 문자 앱으로 전송할 수 있습니다.</p>
+      <p>입력완료를 누르면 요약 내용을 확인한 뒤 복사해 전달할 수 있습니다.</p>
       <button type="button" class="btn-submit" id="btnSubmit">입력완료 →</button>
     </footer>
   </div>
@@ -224,12 +252,13 @@
       <div class="modal-title" id="modalTitle">계약 전 알릴의무사항 요약</div>
       <textarea class="summary-textarea" id="summaryText" readonly></textarea>
       <div id="smsLengthNotice" style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; border-radius:10px; padding:8px 12px; font-size:0.81rem; line-height:1.45; font-weight:600;">
-        ※ 내역이 길면 문자 앱에서 일부가 잘릴 수 있어요. 전송 후 누락이 보이면 <strong>내용 복사하기</strong>로 붙여넣어 주세요.
+        ※ <strong>내용 복사하기</strong> 클릭 → 카카오톡에 붙여넣기<br />
+        ※ 복사가 안 되면 위 요약 창을 길게 눌러 복사해 주세요.
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-secondary" id="btnCloseModal">닫기</button>
         <button type="button" class="btn-copy" id="btnCopyText">내용 복사하기</button>
-        <a class="btn-sms" id="btnSendSms" href="#">문자 앱으로 전송하기</a>
+        
       </div>
     </div>
   </div>
@@ -1479,8 +1508,11 @@
       const trimmedAuthor = (state.authorName || "").trim();
       const lines = [];
       const planLabel = state.planType === "simple" ? "간편(유병자)" : "건강체";
-      lines.push(trimmedAuthor ? `[${DESIGNER_NAME} 설계사] 알릴의무·${planLabel} (${trimmedAuthor})` : `[${DESIGNER_NAME} 설계사] 계약 전 알릴의무사항·${planLabel}`);
-      lines.push("━━━━━━━━━━━━━━");
+      lines.push(trimmedAuthor ? `[${trimmedAuthor} 고객님] 알릴의무사항 (${planLabel})` : `[계약 전 알릴의무사항] ${planLabel}`);
+      if (DESIGNER_NAME || DESIGNER_PHONE) {
+        const dInfo = [DESIGNER_NAME ? `${DESIGNER_NAME} 설계사` : "", DESIGNER_PHONE].filter(Boolean).join(" · ");
+        lines.push(`■담당 : ${dInfo}`);
+      }
 
       const noneList = [];
       const activeBlocks = [];
@@ -1491,16 +1523,20 @@
         if (m.none) noneList.push(`${displayLabel}번`);
         else if (m.selected.length > 0) {
           const displayOpts = qId === 1 ? m.selected.map(formatQ1OptionLabel) : m.selected;
-          const block = [`▶ ${displayLabel}번: ${displayOpts.join(", ")}`];
+          const block = [`■${displayLabel}번 : ${displayOpts.join(", ")}`];
           m.records.forEach((rec, i) => {
             const endText = rec.currentlyTreating ? "현재치료중" : (rec.recoveryDate || "미기재");
             const recCatText = (qId === 3 && Array.isArray(rec.categories) && rec.categories.length > 0) ? rec.categories.join(" + ") : (rec.category || "-");
             const elapsedPart = (qId === 6 && rec.elapsedPeriod) ? ` (${rec.elapsedPeriod})` : "";
-            block.push(`  · [${i + 1}] ${recCatText}${elapsedPart} | ${rec.condition || "-"}`);
-            block.push(`    치료: ${rec.treatmentDetail || "-"} / 병원: ${rec.hospital || "-"}`);
+            block.push(`  - [${i + 1}] ${recCatText}${elapsedPart} : ${rec.condition || "-"}`);
+            if (rec.treatmentDetail) block.push(`    치료내용 : ${rec.treatmentDetail}`);
+            if (rec.hospital) block.push(`    치료병원 : ${rec.hospital}`);
             const daysCalc = calcStayDays(rec.admissionDate, rec.dischargeDate) || rec.stayDays;
-            if (rec.admissionDate || rec.dischargeDate || daysCalc) block.push(`    입원: ${rec.admissionDate || "-"} ~ ${rec.dischargeDate || "-"} (총 ${daysCalc ? `${daysCalc}일` : "-"})`);
-            block.push(`    기간: ${rec.onsetDate || "발병일 미기재"} ~ ${endText} (완치:${rec.cured}, 재발:${rec.recurred})`);
+            if (rec.admissionDate || rec.dischargeDate || daysCalc) {
+              block.push(`    입원기간 : ${rec.admissionDate || "-"} ~ ${rec.dischargeDate || "-"} (${daysCalc ? `${daysCalc}일` : "-"})`);
+            }
+            block.push(`    발병·완치 : ${rec.onsetDate || "미기재"} ~ ${endText}`);
+            block.push(`    완치·재발 : 완치 ${rec.cured} / 재발 ${rec.recurred}`);
           });
           activeBlocks.push(block.join("\n"));
         } else unselectedList.push(`${displayLabel}번`);
@@ -1516,43 +1552,55 @@
       } else {
         if (state.q1_1.none) noneList.push("1-1번");
         else if (state.q1_1.selected.length > 0) {
-          const b = [`▶ 1-1번: ${state.q1_1.selected.join(", ")}`];
+          const b = [`■1-1번 : ${state.q1_1.selected.join(", ")}`];
           state.q1_1.records.forEach((rec, i) => {
-            b.push(`  · [${i + 1}] ${rec.category || "-"} | ${rec.condition || "-"}`);
-            b.push(`    치료: ${rec.treatmentDetail || "-"} / 병원: ${rec.hospital || "-"} / 일자: ${rec.onsetDate || "-"} ~ ${rec.recoveryDate || "-"}`);
+            b.push(`  - [${i + 1}] ${rec.category || "-"} : ${rec.condition || "-"}`);
+            if (rec.treatmentDetail) b.push(`    치료내용 : ${rec.treatmentDetail}`);
+            if (rec.hospital) b.push(`    치료병원 : ${rec.hospital}`);
             const d11 = calcStayDays(rec.admissionDate, rec.dischargeDate) || rec.stayDays;
-            if (rec.admissionDate || rec.dischargeDate || d11) b.push(`    입원: ${rec.admissionDate || "-"} ~ ${rec.dischargeDate || "-"} (총 ${d11 ? `${d11}일` : "-"})`);
+            if (rec.admissionDate || rec.dischargeDate || d11) {
+              b.push(`    입원기간 : ${rec.admissionDate || "-"} ~ ${rec.dischargeDate || "-"} (${d11 ? `${d11}일` : "-"})`);
+            }
+            if (rec.onsetDate || rec.recoveryDate) b.push(`    일자 : ${rec.onsetDate || "-"} ~ ${rec.recoveryDate || "-"}`);
           });
           activeBlocks.push(b.join("\n"));
         } else unselectedList.push("1-1번");
 
         if (state.q1_2.none) noneList.push("1-2번");
         else if (state.q1_2.selected.length > 0) {
-          activeBlocks.push(`▶ 1-2번(고혈압·당뇨): ${state.q1_2.selected[0]}`);
+          activeBlocks.push(`■1-2번(고혈압·당뇨) : ${state.q1_2.selected[0]}`);
         } else unselectedList.push("1-2번");
 
         if (state.q6_1.none) noneList.push("6번");
         else if (state.q6_1.period) {
-          const b = [`▶ 6번(N년 입원/수술): ${state.q6_1.period}`];
+          const b = [`■6번(입원·수술) : ${state.q6_1.period}`];
           (state.q6_1.records || []).forEach((rec, i) => {
             const endText = rec.currentlyTreating ? "현재치료중" : (rec.recoveryDate || "미기재");
-            b.push(`  · [${i + 1}] ${rec.category || "입원/수술"} | ${rec.condition || "-"}`);
-            b.push(`    치료: ${rec.treatmentDetail || "-"} / 병원: ${rec.hospital || "-"}`);
+            b.push(`  - [${i + 1}] ${rec.category || "입원/수술"} : ${rec.condition || "-"}`);
+            if (rec.treatmentDetail) b.push(`    치료내용 : ${rec.treatmentDetail}`);
+            if (rec.hospital) b.push(`    치료병원 : ${rec.hospital}`);
             const daysCalc = calcStayDays(rec.admissionDate, rec.dischargeDate) || rec.stayDays;
-            if (rec.admissionDate || rec.dischargeDate || daysCalc) b.push(`    입원: ${rec.admissionDate || "-"} ~ ${rec.dischargeDate || "-"} (총 ${daysCalc ? `${daysCalc}일` : "-"})`);
-            b.push(`    기간: ${rec.onsetDate || "발병일 미기재"} ~ ${endText} (완치:${rec.cured}, 재발:${rec.recurred})`);
+            if (rec.admissionDate || rec.dischargeDate || daysCalc) {
+              b.push(`    입원기간 : ${rec.admissionDate || "-"} ~ ${rec.dischargeDate || "-"} (${daysCalc ? `${daysCalc}일` : "-"})`);
+            }
+            b.push(`    발병·완치 : ${rec.onsetDate || "미기재"} ~ ${endText}`);
+            b.push(`    완치·재발 : 완치 ${rec.cured} / 재발 ${rec.recurred}`);
           });
           activeBlocks.push(b.join("\n"));
         } else unselectedList.push("6번");
 
         if (state.q5_1.none) noneList.push("7번");
         else if (state.q5_1.diseases.length > 0) {
-          const b = [`▶ 7번(6대질병): ${state.q5_1.diseases.join(", ")}`];
+          const b = [`■7번(6대질병) : ${state.q5_1.diseases.join(", ")}`];
           state.q5_1.records.forEach((rec, i) => {
-            b.push(`  · [${i + 1}] ${rec.category || "진단/입원/수술"} | ${rec.condition || state.q5_1.diseases.join(", ")}`);
-            b.push(`    치료: ${rec.treatmentDetail || "-"} / 병원: ${rec.hospital || "-"} / 일자: ${rec.onsetDate || "-"} / 상태: ${rec.recoveryDate || "-"}`);
+            b.push(`  - [${i + 1}] ${rec.category || "진단/입원/수술"} : ${rec.condition || state.q5_1.diseases.join(", ")}`);
+            if (rec.treatmentDetail) b.push(`    치료내용 : ${rec.treatmentDetail}`);
+            if (rec.hospital) b.push(`    치료병원 : ${rec.hospital}`);
             const d51 = calcStayDays(rec.admissionDate, rec.dischargeDate) || rec.stayDays;
-            if (rec.admissionDate || rec.dischargeDate || d51) b.push(`    입원: ${rec.admissionDate || "-"} ~ ${rec.dischargeDate || "-"} (총 ${d51 ? `${d51}일` : "-"})`);
+            if (rec.admissionDate || rec.dischargeDate || d51) {
+              b.push(`    입원기간 : ${rec.admissionDate || "-"} ~ ${rec.dischargeDate || "-"} (${d51 ? `${d51}일` : "-"})`);
+            }
+            if (rec.onsetDate || rec.recoveryDate) b.push(`    일자·상태 : ${rec.onsetDate || "-"} / ${rec.recoveryDate || "-"}`);
           });
           activeBlocks.push(b.join("\n"));
         } else unselectedList.push("7번");
@@ -1560,65 +1608,84 @@
         appendMedical(6, "8");
       }
 
-      if (noneList.length > 0) lines.push(`· 해당없음: ${noneList.join(", ")}`);
-      if (unselectedList.length > 0) lines.push(`· 미선택: ${unselectedList.join(", ")}`);
+      if (noneList.length > 0) lines.push(`■해당없음 : ${noneList.join(", ")}`);
+      if (unselectedList.length > 0) lines.push(`■미선택 : ${unselectedList.join(", ")}`);
       activeBlocks.forEach((b) => lines.push(b));
 
       if (state.q6c.examDone === "예") {
-        const examDatePart = state.q6c.examDate.trim() ? ` (검진일: ${state.q6c.examDate.trim()})` : "";
-        if (state.q6c.abnormalityHeard === "예") lines.push(`9. 건강검진: 예${examDatePart} / 의사 이상소견: 예 (${state.q6c.abnormalityDetail.trim() || "미기재"})`);
-        else if (state.q6c.abnormalityHeard === "아니오") lines.push(`9. 건강검진: 예${examDatePart} / 의사 이상소견: 아니오`);
-        else lines.push(`9. 건강검진: 예${examDatePart} / 의사 이상소견: 미선택`);
-      } else if (state.q6c.examDone === "아니오") lines.push("9. 건강검진: 아니오");
-      else lines.push("9. 건강검진: 미선택");
+        lines.push("■9. 건강검진 : 예");
+        if (state.q6c.examDate.trim()) lines.push(`■검진일 : ${state.q6c.examDate.trim()}`);
+        if (state.q6c.abnormalityHeard === "예") {
+          lines.push(`■의사 이상소견 : 예 (${state.q6c.abnormalityDetail.trim() || "미기재"})`);
+        } else if (state.q6c.abnormalityHeard === "아니오") {
+          lines.push("■의사 이상소견 : 아니오");
+        } else {
+          lines.push("■의사 이상소견 : 미선택");
+        }
+      } else if (state.q6c.examDone === "아니오") {
+        lines.push("■9. 건강검진 : 아니오");
+      } else {
+        lines.push("■9. 건강검진 : 미선택");
+      }
 
-      lines.push("━━━━━━━━━━━━━━");
+      if (state.q7.workplace.trim()) lines.push(`■회사명(상호명) : ${state.q7.workplace.trim()}`);
+      if (state.q7.jobDuty.trim()) lines.push(`■직업/하시는일 : ${state.q7.jobDuty.trim()}`);
+      if (state.q7.workArea.trim()) lines.push(`■근무지역 : ${state.q7.workArea.trim()}`);
+      if (state.q7.fieldHelp) {
+        const fhExtra = state.q7.fieldHelp === "예" && state.q7.fieldHelpDetails.length > 0 ? ` (${state.q7.fieldHelpDetails.join(", ")})` : "";
+        lines.push(`■현장·화물차 운전 : ${state.q7.fieldHelp}${fhExtra}`);
+      }
+      if (state.q7.sideJob) {
+        const sjList = state.q7.sideJobDetails.map((item) => (item === "기타 투잡" && state.q7.sideJobOther.trim() ? `기타(${state.q7.sideJobOther.trim()})` : item));
+        const sjExtra = state.q7.sideJob === "예" && sjList.length > 0 ? ` (${sjList.join(", ")})` : "";
+        lines.push(`■투잡(배달·대리) : ${state.q7.sideJob}${sjExtra}`);
+      }
+      if (state.q7.selfDelivery) {
+        const sdList = state.q7.selfDeliveryVehicles.map((item) => (item === "기타" && state.q7.selfDeliveryOther.trim() ? `기타(${state.q7.selfDeliveryOther.trim()})` : item));
+        const sdExtra = state.q7.selfDelivery === "예" && sdList.length > 0 ? ` (${sdList.join(", ")})` : "";
+        lines.push(`■자영업 직접배달 : ${state.q7.selfDelivery}${sdExtra}`);
+      }
 
-      const fieldHelpSummary = state.q7.fieldHelp === "예" ? `현장지원·화물차운전 예${state.q7.fieldHelpDetails.length > 0 ? `(${state.q7.fieldHelpDetails.join(", ")})` : ""}` : (state.q7.fieldHelp === "아니오" ? "현장지원·화물차운전 아니오" : "");
-      const sideJobDetailList = state.q7.sideJobDetails.map((item) => (item === "기타 투잡" && state.q7.sideJobOther.trim() ? `기타 투잡: ${state.q7.sideJobOther.trim()}` : item));
-      const sideJobSummary = state.q7.sideJob === "예" ? `투잡(배달·대리) 예${sideJobDetailList.length > 0 ? `(${sideJobDetailList.join(", ")})` : ""}` : (state.q7.sideJob === "아니오" ? "투잡(배달·대리) 아니오" : "");
-      const selfDeliveryList = state.q7.selfDeliveryVehicles.map((item) => (item === "기타" && state.q7.selfDeliveryOther.trim() ? `기타: ${state.q7.selfDeliveryOther.trim()}` : item));
-      const selfDeliverySummary = state.q7.selfDelivery === "예" ? `자영업 직접배달 예${selfDeliveryList.length > 0 ? `(${selfDeliveryList.join(", ")})` : ""}` : (state.q7.selfDelivery === "아니오" ? "자영업 직접배달 아니오" : "");
-      const jobParts = [
-        state.q7.workplace.trim() ? `회사명(상호명) ${state.q7.workplace.trim()}` : "",
-        state.q7.jobDuty.trim() ? `직업/하시는일 ${state.q7.jobDuty.trim()}` : "",
-        state.q7.workArea.trim() ? `지역 ${state.q7.workArea.trim()}` : "",
-        fieldHelpSummary, sideJobSummary, selfDeliverySummary
-      ].filter(Boolean);
-      lines.push(`10. 직업: ${jobParts.length > 0 ? jobParts.join(" / ") : "미입력"}`);
-
-      if (state.q8.none) lines.push("11. 운전: 해당 없음");
+      if (state.q8.none) lines.push("■11. 운전여부 : 해당 없음");
       else if (state.q8.vehicles.length > 0) {
         const extra = state.q8.vehicles.includes("기타(직접기재)") && state.q8.otherVehicle.trim() ? ` (${state.q8.otherVehicle.trim()})` : "";
-        lines.push(`11. 운전: ${state.q8.vehicles.join(", ")}${extra}`);
-      } else lines.push("11. 운전: 미선택");
+        lines.push(`■11. 운전여부 : ${state.q8.vehicles.join(", ")}${extra}`);
+      } else lines.push("■11. 운전여부 : 미선택");
 
-      if (state.q9.none) lines.push("12. 취미·자격증: 해당 없음");
+      if (state.q9.none) lines.push("■12. 취미·자격증 : 해당 없음");
       else if (state.q9.hobbies.length > 0 || state.q9.certificate.trim()) {
-        const freq = state.q9.hobbies.length > 0 ? (state.q9.freqCount.trim() ? `${state.q9.freqType} ${state.q9.freqCount.trim()}회` : "빈도 미기재") : "";
-        const cert = state.q9.certificate.trim() ? `자격증 ${state.q9.certificate.trim()}` : "";
-        lines.push(`12. 취미·자격증: ${[state.q9.hobbies.join(", "), freq, cert].filter(Boolean).join(" / ")}`);
-      } else lines.push("12. 취미·자격증: 미선택");
+        if (state.q9.hobbies.length > 0) {
+          const freq = state.q9.freqCount.trim() ? `${state.q9.freqType} ${state.q9.freqCount.trim()}회` : "빈도 미기재";
+          lines.push(`■12. 취미 : ${state.q9.hobbies.join(", ")} (${freq})`);
+        }
+        if (state.q9.certificate.trim()) lines.push(`■자격증 : ${state.q9.certificate.trim()}`);
+      } else lines.push("■12. 취미·자격증 : 미선택");
 
-      if (state.q10.answer === "예") lines.push(`13. 부업·겸업: 예 (${state.q10.detail.trim() || "내용 미기재"})`);
-      else if (state.q10.answer === "아니오") lines.push("13. 부업·겸업: 아니오");
-      else lines.push("13. 부업·겸업: 미선택");
+      if (state.q10.answer === "예") lines.push(`■13. 부업·겸업 : 예 (${state.q10.detail.trim() || "미기재"})`);
+      else if (state.q10.answer === "아니오") lines.push("■13. 부업·겸업 : 아니오");
+      else lines.push("■13. 부업·겸업 : 미선택");
 
       if (state.q11.answer === "예") {
-        const travelParts = [state.q11.period.trim() ? `기간 ${state.q11.period.trim()}` : "", state.q11.region.trim() ? `지역 ${state.q11.region.trim()}` : "", state.q11.purpose.trim() ? `목적 ${state.q11.purpose.trim()}` : ""].filter(Boolean);
-        lines.push(`14. 해외출국: 예 (${travelParts.length > 0 ? travelParts.join(" / ") : "내용 미기재"})`);
-      } else if (state.q11.answer === "아니오") lines.push("14. 해외출국: 아니오");
-      else lines.push("14. 해외출국: 미선택");
+        lines.push("■14. 해외출국 : 예");
+        if (state.q11.period.trim()) lines.push(`■출국기간 : ${state.q11.period.trim()}`);
+        if (state.q11.region.trim()) lines.push(`■출국지역 : ${state.q11.region.trim()}`);
+        if (state.q11.purpose.trim()) lines.push(`■출국목적 : ${state.q11.purpose.trim()}`);
+      } else if (state.q11.answer === "아니오") lines.push("■14. 해외출국 : 아니오");
+      else lines.push("■14. 해외출국 : 미선택");
 
-      lines.push(`15. 체격·수입: ${[state.q12.height.trim() ? `${state.q12.height.trim()}cm` : "-", state.q12.weight.trim() ? `${state.q12.weight.trim()}kg` : "-", state.q12.income.trim() ? `월 ${state.q12.income.trim()}만원` : "-"].join(" / ")}`);
+      lines.push(`■15. 키 : ${state.q12.height.trim() ? `${state.q12.height.trim()}cm` : "-"}`);
+      lines.push(`■몸무게 : ${state.q12.weight.trim() ? `${state.q12.weight.trim()}kg` : "-"}`);
+      lines.push(`■월수입 : ${state.q12.income.trim() ? `${state.q12.income.trim()}만원` : "-"}`);
 
-      if (state.q13.none) lines.push("16. 음주·흡연: 아니오(해당 없음)");
+      if (state.q13.none) lines.push("■16. 음주·흡연 : 아니오");
       else if (state.q13.drinking || state.q13.smoking) {
-        const dsParts = [];
-        if (state.q13.drinking) dsParts.push(`음주(${[state.q13.drinkFreq, state.q13.drinkAmount].filter(Boolean).join(", ") || "상세 미선택"})`);
-        if (state.q13.smoking) dsParts.push(`흡연(${[state.q13.smokeAmount, state.q13.smokePeriod].filter(Boolean).join(", ") || "상세 미선택"})`);
-        lines.push(`16. 음주·흡연: ${dsParts.join(" / ")}`);
-      } else lines.push("16. 음주·흡연: 미선택");
+        if (state.q13.drinking) lines.push(`■음주 : ${"[" + [state.q13.drinkFreq, state.q13.drinkAmount].filter(Boolean).join(", ") + "]"}`);
+        if (state.q13.smoking) lines.push(`■흡연 : ${"[" + [state.q13.smokeAmount, state.q13.smokePeriod].filter(Boolean).join(", ") + "]"}`);
+      } else lines.push("■16. 음주·흡연 : 미선택");
+      if (DESIGNER_NAME || DESIGNER_PHONE) {
+        lines.push("");
+        lines.push(`■전달처 : ${DESIGNER_NAME ? `${DESIGNER_NAME} 설계사` : "담당자"}${DESIGNER_PHONE ? ` (${DESIGNER_PHONE})` : ""}`);
+      }
 
       return lines.join("\n");
     }
@@ -1628,18 +1695,48 @@
       if (incomplete.length > 0) alert(`아직 체크 또는 입력이 완료되지 않은 문항이 있습니다: ${incomplete.join(", ")}`);
       const summary = buildSummaryMessage();
       document.getElementById("summaryText").value = summary;
-      const phoneDigits = DESIGNER_PHONE.replace(/[^0-9]/g, "");
       const smsLink = document.getElementById("btnSendSms");
-      const firstLine = summary.split("\n")[0] || "알릴의무";
-      smsLink.href = `sms:${phoneDigits}?body=${encodeURIComponent(summary)}&subject=${encodeURIComponent(firstLine)}`;
+      if (smsLink) smsLink.style.display = "none";
       document.getElementById("summaryModal").classList.add("open");
     });
 
     document.getElementById("btnCloseModal").addEventListener("click", () => document.getElementById("summaryModal").classList.remove("open"));
-    document.getElementById("btnCopyText").addEventListener("click", async () => {
+    let copyResetTimer = null;
+    function showCopyFeedback(btn, text) {
+      btn.textContent = text;
+      btn.classList.add("copied");
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        btn.textContent = "내용 복사하기";
+        btn.classList.remove("copied");
+      }, 2200);
+    }
+    document.getElementById("btnCopyText").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
       const textarea = document.getElementById("summaryText");
-      try { await navigator.clipboard.writeText(textarea.value); alert("요약 내용이 클립보드에 복사되었습니다."); }
-      catch { textarea.select(); document.execCommand("copy"); alert("요약 내용이 복사되었습니다."); }
+      const val = textarea.value;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(val);
+          copied = true;
+        }
+      } catch (_) {}
+      if (!copied) {
+        try {
+          textarea.focus();
+          textarea.select();
+          textarea.setSelectionRange(0, val.length);
+          copied = document.execCommand("copy");
+        } catch (_) {}
+      }
+      if (copied) {
+        showCopyFeedback(btn, "복사 완료 ✓");
+      } else {
+        textarea.focus();
+        textarea.select();
+        showCopyFeedback(btn, "직접 길게 눌러 복사");
+      }
     });
 
     renderStepDots();
