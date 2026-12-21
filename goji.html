@@ -577,7 +577,7 @@
               <span>해당 없음</span>
             </label>
           </div>
-          ${q.options.some((o) => o.includes("수술")) ? `<div class="polyp-chip-note">※ 용종제거는 수술에 해당됩니다.</div>` : ""}
+          ${q.options.some((o) => o.includes("수술")) ? `<div class="polyp-chip-note"><div style="display:flex; align-items:flex-start; gap:5px; line-height:1.5;"><span style="flex-shrink:0;">※</span><span>시술이라도 약관상 수술에 해당하면 수술입니다.<br />(예: <span style="background:#FEF9C3; color:#854D0E; padding:1px 5px; border-radius:4px;">위·대장용종절제술</span>, 스텐트, 쇄석술 등)</span></div></div>` : ""}
           ${noticesHtml}
           ${tenDiseaseHtml}
           <div class="detail-panel" id="med-panel-${q.id}">
@@ -629,7 +629,7 @@
               ${q1_1Opts.map((opt) => `<label class="chip-label" data-q11-opt="${escapeHtml(opt)}"><input type="checkbox" class="q1-1-opt-cb" value="${escapeHtml(opt)}" /><span>${escapeHtml(opt)}</span></label>`).join("")}
               <label class="chip-label none-chip" id="q1-1-none-label"><input type="checkbox" id="q1-1-none-cb" /><span>해당 없음</span></label>
             </div>
-            <div class="polyp-chip-note">※ 용종제거는 수술에 해당됩니다.</div>
+            <div class="polyp-chip-note"><div style="display:flex; align-items:flex-start; gap:5px; line-height:1.5;"><span style="flex-shrink:0;">※</span><span>시술이라도 약관상 수술에 해당하면 수술입니다.<br />(예: <span style="background:#FEF9C3; color:#854D0E; padding:1px 5px; border-radius:4px;">위·대장용종절제술</span>, 스텐트, 쇄석술 등)</span></div></div>
             <div class="notice-box">
               <p>※ 질병확정진단이란 의사로부터 병명·질환이 최종 확정되어 진단이나 판정을 받은 경우를 말합니다.</p>
               <p>※ 질병의심소견이란 의사로부터 진단서 또는 소견서를 발급받은 경우를 말합니다.</p>
@@ -671,7 +671,7 @@
           const q6_1Card = document.createElement("article");
           q6_1Card.className = "question-card";
           q6_1Card.id = "q-card-6-1";
-          const q6_1Periods = ["0년이내", "1년이내", "2년이내", "3년이내", "4년이내", "5년이내", "6년이내", "7년이내", "8년이내", "9년이내", "10년이내", "15년이내"];
+          const q6_1Periods = ["0년이내", "1년이내", "2년이내", "3년이내", "4년이내", "5년이내", "6년이내", "7년이내", "8년이내", "9년이내", "10년이내"];
           q6_1Card.innerHTML = `
             <div class="q-header">
               <span class="q-badge" style="width:auto; padding:0 9px; border-radius:999px;">6</span>
@@ -725,7 +725,7 @@
           <span class="q-badge">9</span>
           <h2 class="q-title">건강검진을 받은 적이 있습니까?</h2>
         </div>
-        <div class="polyp-chip-note" style="margin-top:0; margin-bottom:10px;">※ 용종제거는 수술에 해당됩니다.</div>
+        <div class="polyp-chip-note" style="margin-top:0; margin-bottom:10px;"><div style="display:flex; align-items:flex-start; gap:5px; line-height:1.5;"><span style="flex-shrink:0;">※</span><span>시술이라도 약관상 수술에 해당하면 수술입니다.<br />(예: <span style="background:#FEF9C3; color:#854D0E; padding:1px 5px; border-radius:4px;">위·대장용종절제술</span>, 스텐트, 쇄석술 등)</span></div></div>
         <div class="toggle-pill-group">
           <button type="button" class="toggle-pill q6c-exam-pill" data-val="예">예</button>
           <button type="button" class="toggle-pill q6c-exam-pill" data-val="아니오">아니오</button>
