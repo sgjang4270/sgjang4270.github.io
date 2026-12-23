@@ -305,7 +305,8 @@
       user-select: none;
       transition: all 0.15s ease;
       text-align: center;
-      white-space: nowrap;
+      white-space: normal;
+      line-height: 1.25;
     }
 
     .chip-label:hover {
@@ -341,6 +342,50 @@
       background: var(--accent-teal);
       border-color: var(--accent-teal);
       color: #FFFFFF;
+    }
+
+    .sub-panel-yellow {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: #FFFDF2;
+      border: 1px solid #F3E3A8;
+      border-radius: 10px;
+    }
+
+    .sub-panel-green {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: #F3FBF9;
+      border: 1px solid #B6DFD5;
+      border-radius: 10px;
+    }
+
+    .sub-panel-title-yellow {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #007A60;
+      margin-bottom: 8px;
+    }
+
+    .sub-panel-title-green {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #007A60;
+      margin-bottom: 8px;
+    }
+
+    .chip-group-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .chip-group-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     /* 하단 버튼 및 안내 */
@@ -502,8 +547,19 @@
         gap: 6px;
       }
       .chip-label {
+        font-size: 0.8rem;
+        padding: 8px 6px;
+        min-height: 40px;
+      }
+      .toggle-pill {
+        flex: 1 1 auto;
+        text-align: center;
         font-size: 0.82rem;
-        padding: 8px 8px;
+        padding: 8px 10px;
+      }
+      .sub-panel-yellow,
+      .sub-panel-green {
+        padding: 10px;
       }
     }
   </style>
@@ -616,45 +672,113 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="custJob">직업 / 하시는 일(구체적으로 기재)</label>
+          <label class="field-label" for="custWorkplace">회사명(상호명)</label>
+          <input type="text" class="input-control" id="custWorkplace" placeholder="예: OO상사, OO식당, 자택" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="custJob">하시는일(구체적으로 기재)</label>
           <input type="text" class="input-control" id="custJob" placeholder="예: 사무직, 자영업(식당 운영), 전업주부 등" />
         </div>
 
         <div class="grid-2">
           <div class="field-group">
-            <label class="field-label" for="custWorkplace">회사명(상호명)</label>
-            <input type="text" class="input-control" id="custWorkplace" placeholder="예: OO상사, OO식당, 자택" />
+            <label class="field-label" for="custWorkArea">근무지역</label>
+            <input type="text" class="input-control" id="custWorkArea" placeholder="예: 충북 단양군" />
           </div>
           <div class="field-group">
-            <label class="field-label" for="custWorkArea">근무지역</label>
-            <input type="text" class="input-control" id="custWorkArea" placeholder="예: 경북 예천군" />
+            <label class="field-label" for="custWorkDuty">취급업무</label>
+            <input type="text" class="input-control" id="custWorkDuty" placeholder="예: 서류 작성, 고객 응대, 현장 관리, 배달 등" />
           </div>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="custWorkDuty">취급업무</label>
-          <input type="text" class="input-control" id="custWorkDuty" placeholder="예: 서류 작성, 고객 응대, 현장 관리, 배달 등" />
+          <label class="field-label">사무직이면서 현장일 또는 화물차를 가끔 도와주거나 운전을 하시나요?</label>
+          <div class="toggle-pill-group" id="sideWorkGroup">
+            <button type="button" class="toggle-pill side-work-pill" data-val="예">예</button>
+            <button type="button" class="toggle-pill side-work-pill" data-val="아니요">아니요</button>
+          </div>
+          <div id="sideWorkSubGroup" style="display:none; margin-top:10px; padding:10px 12px; background:#F3FBF9; border:1px solid #B6DFD5; border-radius:10px;">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--accent-teal); margin-bottom:6px;">해당 항목 선택 (복수 선택 가능)</div>
+            <div class="chip-group" id="sideWorkChips" style="margin-bottom:8px;">
+              <label class="chip-label"><input type="checkbox" value="현장일" /><span>현장일</span></label>
+              <label class="chip-label"><input type="checkbox" value="화물차운전" /><span>화물차운전</span></label>
+            </div>
+            <label class="field-label" for="sideWorkEtc" style="margin-bottom:4px;">기타 입력</label>
+            <input type="text" class="input-control" id="sideWorkEtc" placeholder="예: 농기계 작업, 자재 상하차, 거래처 배송 등" />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:12px; padding-top:10px; border-top:1px dashed #E5E7EB;">
+          <label class="field-label">투잡으로 배달업 또는 대리운전등을 하고 있습니까?</label>
+          <div class="toggle-pill-group" id="sideJobGroup">
+            <button type="button" class="toggle-pill side-job-pill" data-val="예">예</button>
+            <button type="button" class="toggle-pill side-job-pill" data-val="아니요">아니요</button>
+          </div>
+          <div id="sideJobSubGroup" class="sub-panel-yellow">
+            <div class="sub-panel-title-yellow">무슨 일을 하시는지 선택해 주세요. (복수 선택 가능)</div>
+            <div class="chip-group-4" id="sideJobChips">
+              <label class="chip-label"><input type="checkbox" value="배달업" /><span>배달업</span></label>
+              <label class="chip-label"><input type="checkbox" value="대리운전" /><span>대리운전</span></label>
+              <label class="chip-label"><input type="checkbox" value="퀵서비스·탁송" /><span>퀵서비스·탁송</span></label>
+              <label class="chip-label"><input type="checkbox" value="기타 투잡" /><span>기타 투잡</span></label>
+            </div>
+            <div id="sideJobEtcWrap" style="display:none; margin-top:8px;">
+              <input type="text" class="input-control" id="sideJobEtcInput" placeholder="기타 투잡 내용 직접 입력" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:12px; padding-top:10px; border-top:1px dashed #E5E7EB;">
+          <label class="field-label">자영업(치킨, 피자 등)을 하면서 직접 배달을 하면서 배달료를 받고 있습니까?</label>
+          <div class="toggle-pill-group" id="selfDeliveryGroup">
+            <button type="button" class="toggle-pill self-delivery-pill" data-val="예">예</button>
+            <button type="button" class="toggle-pill self-delivery-pill" data-val="아니요">아니요</button>
+          </div>
+          <div id="selfDeliverySubGroup" class="sub-panel-green">
+            <div class="sub-panel-title-green">무엇을 타고 배달을 하시나요? (복수 선택 가능)</div>
+            <div class="chip-group-4" id="selfDeliveryChips">
+              <label class="chip-label"><input type="checkbox" value="승용차" /><span>승용차</span></label>
+              <label class="chip-label"><input type="checkbox" value="오토바이" /><span>오토바이</span></label>
+              <label class="chip-label"><input type="checkbox" value="킥보드" /><span>킥보드</span></label>
+              <label class="chip-label"><input type="checkbox" value="기타" /><span>기타</span></label>
+            </div>
+            <div id="selfDeliveryEtcWrap" style="display:none; margin-top:8px;">
+              <input type="text" class="input-control" id="selfDeliveryEtcInput" placeholder="기타 배달 수단 직접 입력" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:12px; padding-top:10px; border-top:1px dashed #E5E7EB;">
+          <label class="field-label">부업 또는 겸업, 계절적으로 종사하는 업무가 있습니까?</label>
+          <div class="toggle-pill-group" id="seasonalWorkGroup">
+            <button type="button" class="toggle-pill seasonal-work-pill" data-val="예">예</button>
+            <button type="button" class="toggle-pill seasonal-work-pill" data-val="아니요">아니요</button>
+          </div>
+          <div id="seasonalWorkSubGroup" style="display:none; margin-top:8px;">
+            <input type="text" class="input-control" id="seasonalWorkDetail" placeholder="부업·겸업·계절업무 내용을 구체적으로 입력해 주세요" />
+          </div>
         </div>
 
         <div class="field-group" style="margin-bottom:0;">
-          <label class="field-label">운전 여부</label>
-          <div class="toggle-pill-group">
-            <button type="button" class="toggle-pill drive-pill" data-val="자가용 운전">자가용 운전</button>
-            <button type="button" class="toggle-pill drive-pill" data-val="화물차(자가용)">화물차(자가용)</button>
-            <button type="button" class="toggle-pill drive-pill" data-val="영업용 운전">영업용 운전</button>
-            <button type="button" class="toggle-pill drive-pill" data-val="이륜차(오토바이)">이륜차(오토바이)</button>
-            <button type="button" class="toggle-pill drive-pill" data-val="운전 안함">운전 안함</button>
+          <label class="field-label">운전여부(해당차량 모두 선택)</label>
+          <div class="chip-group" id="driveChips">
+            <label class="chip-label"><input type="checkbox" value="승용차(자가용)" /><span>승용차(자가용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="화물차(자가용)" /><span>화물차(자가용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="승용차(영업용)" /><span>승용차(영업용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="승합차(영업용)" /><span>승합차(영업용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="승합차(자가용)" /><span>승합차(자가용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="화물차(영업용)" /><span>화물차(영업용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="이륜자동차(영업용)" /><span>이륜자동차(영업용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="이륜자동차(자가용)" /><span>이륜자동차(자가용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="건설기계" /><span>건설기계</span></label>
+            <label class="chip-label"><input type="checkbox" value="농기계" /><span>농기계</span></label>
+            <label class="chip-label"><input type="checkbox" value="원동기장치 자전거" /><span>원동기장치 자전거</span></label>
+            <label class="chip-label"><input type="checkbox" value="기타(직접기재)" /><span>기타(직접기재)</span></label>
+            <label class="chip-label"><input type="checkbox" value="운전 안함(해당 없음)" /><span>운전 안함(해당 없음)</span></label>
           </div>
-          <div id="twoWheelSubGroup" style="display:none; margin-top:10px; padding:10px 12px; background:#F3FBF9; border:1px solid #B6DFD5; border-radius:10px;">
-            <div style="font-size:0.8rem; font-weight:700; color:var(--accent-teal); margin-bottom:6px;">이륜차 종류 선택</div>
-            <div class="toggle-pill-group">
-              <button type="button" class="toggle-pill two-wheel-pill" data-val="배달오토바이(영업용)">배달오토바이(영업용)</button>
-              <button type="button" class="toggle-pill two-wheel-pill" data-val="소형오토바이(125cc이하)">소형오토바이(125cc이하)</button>
-              <button type="button" class="toggle-pill two-wheel-pill" data-val="오토바이(125cc이상)">오토바이(125cc이상)</button>
-              <button type="button" class="toggle-pill two-wheel-pill" data-val="전동킥보드">전동킥보드</button>
-              <button type="button" class="toggle-pill two-wheel-pill" data-val="전기자전거(PAS 페달보조)">전기자전거(PAS 페달보조)</button>
-              <button type="button" class="toggle-pill two-wheel-pill" data-val="전기자전거(스로틀 레버구동)">전기자전거(스로틀 레버구동)</button>
-            </div>
+          <div id="driveEtcWrap" style="display:none; margin-top:8px;">
+            <input type="text" class="input-control" id="driveEtcInput" placeholder="기타 차량/기계 직접 기재" />
           </div>
         </div>
       </section>
@@ -667,7 +791,7 @@
         </div>
         <div class="field-group" style="margin-bottom:0;">
           <label class="field-label" for="custAddress">거주지 주소 (우편물 수령지)</label>
-          <input type="text" class="input-control" id="custAddress" placeholder="예: 경북 예천군 예천읍 OO로 123, OO아파트 101동 101호" />
+          <input type="text" class="input-control" id="custAddress" placeholder="예: 충북 단양군 매포읍 oo-oo oo아파트101동101호" />
         </div>
       </section>
 
@@ -773,7 +897,7 @@
         </div>
         <div class="grid-2">
           <div class="field-group">
-            <label class="field-label" for="custBudget">희망 월 보험료 <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent-teal);">(생활에 무리 없는 선이 좋아요, 보험은 유지가 가장 중요합니다)</span></label>
+            <label class="field-label" for="custBudget">희망 월 보험료<br /><span style="font-size: 0.76rem; font-weight: 600; color: var(--accent-teal);">생활에 무리 없는 선이 좋아요(유지가 가장 중요합니다)</span></label>
             <select class="select-control" id="custBudget">
               <option value="">선택해 주세요</option>
               <option value="5만원 이하">5만원 이하</option>
@@ -832,6 +956,10 @@
     let selectedDrive = "";
     let selectedTwoWheelType = "";
     let selectedTransferDay = "";
+    let selectedSideWork = "";
+    let selectedSideJob = "";
+    let selectedSelfDelivery = "";
+    let selectedSeasonalWork = "";
 
     // 주민등록번호 뒷자리 눈 아이콘 토글
     const rrnBackInput = document.getElementById("rrnBack");
@@ -878,27 +1006,36 @@
       });
     });
 
-    // 운전 여부
-    const twoWheelSubGroup = document.getElementById("twoWheelSubGroup");
-    document.querySelectorAll(".drive-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedDrive = btn.dataset.val;
-        document.querySelectorAll(".drive-pill").forEach((b) => b.classList.toggle("selected", b === btn));
-        if (selectedDrive === "이륜차(오토바이)") {
-          twoWheelSubGroup.style.display = "block";
-        } else {
-          twoWheelSubGroup.style.display = "none";
-          selectedTwoWheelType = "";
-          document.querySelectorAll(".two-wheel-pill").forEach((b) => b.classList.remove("selected"));
-        }
-      });
-    });
+    // 운전여부(해당차량 모두 선택 - 중복선택 가능)
+    const driveEtcWrap = document.getElementById("driveEtcWrap");
+    const driveEtcInput = document.getElementById("driveEtcInput");
+    const driveCheckboxes = Array.from(document.querySelectorAll("#driveChips input[type='checkbox']"));
+    const noDriveCb = driveCheckboxes.find((cb) => cb.value === "운전 안함(해당 없음)");
+    const etcDriveCb = driveCheckboxes.find((cb) => cb.value === "기타(직접기재)");
 
-    // 이륜차 세부 종류 선택
-    document.querySelectorAll(".two-wheel-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedTwoWheelType = btn.dataset.val;
-        document.querySelectorAll(".two-wheel-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+    driveCheckboxes.forEach((cb) => {
+      cb.addEventListener("change", () => {
+        if (cb === noDriveCb && cb.checked) {
+          driveCheckboxes.forEach((other) => {
+            if (other !== noDriveCb) {
+              other.checked = false;
+              other.closest(".chip-label").classList.remove("active");
+            }
+          });
+          driveEtcWrap.style.display = "none";
+          driveEtcInput.value = "";
+        } else if (cb !== noDriveCb && cb.checked && noDriveCb) {
+          noDriveCb.checked = false;
+          noDriveCb.closest(".chip-label").classList.remove("active");
+        }
+
+        driveCheckboxes.forEach((item) => {
+          item.closest(".chip-label").classList.toggle("active", item.checked);
+        });
+
+        const isEtcChecked = !!(etcDriveCb && etcDriveCb.checked);
+        driveEtcWrap.style.display = isEtcChecked ? "block" : "none";
+        if (!isEtcChecked) driveEtcInput.value = "";
       });
     });
 
@@ -914,6 +1051,111 @@
     document.querySelectorAll("#insuranceChips input[type='checkbox']").forEach((cb) => {
       cb.addEventListener("change", () => {
         cb.closest(".chip-label").classList.toggle("active", cb.checked);
+      });
+    });
+
+    // 사무직 겸직/현장·화물차 보조 여부
+    const sideWorkSubGroup = document.getElementById("sideWorkSubGroup");
+    document.querySelectorAll(".side-work-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSideWork = btn.dataset.val;
+        document.querySelectorAll(".side-work-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+        if (selectedSideWork === "예") {
+          sideWorkSubGroup.style.display = "block";
+        } else {
+          sideWorkSubGroup.style.display = "none";
+          document.querySelectorAll("#sideWorkChips input[type='checkbox']").forEach((cb) => {
+            cb.checked = false;
+            cb.closest(".chip-label").classList.remove("active");
+          });
+          document.getElementById("sideWorkEtc").value = "";
+        }
+      });
+    });
+
+    document.querySelectorAll("#sideWorkChips input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        cb.closest(".chip-label").classList.toggle("active", cb.checked);
+      });
+    });
+
+    // 투잡 배달업/대리운전 여부
+    const sideJobSubGroup = document.getElementById("sideJobSubGroup");
+    const sideJobEtcWrap = document.getElementById("sideJobEtcWrap");
+    const sideJobEtcInput = document.getElementById("sideJobEtcInput");
+    document.querySelectorAll(".side-job-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSideJob = btn.dataset.val;
+        document.querySelectorAll(".side-job-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+        if (selectedSideJob === "예") {
+          sideJobSubGroup.style.display = "block";
+        } else {
+          sideJobSubGroup.style.display = "none";
+          document.querySelectorAll("#sideJobChips input[type='checkbox']").forEach((cb) => {
+            cb.checked = false;
+            cb.closest(".chip-label").classList.remove("active");
+          });
+          sideJobEtcWrap.style.display = "none";
+          sideJobEtcInput.value = "";
+        }
+      });
+    });
+
+    document.querySelectorAll("#sideJobChips input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        cb.closest(".chip-label").classList.toggle("active", cb.checked);
+        const etcChecked = Array.from(document.querySelectorAll("#sideJobChips input[type='checkbox']:checked"))
+          .some((x) => x.value === "기타 투잡");
+        sideJobEtcWrap.style.display = etcChecked ? "block" : "none";
+        if (!etcChecked) sideJobEtcInput.value = "";
+      });
+    });
+
+    // 자영업 직접 배달 여부
+    const selfDeliverySubGroup = document.getElementById("selfDeliverySubGroup");
+    const selfDeliveryEtcWrap = document.getElementById("selfDeliveryEtcWrap");
+    const selfDeliveryEtcInput = document.getElementById("selfDeliveryEtcInput");
+    document.querySelectorAll(".self-delivery-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSelfDelivery = btn.dataset.val;
+        document.querySelectorAll(".self-delivery-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+        if (selectedSelfDelivery === "예") {
+          selfDeliverySubGroup.style.display = "block";
+        } else {
+          selfDeliverySubGroup.style.display = "none";
+          document.querySelectorAll("#selfDeliveryChips input[type='checkbox']").forEach((cb) => {
+            cb.checked = false;
+            cb.closest(".chip-label").classList.remove("active");
+          });
+          selfDeliveryEtcWrap.style.display = "none";
+          selfDeliveryEtcInput.value = "";
+        }
+      });
+    });
+
+    document.querySelectorAll("#selfDeliveryChips input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        cb.closest(".chip-label").classList.toggle("active", cb.checked);
+        const etcChecked = Array.from(document.querySelectorAll("#selfDeliveryChips input[type='checkbox']:checked"))
+          .some((x) => x.value === "기타");
+        selfDeliveryEtcWrap.style.display = etcChecked ? "block" : "none";
+        if (!etcChecked) selfDeliveryEtcInput.value = "";
+      });
+    });
+
+    // 부업/겸업/계절업무 여부
+    const seasonalWorkSubGroup = document.getElementById("seasonalWorkSubGroup");
+    const seasonalWorkDetail = document.getElementById("seasonalWorkDetail");
+    document.querySelectorAll(".seasonal-work-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSeasonalWork = btn.dataset.val;
+        document.querySelectorAll(".seasonal-work-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+        if (selectedSeasonalWork === "예") {
+          seasonalWorkSubGroup.style.display = "block";
+        } else {
+          seasonalWorkSubGroup.style.display = "none";
+          seasonalWorkDetail.value = "";
+        }
       });
     });
 
@@ -948,6 +1190,16 @@
       const insurances = Array.from(document.querySelectorAll("#insuranceChips input[type='checkbox']:checked"))
         .map((cb) => cb.value);
 
+      const sideWorkChecks = Array.from(document.querySelectorAll("#sideWorkChips input[type='checkbox']:checked"))
+        .map((cb) => cb.value);
+      const sideWorkEtc = document.getElementById("sideWorkEtc").value.trim();
+      let sideWorkSummary = selectedSideWork || "미선택";
+      if (selectedSideWork === "예") {
+        const details = [...sideWorkChecks];
+        if (sideWorkEtc) details.push(`기타: ${sideWorkEtc}`);
+        sideWorkSummary = details.length > 0 ? `예 (${details.join(", ")})` : "예 (미기재)";
+      }
+
       const lines = [
         `[${name} 고객님] 고객정보 입력`,
         `■성명 : ${name || "미입력"}`,
@@ -959,7 +1211,36 @@
         `■회사명(상호명) : ${workplace || "미입력"}`,
         `■근무지역 : ${workArea || "미입력"}`,
         `■취급업무 : ${workDuty || "미입력"}`,
-        `■운전여부 : ${selectedDrive === "이륜차(오토바이)" && selectedTwoWheelType ? `${selectedDrive} - ${selectedTwoWheelType}` : (selectedDrive || "미선택")}`,
+        `■사무직 현장·화물차 보조/운전 : ${sideWorkSummary}`,
+        `■투잡 배달업/대리운전 : ${(() => {
+          if (!selectedSideJob) return "미선택";
+          if (selectedSideJob !== "예") return selectedSideJob;
+          const items = Array.from(document.querySelectorAll("#sideJobChips input[type='checkbox']:checked")).map((cb) => cb.value);
+          const etc = document.getElementById("sideJobEtcInput").value.trim();
+          const mapped = items.map((v) => (v === "기타 투잡" && etc ? `기타 투잡(${etc})` : v));
+          return mapped.length > 0 ? `예 (${mapped.join(", ")})` : "예 (미선택)";
+        })()}`,
+        `■자영업 직접 배달 : ${(() => {
+          if (!selectedSelfDelivery) return "미선택";
+          if (selectedSelfDelivery !== "예") return selectedSelfDelivery;
+          const items = Array.from(document.querySelectorAll("#selfDeliveryChips input[type='checkbox']:checked")).map((cb) => cb.value);
+          const etc = document.getElementById("selfDeliveryEtcInput").value.trim();
+          const mapped = items.map((v) => (v === "기타" && etc ? `기타(${etc})` : v));
+          return mapped.length > 0 ? `예 (${mapped.join(", ")})` : "예 (미선택)";
+        })()}`,
+        `■부업·겸업·계절업무 : ${(() => {
+          if (!selectedSeasonalWork) return "미선택";
+          if (selectedSeasonalWork !== "예") return selectedSeasonalWork;
+          const detail = document.getElementById("seasonalWorkDetail").value.trim();
+          return detail ? `예 (${detail})` : "예 (미기재)";
+        })()}`,
+        `■운전여부 : ${(() => {
+          const checked = Array.from(document.querySelectorAll("#driveChips input[type='checkbox']:checked")).map((cb) => cb.value);
+          if (checked.length === 0) return "미선택";
+          const etcVal = document.getElementById("driveEtcInput").value.trim();
+          const mapped = checked.map((v) => (v === "기타(직접기재)" && etcVal ? `기타(${etcVal})` : v));
+          return mapped.join(", ");
+        })()}`,
         `■주소 : ${address || "미입력"}`,
         `■희망보험 : ${insurances.length > 0 ? insurances.join(", ") : "미선택"}`,
         `■금융기관 : ${bank || "미입력"}`,
