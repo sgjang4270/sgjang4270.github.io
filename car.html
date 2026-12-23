@@ -71,12 +71,22 @@
     .form-group {
       margin-bottom: 16px;
     }
+    label.field-label::before {
+      content: "▪";
+      display: inline-block;
+      color: #111827;
+      font-size: 11px;
+      margin-right: 6px;
+      transform: translateY(-1px);
+    }
     label.field-label {
       display: block;
       font-size: 14px;
       font-weight: 600;
       color: #333;
       margin-bottom: 6px;
+      word-break: keep-all;
+      line-height: 1.45;
     }
     .req {
       color: #dc2626;
@@ -87,6 +97,8 @@
       color: #6b7280;
       margin-top: -2px;
       margin-bottom: 6px;
+      word-break: keep-all;
+      line-height: 1.45;
     }
     input[type="text"],
     input[type="tel"],
@@ -102,6 +114,10 @@
       color: #111;
       background-color: #fff;
       transition: border-color 0.2s;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #6b7280;
+      opacity: 1;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
@@ -190,9 +206,12 @@
       height: 0;
     }
     .radio-item span {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
       text-align: center;
-      padding: 10px 6px;
+      padding: 9px 6px;
       border: 1px solid #d1d5db;
       border-radius: 8px;
       font-size: 13.5px;
@@ -202,6 +221,16 @@
       cursor: pointer;
       transition: all 0.15s;
       word-break: keep-all;
+      line-height: 1.3;
+    }
+    @media (max-width: 400px) {
+      .radio-grid.col-3 {
+        grid-template-columns: 1fr;
+      }
+      .radio-item span {
+        min-height: 40px;
+        font-size: 13px;
+      }
     }
     .radio-item input[type="radio"]:checked + span {
       background: #eff6ff;
@@ -227,6 +256,54 @@
     .conditional-box {
       margin-top: 8px;
       display: none;
+    }
+    .photo-upload-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .photo-item {
+      margin-bottom: 12px;
+    }
+    .photo-item:last-child {
+      margin-bottom: 0;
+    }
+    .photo-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+    .file-pick-btn {
+      display: inline-block;
+      padding: 9px 12px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1d4ed8;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .file-name {
+      display: block;
+      font-size: 12px;
+      color: #475569;
+      margin-top: 5px;
+      word-break: break-all;
+    }
+    .photo-preview {
+      display: none;
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+      background: #ffffff;
+      margin-top: 6px;
     }
     .divider {
       height: 8px;
@@ -281,14 +358,18 @@
     }
     .btn-copy {
       width: 100%;
-      padding: 12px;
-      background-color: #f3f4f6;
-      color: #374151;
-      border: 1px solid #d1d5db;
+      padding: 15px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
       border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+    .btn-copy:active {
+      background-color: #1d4ed8;
     }
     .footer-note {
       text-align: center;
@@ -302,21 +383,24 @@
 
 <div class="container">
   <div class="header">
-    <h1>자동차보험 산출을 위한 가입 정보 입력</h1>
-    <p>정확한 보험료 비교·산출을 위해 아래 항목을 입력해 주세요.</p>
+    <h1>자동차보험 산출을 위한<br>가입 정보 입력</h1>
+    <p>정확한 보험료 비교·산출을 위해<br>아래 항목을 입력해 주세요.</p>
   </div>
 
   <div class="notice-box">
     <strong>안내사항</strong>
-    입력하신 내용은 담당 설계사(장석근)에게 문자 메시지로 안전하게 전송됩니다. 전송 후 문자창이 열리면 보내기 버튼만 눌러주세요.
+    입력하신 내용은 서버에 저장되지 않으며,<br>작성 완료 후 [작성 내용 복사하기 (카톡 전송용)] 버튼을 눌러<br>담당 설계사 카카오톡이나 문자에 붙여넣어 보내주세요.
   </div>
 
   <!-- 섹션 1: 기본 인적 및 결제 정보 -->
   <div class="section">
-    <div style="background-color:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:13px 14px; margin-bottom:16px; color:#1e293b; font-size:13px; line-height:1.6; word-break:keep-all;">
-      <strong style="display:block; font-size:14px; color:#b91c1c; margin-bottom:5px;"><span style="white-space:nowrap;">할인</span> <span style="white-space:nowrap;">할증</span> 무사고 경력인정 안내</strong>
-      <span style="color:#1d4ed8; font-weight:700;">배우자 또는 자녀(만 19세 이상~만 34세 이하)</span>가 처음 자동차보험을 가입하는 경우 <span style="color:#047857; font-weight:700;">가족한정 또는 부부한정으로 <span style="color:#c2410c; font-weight:800;">3년</span>간 무사고, 가입경력지정</span>이었다면 <span style="color:#1d4ed8; font-weight:700;"><span style="white-space:nowrap;">할인</span> <span style="white-space:nowrap;">할증</span> 무사고 경력</span>을 인정해 줍니다.<br>
-      <span style="color:#b91c1c; font-weight:700;">예) <span style="color:#7e22ce; font-weight:800;">3년</span> 이상 무사고 시에 11Z가 아니고 14Z로 인정을 해 줍니다.</span>
+    <div style="background-color:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:13px 14px; margin-bottom:16px; color:#1e293b; font-size:13px; line-height:1.65; word-break:keep-all;">
+      <strong style="display:block; font-size:14px; color:#b91c1c; margin-bottom:5px;">할인·할증 무사고 경력인정 안내</strong>
+      <span style="color:#1d4ed8; font-weight:700;">배우자 또는 자녀<br>(만 19세 이상~만 34세 이하)</span>가<br>
+      처음 자동차보험을 가입하는 경우<br>
+      <span style="color:#047857; font-weight:700;">가족한정 또는 부부한정으로 <span style="color:#c2410c; font-weight:800;">3년</span>간 무사고,<br>가입경력지정</span>이었다면<br>
+      <span style="color:#1d4ed8; font-weight:700;">할인·할증 무사고 경력</span>을 인정해 줍니다.<br>
+      <span style="color:#b91c1c; font-weight:700;">예) <span style="color:#7e22ce; font-weight:800;">3년</span> 이상 무사고 시<br>11Z가 아니고 14Z로 인정해 줍니다.</span>
     </div>
     <div class="section-title">1. 기명피보험자(차주) 기본 정보</div>
 
@@ -335,7 +419,10 @@
           <button type="button" class="eye-btn" onclick="toggleRrn()" aria-label="주민번호 뒷자리 보기">👁️</button>
         </div>
       </div>
-      <p class="sub-guide" style="margin-top:6px; color:#2563eb;">* 입력하신 주민등록번호는 별도 서버나 웹사이트에 일절 저장되지 않으며, 고객님 휴대폰 문자 발송용으로만 사용됩니다.</p>
+      <div style="margin-top:6px; padding:8px 10px; background-color:#f0f7ff; border-left:3px solid #3b82f6; border-radius:4px; font-size:12.5px; color:#1e40af; line-height:1.45; word-break:keep-all;">
+        입력하신 주민등록번호는 <b>웹사이트나 서버에 저장되지 않습니다.</b><br>
+        작성 후 고객님께서 복사하여 <b>담당 설계사에게 직접 전달</b>하는 용도로만 사용됩니다.
+      </div>
     </div>
 
     <div class="form-group">
@@ -366,7 +453,7 @@
 
     <div class="form-group">
       <label class="field-label" for="addrBase">주소 <span class="req">*</span></label>
-      <input type="text" id="addrBase" placeholder="기본주소 (시/도, 시/군/구, 도로명 또는 지번)" style="margin-bottom:8px;">
+      <input type="text" id="addrBase" placeholder="기본주소 (도로명 또는 지번)" style="margin-bottom:8px;">
       <input type="text" id="addrDetail" placeholder="상세주소 (동/호수 등)">
     </div>
 
@@ -387,7 +474,7 @@
         </select>
       </div>
       <div id="customEmailBox" class="conditional-box">
-        <input type="text" id="emailCustomDomain" placeholder="도메인 직접 입력 (예: icloud.com)">
+        <input type="text" id="emailCustomDomain" placeholder="도메인 직접 입력">
       </div>
     </div>
 
@@ -406,7 +493,7 @@
 
     <div class="form-group">
       <label class="field-label" for="carNumber">차량번호 <span class="req">*</span></label>
-      <input type="text" id="carNumber" placeholder="예: 123가 4567 (신차인 경우 '신차' 입력)">
+      <input type="text" id="carNumber" placeholder="예: 123가 4567 (신차면 신차입력)">
     </div>
 
     <div class="form-group">
@@ -424,7 +511,7 @@
         </div>
         <div class="form-group" style="margin-bottom:10px;">
           <label class="field-label" for="leasePledgeAmount">질권금액</label>
-          <input type="text" id="leasePledgeAmount" placeholder="예: 2,500만원 또는 25,000,000원" oninput="formatAmountInput(this)">
+          <input type="text" id="leasePledgeAmount" placeholder="예: 2,500만원" oninput="formatAmountInput(this)">
         </div>
         <div class="form-group" style="margin-bottom:2px;">
           <label class="field-label" for="leasePledgeAddr">주소(질권자)</label>
@@ -434,16 +521,26 @@
     </div>
 
     <div class="form-group">
-      <label class="field-label">운전하는 사람들은? (운전자 범위) <span class="req">*</span></label>
+      <label class="field-label">운전하는 사람들은? (운전자한정 및 연령한정) <span class="req">*</span></label>
+      <div style="background-color:#fef2f2; border:1.5px solid #f87171; border-radius:8px; padding:10px 12px; margin-bottom:8px; color:#991b1b; font-size:13px; line-height:1.5; word-break:keep-all;">
+        <strong style="display:block; color:#b91c1c; font-size:13.5px; margin-bottom:2px;">⚠️ 꼭! 정확히 알려주세요!</strong>
+        이 차를 <b>운전할 사람</b>과 <b>가장 어린 운전자의 나이</b>를 정확히 알려주셔야 합니다.<br>
+        <span style="color:#dc2626; font-weight:700;">정확히 알리지 않을 경우 의무보험의 상대방 다친 것(대인1)만 보장되고, 대물 2천은 보장이 안 되며, 나머지 담보도 모두 보장이 안 됩니다.</span>
+      </div>
       <div class="radio-grid">
         <label class="radio-item"><input type="radio" name="driverScope" value="피보험자 1인" checked onchange="handleDriverScopeChange()"><span>본인(1인)만</span></label>
         <label class="radio-item"><input type="radio" name="driverScope" value="본인+지정1인" onchange="handleDriverScopeChange()"><span>본인+지정1인</span></label>
         <label class="radio-item"><input type="radio" name="driverScope" value="부부한정" onchange="handleDriverScopeChange()"><span>부부한정</span></label>
+        <label class="radio-item"><input type="radio" name="driverScope" value="부부+자녀" onchange="handleDriverScopeChange()"><span>부부+자녀</span></label>
         <label class="radio-item"><input type="radio" name="driverScope" value="가족한정" onchange="handleDriverScopeChange()"><span>가족한정</span></label>
         <label class="radio-item"><input type="radio" name="driverScope" value="자녀한정" onchange="handleDriverScopeChange()"><span>자녀한정</span></label>
         <label class="radio-item"><input type="radio" name="driverScope" value="누구나" onchange="handleDriverScopeChange()"><span>누구나</span></label>
       </div>
       <div id="namedDriverBox" class="conditional-box" style="margin-top:10px; padding:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;">
+        <div style="margin-bottom:10px; padding:8px 10px; background-color:#f0f7ff; border-left:3px solid #3b82f6; border-radius:4px; font-size:12.5px; color:#1e40af; line-height:1.45; word-break:keep-all;">
+          지정1인 등록·산출 시 보험사에 따라 <b>주민등록번호 전체가 필요할 수 있습니다.</b><br>
+          (입력 내용은 서버에 저장되지 않으며 카톡·문자로 복사해 전달됩니다.)
+        </div>
         <div class="form-group" style="margin-bottom:10px;">
           <label class="field-label" for="namedDriverName">지정1인 성명</label>
           <input type="text" id="namedDriverName" placeholder="예: 홍길동">
@@ -461,10 +558,10 @@
         </div>
         <div class="form-group" style="margin-bottom:2px;">
           <label class="field-label" for="namedDriverRelation">차주와의 관계</label>
-          <input type="text" id="namedDriverRelation" placeholder="예: 배우자, 부모, 형제, 지인 등">
+          <input type="text" id="namedDriverRelation" placeholder="예: 형제, 자매, 친구, 연인, 지인 등">
         </div>
       </div>
-      <input type="text" id="driverNote" placeholder="운전자 중 가장 생년월일이 늦은(어린) 분의 생년월일6자리+성별1자리 기재" style="margin-top:8px;">
+      <input type="text" id="driverNote" placeholder="최연소 운전자 생년월일6자리+성별1자리" style="margin-top:8px;">
     </div>
 
     <div class="form-group">
@@ -521,7 +618,7 @@
 
       <div id="installmentBox" style="margin-top:14px;">
         <label class="field-label">카드할부 여부 <span class="req">*</span></label>
-        <p class="sub-guide">* 무이자할부개월수는 매월 변합니다.</p>
+        <p class="sub-guide">* 무이자할부개월수는 매월 변합니다.(담당설계사에게 문의)</p>
         <div class="radio-grid col-3">
           <label class="radio-item"><input type="radio" name="installment" value="일시불" checked><span>일시불</span></label>
           <label class="radio-item"><input type="radio" name="installment" value="3개월"><span>3개월</span></label>
@@ -535,6 +632,10 @@
         </div>
 
         <div id="cardDetailsBox" style="margin-top:14px; padding:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;">
+          <div style="margin-bottom:10px; padding:9px 11px; background-color:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:6px; font-size:12.5px; color:#7f1d1d; line-height:1.5; word-break:keep-all;">
+            <strong style="display:block; color:#b91c1c; font-size:13px; margin-bottom:2px;">카드정보 보호 안내 (서버 미저장)</strong>
+            복사 전달용이며 저장되지 않습니다. 원치 않으시면 <span style="color:#1d4ed8; font-weight:700;">청약·결제 시 직접 결제</span>하시고, <b>결제불가</b> 시 <b>설계사에게 문의</b>해 주세요.
+          </div>
           <div class="form-group" style="margin-bottom:10px;">
             <label class="field-label" for="cardName">카드명</label>
             <select id="cardName" onchange="toggleCustomCard()">
@@ -605,12 +706,12 @@
 
         <div class="form-group" style="margin-bottom:12px;">
           <label class="field-label" for="depositor">예금주</label>
-          <input type="text" id="depositor" placeholder="예: 홍길동 (계약자 본인과 다를 경우 기재)">
+          <input type="text" id="depositor" placeholder="예금주 (다를 경우 입력)">
         </div>
 
         <div class="form-group" style="margin-bottom:4px;">
           <label class="field-label" for="account">계좌번호</label>
-          <input type="tel" id="account" placeholder="숫자만 또는 하이픈(-) 포함 입력">
+          <input type="tel" id="account" placeholder="계좌번호 입력">
         </div>
       </div>
     </div>
@@ -625,15 +726,26 @@
 
     <div class="form-group">
       <label class="field-label" for="job">직업은? <span class="req">*</span></label>
-      <input type="text" id="job" placeholder="예: 회사원, 자영업(식당), 주부, 공무원 등 구체적 기재">
+      <input type="text" id="job" placeholder="예: 회사원, 식당 자영업, 주부">
     </div>
 
     <div class="form-group">
-      <label class="field-label">업무용(화물차 1톤 이하 또는 이상)을 운전하시나요? <span class="req">*</span></label>
-      <div class="radio-grid col-1">
+      <label class="field-label">업무용(화물차)을 운전하시나요? <span class="req">*</span></label>
+      <div class="radio-grid">
         <label class="radio-item"><input type="radio" name="cargoDrive" value="아니오(운전 안함)" checked><span>아니오 (운전 안함)</span></label>
-        <label class="radio-item"><input type="radio" name="cargoDrive" value="예(1톤 이하 화물차)"><span>예 (1톤 이하 화물차)</span></label>
-        <label class="radio-item"><input type="radio" name="cargoDrive" value="예(1톤 초과 화물차)"><span>예 (1톤 초과 화물차)</span></label>
+        <label class="radio-item"><input type="radio" name="cargoDrive" value="예(1톤 이하·초과)"><span>예 (1톤 이하·초과)</span></label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label">승용차로 배달대행, 택배 등 유상운송을 하십니까? <span class="req">*</span></label>
+      <p class="sub-guide">* 해당 시 유상운송특약을 추가 가입해야 보장됩니다. (여객 유상운송 불가)</p>
+      <div class="radio-grid">
+        <label class="radio-item"><input type="radio" name="paidTransport" value="아니오" checked onchange="togglePaidTransportBox()"><span>아니오</span></label>
+        <label class="radio-item"><input type="radio" name="paidTransport" value="예" onchange="togglePaidTransportBox()"><span>예</span></label>
+      </div>
+      <div id="paidTransportBox" class="conditional-box" style="margin-top:8px;">
+        <input type="text" id="paidTransportDetail" placeholder="예: 배달대행, 택배 등 직접 기재">
       </div>
     </div>
 
@@ -644,7 +756,10 @@
         <label class="radio-item"><input type="radio" name="childDrive" value="있음" onchange="toggleField('childBirthBox', true)"><span>있음</span></label>
       </div>
       <div id="childBirthBox" class="conditional-box">
-        <input type="text" id="childBirth" placeholder="운전하는 자녀 생년월일 입력 (예: 2002.05.10)">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="text" id="childBirth" placeholder="생년월일 (예: 2002.05.10)" oninput="updateChildAge()" style="flex:1; min-width:0;">
+          <span id="childAgeBadge" style="flex:0 0 auto; display:none; padding:10px 12px; background:#eff6ff; border:1px solid #93c5fd; color:#1d4ed8; border-radius:8px; font-size:14px; font-weight:700; white-space:nowrap;"></span>
+        </div>
       </div>
     </div>
 
@@ -659,13 +774,42 @@
     <div class="form-group">
       <label class="field-label">블랙박스가 장착되어 있나요? <span class="req">*</span></label>
       <div class="radio-grid">
-        <label class="radio-item"><input type="radio" name="blackbox" value="예(장착됨)" checked><span>예 (장착됨)</span></label>
-        <label class="radio-item"><input type="radio" name="blackbox" value="아니오(미장착)"><span>아니오 (미장착)</span></label>
+        <label class="radio-item"><input type="radio" name="blackbox" value="예(장착됨)" onchange="toggleBlackboxType()"><span>예 (장착됨)</span></label>
+        <label class="radio-item"><input type="radio" name="blackbox" value="아니오(미장착)" onchange="toggleBlackboxType()"><span>아니오 (미장착)</span></label>
+      </div>
+      <div id="blackboxTypeBox" style="display:none; margin-top:8px;">
+        <div class="radio-grid col-3">
+          <label class="radio-item"><input type="radio" name="blackboxType" value="일반사제품" onchange="toggleBlackboxNotice()"><span>일반<br>사제품</span></label>
+          <label class="radio-item"><input type="radio" name="blackboxType" value="커넥티드 블랙박스" onchange="toggleBlackboxNotice()"><span>커넥티드<br>블랙박스</span></label>
+          <label class="radio-item"><input type="radio" name="blackboxType" value="순정 빌트인캠" onchange="toggleBlackboxNotice()"><span>순정<br>빌트인캠</span></label>
+        </div>
+        <p id="blackboxPhotoNotice" class="sub-guide" style="display:none; margin-top:6px; color:#b91c1c; font-weight:600;">* 일반사제품은 전면번호판 사진과 실내 블랙박스 사진을 설계사에게 전달해 주세요.</p>
+        <p id="blackboxConnectedNotice" class="sub-guide" style="display:none; margin-top:6px; color:#1d4ed8; font-weight:600;">* 앱으로 충격 알림·위치 확인이 되는 통신형 블랙박스 (예: 아이나비·파인뷰 커넥티드)</p>
       </div>
     </div>
 
     <div class="form-group">
-      <label class="field-label">네비게이션(티맵, 카카오네비, 네이버지도)을 이용하시나요? <span class="req">*</span></label>
+      <label class="field-label"><span style="color:#1d4ed8; font-weight:700;">커넥티드 안전운전할인</span>에 대하여<br>알고 계십니까? (평균 26% 할인) <span class="req">*</span></label>
+      <div class="radio-grid">
+        <label class="radio-item"><input type="radio" name="connectedDiscount" value="알고 있음" checked><span>알고 있음</span></label>
+        <label class="radio-item"><input type="radio" name="connectedDiscount" value="모르고 있음"><span>모르고 있음</span></label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label">마일리지 할인특약에 가입을 하실겁니까? <span class="req">*</span></label>
+      <p class="sub-guide">* 차량운행을 적게 운행시 할인율이 좋습니다.</p>
+      <div class="radio-grid">
+        <label class="radio-item"><input type="radio" name="mileageDiscount" value="예" onchange="toggleMileageBox()"><span>예</span></label>
+        <label class="radio-item"><input type="radio" name="mileageDiscount" value="아니오" checked onchange="toggleMileageBox()"><span>아니오</span></label>
+      </div>
+      <div id="mileagePhotoBox" class="conditional-box photo-upload-card">
+        <p class="sub-guide" style="margin:0; color:#1e3a8a; font-weight:600;">* 카톡에 붙여넣으실 때 <strong>번호판 사진</strong>과 <strong>계기판(누적키로수) 사진</strong>도 함께 보내주세요.</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label">네비게이션<br>(티맵, 카카오네비, 네이버지도)을 이용하시나요? <span class="req">*</span></label>
       <div class="radio-grid">
         <label class="radio-item"><input type="radio" name="navi" value="티맵" checked><span>티맵</span></label>
         <label class="radio-item"><input type="radio" name="navi" value="카카오네비"><span>카카오네비</span></label>
@@ -676,7 +820,7 @@
 
     <div class="form-group">
       <label class="field-label">사망수익자 지정을 하시겠습니까? <span class="req">*</span></label>
-      <p class="sub-guide">* 지정하지 않으시면 기본값인 '법정상속인'으로 지정됩니다.</p>
+      <p class="sub-guide">* 지정하지 않으시면 기본값인<br>'법정상속인'으로 지정됩니다.</p>
       <div class="radio-grid">
         <label class="radio-item"><input type="radio" name="beneficiary" value="법정상속인(미지정)" checked onchange="toggleField('beneficiaryBox', false)"><span>법정상속인 (기본)</span></label>
         <label class="radio-item"><input type="radio" name="beneficiary" value="별도 지정" onchange="toggleField('beneficiaryBox', true)"><span>별도 지정</span></label>
@@ -717,15 +861,14 @@
           </div>
         </div>
       </div>
-      </div>
     </div>
 
     <div class="form-group">
       <label class="field-label">가입경력자 지정을 하시겠습니까? <span class="req">*</span></label>
-      <p class="sub-guide">* 운전자범위에 따라 2명까지 인정해 줍니다.</p>
-      <div class="radio-grid">
-        <label class="radio-item"><input type="radio" name="careerDriver" value="미지정" checked onchange="toggleField('careerDriverBox', false)"><span>미지정</span></label>
-        <label class="radio-item"><input type="radio" name="careerDriver" value="지정" onchange="toggleField('careerDriverBox', true)"><span>지정</span></label>
+      <p class="sub-guide" id="careerDriverGuide">* 1인한정은 가입경력자 지정 대상이 아닙니다. (해당없음)</p>
+      <div class="radio-grid" id="careerDriverRadioGrid">
+        <label class="radio-item"><input type="radio" name="careerDriver" id="careerDriverNone" value="미지정" checked onchange="toggleField('careerDriverBox', false)"><span>미지정</span></label>
+        <label class="radio-item"><input type="radio" name="careerDriver" id="careerDriverYes" value="지정" onchange="toggleField('careerDriverBox', true)"><span>지정</span></label>
       </div>
       <div id="careerDriverBox" class="conditional-box" style="margin-top:10px; padding:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;">
         <div style="font-size:13px; font-weight:700; color:#1e3a8a; margin-bottom:8px;">가입경력자 1</div>
@@ -749,41 +892,45 @@
           <input type="text" id="careerDriverRelation" placeholder="예: 배우자, 자녀, 부모 등">
         </div>
 
-        <button type="button" id="toggleSecondCareerBtn" onclick="toggleSecondCareerDriver()" style="width:100%; padding:9px 12px; background:#eff6ff; color:#1d4ed8; border:1px dashed #93c5fd; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; margin-top:2px;">
-          + 가입경력자 2번째 추가 입력
-        </button>
+        <div id="secondCareerWrap">
+          <button type="button" id="toggleSecondCareerBtn" onclick="toggleSecondCareerDriver()" style="width:100%; padding:9px 12px; background:#eff6ff; color:#1d4ed8; border:1px dashed #93c5fd; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; margin-top:2px;">
+            + 가입경력자 2번째 추가 입력
+          </button>
 
-        <div id="careerDriver2Box" class="conditional-box" style="margin-top:12px; padding-top:12px; border-top:1px solid #cbd5e1;">
-          <div style="font-size:13px; font-weight:700; color:#1e3a8a; margin-bottom:8px;">가입경력자 2</div>
-          <div class="form-group" style="margin-bottom:10px;">
-            <label class="field-label" for="careerDriver2RrnFront">주민등록번호</label>
-            <div class="rrn-wrap">
-              <input type="tel" id="careerDriver2RrnFront" class="rrn-front-input" maxlength="6" placeholder="앞 6자리" oninput="moveToCareerDriver2Back(this)">
-              <span class="rrn-dash">-</span>
-              <div class="rrn-back-box">
-                <input type="password" id="careerDriver2RrnBack" maxlength="7" inputmode="numeric" placeholder="뒤 7자리 입력">
-                <button type="button" class="eye-btn" onclick="toggleCareerDriver2Rrn()" aria-label="가입경력자2 주민번호 뒷자리 보기">👁️</button>
+          <div id="careerDriver2Box" class="conditional-box" style="margin-top:12px; padding-top:12px; border-top:1px solid #cbd5e1;">
+            <div style="font-size:13px; font-weight:700; color:#1e3a8a; margin-bottom:8px;">가입경력자 2</div>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label class="field-label" for="careerDriver2RrnFront">주민등록번호</label>
+              <div class="rrn-wrap">
+                <input type="tel" id="careerDriver2RrnFront" class="rrn-front-input" maxlength="6" placeholder="앞 6자리" oninput="moveToCareerDriver2Back(this)">
+                <span class="rrn-dash">-</span>
+                <div class="rrn-back-box">
+                  <input type="password" id="careerDriver2RrnBack" maxlength="7" inputmode="numeric" placeholder="뒤 7자리 입력">
+                  <button type="button" class="eye-btn" onclick="toggleCareerDriver2Rrn()" aria-label="가입경력자2 주민번호 뒷자리 보기">👁️</button>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="form-group" style="margin-bottom:10px;">
-            <label class="field-label" for="careerDriver2Name">이름</label>
-            <input type="text" id="careerDriver2Name" placeholder="예: 홍길동">
-          </div>
-          <div class="form-group" style="margin-bottom:2px;">
-            <label class="field-label" for="careerDriver2Relation">차주와의 관계</label>
-            <input type="text" id="careerDriver2Relation" placeholder="예: 배우자, 자녀, 부모 등">
+            <div class="form-group" style="margin-bottom:10px;">
+              <label class="field-label" for="careerDriver2Name">이름</label>
+              <input type="text" id="careerDriver2Name" placeholder="예: 홍길동">
+            </div>
+            <div class="form-group" style="margin-bottom:2px;">
+              <label class="field-label" for="careerDriver2Relation">차주와의 관계</label>
+              <input type="text" id="careerDriver2Relation" placeholder="예: 배우자, 자녀, 부모 등">
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="privacy-box">
-    입력하신 개인정보는 자동차보험료 산출 및 설계 상담 목적으로만 활용되며, 전송 버튼 클릭 시 고객님의 휴대폰 문자 앱을 통해 담당 설계사(010-3166-4270)에게 직접 발송됩니다.
+  <div class="privacy-box" style="background:#f0f7ff; border:1px solid #bfdbfe; color:#1e3a8a; line-height:1.55;">
+    <strong style="display:block; margin-bottom:4px; font-size:13px; color:#1d4ed8;">🔒 개인정보 보호 안내</strong>
+    입력하신 정보는 <b>웹사이트나 별도 서버에 저장되지 않습니다.</b><br>
+    자동차보험료 산출 및 설계 상담 목적으로만 활용되며, 복사하신 내용을 고객님께서 <b>담당 설계사 카카오톡이나 문자로 직접 붙여넣어 보내실 때만 전달</b>됩니다.
     <label class="privacy-check">
-      <input type="checkbox" id="agreePrivacy" checked>
-      <span>개인정보 수집·이용 및 문자 전송에 동의합니다.</span>
+      <input type="checkbox" id="agreePrivacy">
+      <span>개인정보 수집·이용에 동의합니다.</span>
     </label>
   </div>
 
@@ -794,7 +941,7 @@
 
   <div class="footer-note">
     담당 설계사: 장석근 (010-3166-4270)<br>
-    * 문자 전송 후 차량등록증 사진도 함께 첨부해 보내주세요.
+    * 복사한 내용 붙여넣기 후 차량등록증 사진도 함께 첨부해 보내주세요.
   </div>
 </div>
 
@@ -835,6 +982,43 @@
     back.type = back.type === 'password' ? 'tel' : 'password';
   }
 
+  function toggleBlackboxType() {
+    const val = getRadioVal('blackbox');
+    const isYes = val === '예(장착됨)';
+    document.getElementById('blackboxTypeBox').style.display = isYes ? 'block' : 'none';
+    if (!isYes) {
+      document.querySelectorAll('input[name="blackboxType"]').forEach(r => r.checked = false);
+      toggleBlackboxNotice();
+    }
+  }
+
+  function toggleBlackboxNotice() {
+    const bbType = getRadioVal('blackboxType');
+    const photoNotice = document.getElementById('blackboxPhotoNotice');
+    const connectedNotice = document.getElementById('blackboxConnectedNotice');
+    if (photoNotice) {
+      photoNotice.style.display = (bbType === '일반사제품') ? 'block' : 'none';
+    }
+    if (connectedNotice) {
+      connectedNotice.style.display = (bbType === '커넥티드 블랙박스') ? 'block' : 'none';
+    }
+  }
+
+  function toggleMileageBox() {
+    const val = getRadioVal('mileageDiscount');
+    toggleField('mileagePhotoBox', val === '예');
+  }
+
+  function togglePaidTransportBox() {
+    const val = getRadioVal('paidTransport');
+    const isYes = (val === '예');
+    toggleField('paidTransportBox', isYes);
+    if (!isYes) {
+      const detail = document.getElementById('paidTransportDetail');
+      if (detail) detail.value = '';
+    }
+  }
+
   function toggleLeaseBox() {
     const owner = getRadioVal('carOwner');
     toggleField('leaseDetailBox', owner.includes('리스'));
@@ -872,15 +1056,73 @@
     document.getElementById(boxId).style.display = show ? 'block' : 'none';
   }
 
+  function updateCareerDriverByScope(scope) {
+    const guide = document.getElementById('careerDriverGuide');
+    const radioYes = document.getElementById('careerDriverYes');
+    const radioNone = document.getElementById('careerDriverNone');
+    const box = document.getElementById('careerDriverBox');
+    if (!guide || !radioYes || !radioNone || !box) return;
+
+    const map = {
+      '피보험자 1인': { allow: false, allowSecond: false, text: '* 1인한정은 가입경력자 지정 대상이 아닙니다. (해당없음)' },
+      '본인+지정1인': { allow: true, allowSecond: false, text: '* 지정1인은 1명만 가능하므로 2번째 추가 입력은 제공하지 않습니다. (가족·지정1인 범위 내 확인)' },
+      '부부한정': { allow: true, allowSecond: false, text: '* 지정 가능 대상: 배우자 (1명)' },
+      '부부+자녀': { allow: true, allowSecond: true, text: '* 배우자와 자녀를 등록할 수 있습니다. (가입경력자 1, 2 입력 가능)' },
+      '가족한정': { allow: true, allowSecond: true, text: '* 가족 중 2명을 지정해 주세요. (가입경력자 1, 2 입력 가능)' },
+      '자녀한정': { allow: true, allowSecond: false, text: '* 지정 가능 대상: 자녀' },
+      '누구나': { allow: true, allowSecond: true, text: '* 가족 중 2명을 지정해 주세요. (가입경력자 1, 2 입력 가능)' }
+    };
+    const info = map[scope] || { allow: true, allowSecond: true, text: '* 운전자범위에 따라 2명까지 인정해 줍니다.' };
+    guide.textContent = info.text;
+
+    const secondWrap = document.getElementById('secondCareerWrap');
+    const box2 = document.getElementById('careerDriver2Box');
+    const btn2 = document.getElementById('toggleSecondCareerBtn');
+
+    if (!info.allow) {
+      radioNone.checked = true;
+      radioYes.disabled = true;
+      radioYes.parentElement.style.opacity = '0.45';
+      radioYes.parentElement.style.pointerEvents = 'none';
+      box.style.display = 'none';
+    } else {
+      radioYes.disabled = false;
+      radioYes.parentElement.style.opacity = '1';
+      radioYes.parentElement.style.pointerEvents = 'auto';
+    }
+
+    if (secondWrap) {
+      secondWrap.style.display = info.allowSecond ? 'block' : 'none';
+      if (!info.allowSecond) {
+        if (box2) box2.style.display = 'none';
+        if (btn2) btn2.textContent = '+ 가입경력자 2번째 추가 입력';
+        ['careerDriver2RrnFront', 'careerDriver2RrnBack', 'careerDriver2Name', 'careerDriver2Relation'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+      }
+    }
+  }
+
   function handleDriverScopeChange() {
     const scope = getRadioVal('driverScope');
     const isNamedOne = (scope === '본인+지정1인');
+    const hideYoungest = (scope === '피보험자 1인' || scope === '본인+지정1인');
     toggleField('namedDriverBox', isNamedOne);
     const noteInput = document.getElementById('driverNote');
-    if (!noteInput) return;
-    noteInput.style.display = isNamedOne ? 'none' : 'block';
-    noteInput.placeholder = '운전자 중 가장 생년월일이 늦은(어린) 분의 생년월일6자리+성별1자리 기재';
+    if (noteInput) {
+      noteInput.style.display = hideYoungest ? 'none' : 'block';
+      if (hideYoungest) {
+        noteInput.value = '';
+      }
+      noteInput.placeholder = '최연소 운전자 생년월일6자리+성별1자리';
+    }
+    updateCareerDriverByScope(scope);
   }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    handleDriverScopeChange();
+  });
 
   function moveToNamedDriverBack(el) {
     el.value = el.value.replace(/[^0-9]/g, '');
@@ -966,6 +1208,54 @@
     }
   }
 
+
+  function calcManAge(raw) {
+    const digits = (raw || '').replace(/[^0-9]/g, '');
+    let y, m, d;
+    const today = new Date();
+    const curY = today.getFullYear();
+    const curM = today.getMonth() + 1;
+    const curD = today.getDate();
+
+    if (digits.length === 8) {
+      y = parseInt(digits.slice(0, 4), 10);
+      m = parseInt(digits.slice(4, 6), 10);
+      d = parseInt(digits.slice(6, 8), 10);
+    } else if (digits.length === 6) {
+      const yy = parseInt(digits.slice(0, 2), 10);
+      const curYY = curY % 100;
+      y = yy <= curYY ? 2000 + yy : 1900 + yy;
+      m = parseInt(digits.slice(2, 4), 10);
+      d = parseInt(digits.slice(4, 6), 10);
+    } else {
+      return null;
+    }
+
+    if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1900 || y > curY) {
+      return null;
+    }
+
+    let age = curY - y;
+    if (curM < m || (curM === m && curD < d)) {
+      age -= 1;
+    }
+    if (age < 0) return null;
+    return age;
+  }
+
+  function updateChildAge() {
+    const val = document.getElementById('childBirth').value;
+    const badge = document.getElementById('childAgeBadge');
+    const age = calcManAge(val);
+    if (age !== null) {
+      badge.textContent = `만 ${age}세`;
+      badge.style.display = 'inline-block';
+    } else {
+      badge.textContent = '';
+      badge.style.display = 'none';
+    }
+  }
+
   function getRadioVal(name) {
     const checked = document.querySelector(`input[name="${name}"]:checked`);
     return checked ? checked.value : '';
@@ -1040,15 +1330,34 @@
     const hasLicense = getRadioVal('hasLicense');
     const job = document.getElementById('job').value.trim();
     const cargoDrive = getRadioVal('cargoDrive');
+    const paidTransport = getRadioVal('paidTransport');
+    const paidTransportDetail = document.getElementById('paidTransportDetail').value.trim();
+    const paidTransportText = (paidTransport === '예')
+      ? (paidTransportDetail ? `예 (${paidTransportDetail})` : '예 (미기재)')
+      : '아니오';
 
     let childDrive = getRadioVal('childDrive');
     const childBirth = document.getElementById('childBirth').value.trim();
     if (childDrive === '있음' && childBirth) {
-      childDrive += ` (${childBirth})`;
+      const age = calcManAge(childBirth);
+      childDrive += age !== null ? ` (${childBirth}, 만 ${age}세)` : ` (${childBirth})`;
     }
 
     const daeri = getRadioVal('daeri');
-    const blackbox = getRadioVal('blackbox');
+    let blackbox = getRadioVal('blackbox');
+    if (blackbox === '예(장착됨)') {
+      const bbType = getRadioVal('blackboxType');
+      if (bbType === '일반사제품') {
+        blackbox = '예 (일반사제품 - 전면번호판·실내 블랙박스 사진 전달 필요)';
+      } else if (bbType) {
+        blackbox = `예 (${bbType})`;
+      }
+    }
+    const connectedDiscount = getRadioVal('connectedDiscount');
+    const mileageDiscount = getRadioVal('mileageDiscount');
+    const mileageExtraLines = mileageDiscount === '예'
+      ? '\n☆마일리지 첨부사진: 번호판 사진, 누적키로수 사진 (카톡 직접 첨부)'
+      : '';
     const navi = getRadioVal('navi');
 
     let beneficiary = getRadioVal('beneficiary');
@@ -1083,6 +1392,20 @@
     }
 
     const careerDriver = getRadioVal('careerDriver');
+    let careerScopeSuffix = '';
+    if (driverScope === '피보험자 1인') {
+      careerScopeSuffix = ' (해당없음)';
+    } else if (driverScope === '본인+지정1인') {
+      careerScopeSuffix = ' (지정1인 1명만 가능)';
+    } else if (driverScope === '부부한정') {
+      careerScopeSuffix = ' (배우자 1명)';
+    } else if (driverScope === '부부+자녀') {
+      careerScopeSuffix = ' (배우자, 자녀 등록 가능)';
+    } else if (driverScope === '자녀한정') {
+      careerScopeSuffix = ' (자녀)';
+    } else if (driverScope === '가족한정' || driverScope === '누구나') {
+      careerScopeSuffix = ' (가족 중 2명 지정)';
+    }
     let careerDriverExtraLines = '';
     if (careerDriver === '지정') {
       const cdRrnFront = document.getElementById('careerDriverRrnFront').value.trim();
@@ -1095,23 +1418,26 @@
 ☆가입경력자1 이름: ${cdName}
 ☆가입경력자1 차주와의 관계: ${cdRelation}`;
 
-      const cd2RrnFront = document.getElementById('careerDriver2RrnFront').value.trim();
-      const cd2RrnBack = document.getElementById('careerDriver2RrnBack').value.trim();
-      const cd2FullRrn = (cd2RrnFront || cd2RrnBack) ? `${cd2RrnFront}-${cd2RrnBack}` : '';
-      const cd2Name = document.getElementById('careerDriver2Name').value.trim();
-      const cd2Relation = document.getElementById('careerDriver2Relation').value.trim();
-      if (cd2FullRrn || cd2Name || cd2Relation) {
-        careerDriverExtraLines += `
+      const allowsSecondCareer = (driverScope === '가족한정' || driverScope === '누구나' || driverScope === '부부+자녀');
+      if (allowsSecondCareer) {
+        const cd2RrnFront = document.getElementById('careerDriver2RrnFront').value.trim();
+        const cd2RrnBack = document.getElementById('careerDriver2RrnBack').value.trim();
+        const cd2FullRrn = (cd2RrnFront || cd2RrnBack) ? `${cd2RrnFront}-${cd2RrnBack}` : '';
+        const cd2Name = document.getElementById('careerDriver2Name').value.trim();
+        const cd2Relation = document.getElementById('careerDriver2Relation').value.trim();
+        if (cd2FullRrn || cd2Name || cd2Relation) {
+          careerDriverExtraLines += `
 ☆가입경력자2 주민등록번호: ${cd2FullRrn}
 ☆가입경력자2 이름: ${cd2Name}
 ☆가입경력자2 차주와의 관계: ${cd2Relation}`;
+        }
       }
     }
 
     const fullAddr = [addrBase, addrDetail].filter(Boolean).join(' ');
     const fullRrn = (rrnFront || rrnBack) ? `${rrnFront}-${rrnBack}` : '';
     let driverText = driverScope;
-    if (driverScope !== '본인+지정1인' && driverNote) {
+    if (driverScope !== '피보험자 1인' && driverScope !== '본인+지정1인' && driverNote) {
       driverText = `${driverScope} (최연소 생년월일: ${driverNote})`;
     }
 
@@ -1139,18 +1465,22 @@
 ☆운전면허증 소유 여부: ${hasLicense}
 ☆직업은?: ${job}
 ☆업무용(화물차) 운전여부: ${cargoDrive}
+☆배달대행·택배 등 유상운송 이용여부: ${paidTransportText}
 ☆운전하는 자녀 유무: ${childDrive}
 ☆대리운전 이용여부: ${daeri}
 ☆블랙박스 장착여부: ${blackbox}
+☆커넥티드 안전운전할인(평균 26% 할인) 인지여부: ${connectedDiscount}
+☆마일리지 할인특약 가입여부: ${mileageDiscount}${mileageExtraLines}
 ☆네비게이션 이용여부: ${navi}
 ☆사망수익자 지정: ${beneficiary}${beneficiaryExtraLines}
-☆가입경력자 지정: ${careerDriver} (운전자범위에 따라 2명까지 인정)${careerDriverExtraLines}
+☆가입경력자 지정: ${careerDriver}${careerScopeSuffix}${careerDriverExtraLines}
 ※ 차량등록증 사진도 함께 첨부해 보내드립니다.`;
   }
 
   function validateForm() {
     if (!document.getElementById('agreePrivacy').checked) {
-      alert('개인정보 수집·이용 및 문자 전송에 동의해 주세요.');
+      alert('개인정보 수집·이용에 동의해 주세요.');
+      document.getElementById('agreePrivacy').focus();
       return false;
     }
     if (!document.getElementById('name').value.trim()) {
@@ -1187,6 +1517,27 @@
       document.getElementById('job').focus();
       return false;
     }
+    const driverScopeVal = getRadioVal('driverScope');
+    const careerDriverVal = getRadioVal('careerDriver');
+    if (careerDriverVal === '지정' && (driverScopeVal === '가족한정' || driverScopeVal === '누구나')) {
+      const cd1Name = document.getElementById('careerDriverName').value.trim();
+      const cd2Name = document.getElementById('careerDriver2Name').value.trim();
+      if (!cd1Name || !cd2Name) {
+        alert('가족한정 또는 누구나 선택 시 가입경력자(가족 중 2명)를 입력해 주세요.');
+        const box2 = document.getElementById('careerDriver2Box');
+        const btn2 = document.getElementById('toggleSecondCareerBtn');
+        if (box2 && box2.style.display !== 'block') {
+          box2.style.display = 'block';
+          if (btn2) btn2.textContent = '- 가입경력자 2번째 입력 숨기기';
+        }
+        if (!cd1Name) {
+          document.getElementById('careerDriverName').focus();
+        } else {
+          document.getElementById('careerDriver2Name').focus();
+        }
+        return false;
+      }
+    }
     return true;
   }
 
@@ -1200,6 +1551,7 @@
   }
 
   function copyText() {
+    if (!validateForm()) return;
     const msg = buildMessage();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(msg).then(() => {
