@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이태화 설계사 - 보험설계를 위한 고객정보 입력</title>
+  <meta property="og:title" content="이태화 설계사 - 보험설계를 위한 고객정보 입력" />
+  <meta property="og:description" content="이태화 설계사 (010-7586-1239) 맞춤 보험설계를 위한 고객 기본정보 입력 페이지" />
+  <style>
+    :root {
+      --bg-page: #FDFDF6;
+      --card-bg: #FFFFFF;
+      --card-border: #E5E1CE;
+      --banner-start: #0B4A99;
+      --banner-end: #1565C0;
+      --accent-teal: #007A60;
+      --accent-teal-light: #E6F4F0;
+      --info-bg: #EBF5F7;
+      --info-border: #B8DCE3;
+      --danger: #D32F2F;
+      --text-main: #1F2937;
+      --text-sub: #4B5563;
+      --border-light: #D1D5DB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-style: normal;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 48px;
+      font-style: normal;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 14px 0;
+    }
+
+    /* 상단 배너 */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--banner-start), var(--banner-end));
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(11, 74, 153, 0.16);
+    }
+
+    .hero-title-group {
+      text-align: center;
+      flex: 1;
+    }
+
+    .hero-sub {
+      font-size: 0.94rem;
+      font-weight: 700;
+      opacity: 0.96;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 1.62rem;
+      font-weight: 900;
+      color: #FFE033;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-desc {
+      font-size: 0.82rem;
+      margin-top: 7px;
+      opacity: 0.96;
+      line-height: 1.5;
+    }
+
+    .hero-desc-highlight {
+      color: #7EF9D4;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 1px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .hero-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    /* 상단 안내 박스 */
+    .info-banner {
+      margin-top: 12px;
+      background: var(--info-bg);
+      border: 1.5px solid var(--info-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #1E3A5F;
+    }
+
+    .info-banner strong {
+      color: #0B4A99;
+    }
+
+    .info-highlight {
+      color: #007A60;
+      font-weight: 800;
+    }
+
+    /* 입력 카드 */
+    .form-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px 18px 20px;
+      margin-top: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-title-sub {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-left: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .req {
+      color: var(--danger);
+      margin-left: 3px;
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .input-control:focus,
+    .select-control:focus,
+    .textarea-control:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 3px rgba(0, 122, 96, 0.12);
+    }
+
+    .textarea-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* 주민등록번호 입력 영역 */
+    .rrn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rrn-dash {
+      font-weight: 800;
+      color: #6B7280;
+      flex-shrink: 0;
+    }
+
+    .rrn-back-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .rrn-back-wrap .input-control {
+      padding-right: 42px;
+    }
+
+    .btn-eye {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #4B5563;
+      border-radius: 6px;
+    }
+
+    .btn-eye:hover {
+      background: #F3F4F6;
+      color: var(--text-main);
+    }
+
+    .rrn-security-note {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #007A60;
+      font-weight: 700;
+      background: #E6F4F0;
+      border: 1px solid #B6DFD5;
+      border-radius: 8px;
+      padding: 7px 10px 7px 22px;
+      text-indent: -12px;
+    }
+
+    .chip-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .chip-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 6px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      background: #FAFAFA;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    .chip-label:hover {
+      border-color: var(--accent-teal);
+      background: #F3FBF9;
+    }
+
+    .chip-label.active {
+      background: var(--accent-teal-light);
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    .toggle-pill-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-light);
+      background: #FAFAFA;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .toggle-pill.selected {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #FFFFFF;
+    }
+
+    .sub-panel-yellow {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: #FFFDF2;
+      border: 1px solid #F3E3A8;
+      border-radius: 10px;
+    }
+
+    .sub-panel-green {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: #F3FBF9;
+      border: 1px solid #B6DFD5;
+      border-radius: 10px;
+    }
+
+    .sub-panel-title-yellow {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #007A60;
+      margin-bottom: 8px;
+    }
+
+    .sub-panel-title-green {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #007A60;
+      margin-bottom: 8px;
+    }
+
+    .chip-group-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .chip-group-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    
+    /* 개인정보 보호 안내 및 동의 박스 */
+    .privacy-consent-box {
+      margin-top: 16px;
+      background: #F0F6FF;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #374151;
+    }
+
+    .privacy-consent-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #1D4ED8;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .privacy-consent-box strong {
+      color: #111827;
+    }
+
+    .privacy-checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .privacy-checkbox-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: #1D4ED8;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 하단 버튼 및 안내 */
+    .footer-box {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-sub);
+    }
+
+    .recipient-line {
+      font-weight: 800;
+      color: var(--banner-start);
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .btn-submit {
+      margin-top: 14px;
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--banner-start), var(--accent-teal));
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 122, 96, 0.22);
+    }
+
+    .btn-submit:hover {
+      filter: brightness(1.05);
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .summary-textarea {
+      width: 100%;
+      min-height: 260px;
+      padding: 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn-secondary {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: none;
+      background: #334155;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-sms {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: none;
+      background: var(--accent-teal);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero-banner {
+        padding: 16px 14px;
+        gap: 10px;
+      }
+      .hero-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.3rem;
+      }
+      .hero-title {
+        font-size: 1.24rem;
+      }
+      .hero-desc {
+        font-size: 0.78rem;
+      }
+      .hero-desc-highlight {
+        white-space: normal;
+        display: inline-block;
+        margin-top: 2px;
+      }
+      .info-banner {
+        font-size: 0.82rem;
+        padding: 11px 13px;
+      }
+      .rrn-security-note {
+        font-size: 0.76rem;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .chip-group {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+      .chip-label {
+        font-size: 0.8rem;
+        padding: 8px 6px;
+        min-height: 40px;
+      }
+      .toggle-pill {
+        flex: 1 1 auto;
+        text-align: center;
+        font-size: 0.82rem;
+        padding: 8px 10px;
+      }
+      .sub-panel-yellow,
+      .sub-panel-green {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 배너 -->
+    <header class="hero-banner">
+      <div class="hero-icon" aria-hidden="true">📝</div>
+      <div class="hero-title-group">
+        <div class="hero-sub">이태화 설계사와 함께하는</div>
+        <h1 class="hero-title">보험설계를 위한 고객정보 입력</h1>
+        <div class="hero-desc">
+          빠짐없이 작성해서 보내주시면 <span class="hero-desc-highlight">개인정보동의를 위해서 인증번호를 보내드립니다.</span><br />미동의 하시면 정확한 설계를 할수가 없습니다.
+        </div>
+      </div>
+      <div class="hero-icon" aria-hidden="true">🤝</div>
+    </header>
+
+    <div class="info-banner">
+      <strong>안내:</strong> <span class="info-highlight">입력하신 정보는 서버에 저장되지 않으며</span>,<br />마지막 <strong>[입력완료]</strong> 버튼을 눌러 문자 또는 복사로 보내주시면 빠르게 확인해 드리겠습니다.
+    </div>
+
+    <main>
+      <!-- 1. 고객 기본정보 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">1</span>
+          <h2 class="card-title">고객 기본정보</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="custName">성함<span class="req">*</span></label>
+            <input type="text" class="input-control" id="custName" placeholder="예: 홍길동" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="custPhone">연락처<span class="req">*</span></label>
+            <input type="tel" class="input-control" id="custPhone" placeholder="예: 010-1234-5678" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="rrnFront">주민등록번호<span class="req">*</span></label>
+          <div class="rrn-row">
+            <input
+              type="text"
+              class="input-control"
+              id="rrnFront"
+              placeholder="앞 6자리"
+              maxlength="6"
+              inputmode="numeric"
+              style="flex: 1;"
+            />
+            <span class="rrn-dash">-</span>
+            <div class="rrn-back-wrap">
+              <input
+                type="password"
+                class="input-control"
+                id="rrnBack"
+                placeholder="뒤 7자리"
+                maxlength="7"
+                inputmode="numeric"
+              />
+              <button
+                type="button"
+                class="btn-eye"
+                id="btnToggleRrn"
+                aria-label="주민등록번호 뒷자리 보기/숨기기"
+                title="보기/숨기기"
+              >
+                <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="rrn-security-note">
+            ※ 주민등록번호는 민감정보로 서버에 절대로 저장되지 않으며,<br />작성자 본인의 기기에서 문자 전송 시에만 사용됩니다.
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">통신사</label>
+          <div class="toggle-pill-group" id="carrierGroup">
+            <button type="button" class="toggle-pill carrier-pill" data-val="SKT">SKT</button>
+            <button type="button" class="toggle-pill carrier-pill" data-val="KT">KT</button>
+            <button type="button" class="toggle-pill carrier-pill" data-val="LG U+">LG U+</button>
+            <button type="button" class="toggle-pill carrier-pill" data-val="SKT 알뜰폰">SKT 알뜰폰</button>
+            <button type="button" class="toggle-pill carrier-pill" data-val="KT 알뜰폰">KT 알뜰폰</button>
+            <button type="button" class="toggle-pill carrier-pill" data-val="LG U+ 알뜰폰">LG U+ 알뜰폰</button>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">휴대폰 본인명의 여부</label>
+          <div class="toggle-pill-group">
+            <button type="button" class="toggle-pill phone-owner-pill" data-val="본인명의">본인명의</button>
+            <button type="button" class="toggle-pill phone-owner-pill" data-val="타인명의">타인명의</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 직업 및 운전 여부 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">2</span>
+          <h2 class="card-title">직업 및 운전 여부 <span class="card-title-sub">(상해담보에 중요한 영향을 주므로 정확하게 알려주세요)</span></h2>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="custWorkplace">회사명(상호명)</label>
+          <input type="text" class="input-control" id="custWorkplace" placeholder="예: OO상사, OO식당, 자택" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="custJob">하시는일(구체적으로 기재)</label>
+          <input type="text" class="input-control" id="custJob" placeholder="예: 사무직, 자영업(식당 운영), 전업주부 등" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="custWorkArea">근무지역</label>
+            <input type="text" class="input-control" id="custWorkArea" placeholder="예: 충북 단양군" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="custWorkDuty">취급업무</label>
+            <input type="text" class="input-control" id="custWorkDuty" placeholder="예: 서류 작성, 고객 응대, 현장 관리, 배달 등" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">사무직이면서 현장일 또는 화물차를 가끔 도와주거나 운전을 하시나요?</label>
+          <div class="toggle-pill-group" id="sideWorkGroup">
+            <button type="button" class="toggle-pill side-work-pill" data-val="예">예</button>
+            <button type="button" class="toggle-pill side-work-pill" data-val="아니요">아니요</button>
+          </div>
+          <div id="sideWorkSubGroup" style="display:none; margin-top:10px; padding:10px 12px; background:#F3FBF9; border:1px solid #B6DFD5; border-radius:10px;">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--accent-teal); margin-bottom:6px;">해당 항목 선택 (복수 선택 가능)</div>
+            <div class="chip-group" id="sideWorkChips" style="margin-bottom:8px;">
+              <label class="chip-label"><input type="checkbox" value="현장일" /><span>현장일</span></label>
+              <label class="chip-label"><input type="checkbox" value="화물차운전" /><span>화물차운전</span></label>
+            </div>
+            <label class="field-label" for="sideWorkEtc" style="margin-bottom:4px;">기타 입력</label>
+            <input type="text" class="input-control" id="sideWorkEtc" placeholder="예: 농기계 작업, 자재 상하차, 거래처 배송 등" />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:12px; padding-top:10px; border-top:1px dashed #E5E7EB;">
+          <label class="field-label">투잡으로 배달업 또는 대리운전등을 하고 있습니까?</label>
+          <div class="toggle-pill-group" id="sideJobGroup">
+            <button type="button" class="toggle-pill side-job-pill" data-val="예">예</button>
+            <button type="button" class="toggle-pill side-job-pill" data-val="아니요">아니요</button>
+          </div>
+          <div id="sideJobSubGroup" class="sub-panel-yellow">
+            <div class="sub-panel-title-yellow">무슨 일을 하시는지 선택해 주세요. (복수 선택 가능)</div>
+            <div class="chip-group-4" id="sideJobChips">
+              <label class="chip-label"><input type="checkbox" value="배달업" /><span>배달업</span></label>
+              <label class="chip-label"><input type="checkbox" value="대리운전" /><span>대리운전</span></label>
+              <label class="chip-label"><input type="checkbox" value="퀵서비스·탁송" /><span>퀵서비스·탁송</span></label>
+              <label class="chip-label"><input type="checkbox" value="기타 투잡" /><span>기타 투잡</span></label>
+            </div>
+            <div id="sideJobEtcWrap" style="display:none; margin-top:8px;">
+              <input type="text" class="input-control" id="sideJobEtcInput" placeholder="기타 투잡 내용 직접 입력" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:12px; padding-top:10px; border-top:1px dashed #E5E7EB;">
+          <label class="field-label">자영업(치킨, 피자 등)을 하면서 직접 배달을 하면서 배달료를 받고 있습니까?</label>
+          <div class="toggle-pill-group" id="selfDeliveryGroup">
+            <button type="button" class="toggle-pill self-delivery-pill" data-val="예">예</button>
+            <button type="button" class="toggle-pill self-delivery-pill" data-val="아니요">아니요</button>
+          </div>
+          <div id="selfDeliverySubGroup" class="sub-panel-green">
+            <div class="sub-panel-title-green">무엇을 타고 배달을 하시나요? (복수 선택 가능)</div>
+            <div class="chip-group-4" id="selfDeliveryChips">
+              <label class="chip-label"><input type="checkbox" value="승용차" /><span>승용차</span></label>
+              <label class="chip-label"><input type="checkbox" value="오토바이" /><span>오토바이</span></label>
+              <label class="chip-label"><input type="checkbox" value="킥보드" /><span>킥보드</span></label>
+              <label class="chip-label"><input type="checkbox" value="기타" /><span>기타</span></label>
+            </div>
+            <div id="selfDeliveryEtcWrap" style="display:none; margin-top:8px;">
+              <input type="text" class="input-control" id="selfDeliveryEtcInput" placeholder="기타 배달 수단 직접 입력" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:12px; padding-top:10px; border-top:1px dashed #E5E7EB;">
+          <label class="field-label">부업 또는 겸업, 계절적으로 종사하는 업무가 있습니까?</label>
+          <div class="toggle-pill-group" id="seasonalWorkGroup">
+            <button type="button" class="toggle-pill seasonal-work-pill" data-val="예">예</button>
+            <button type="button" class="toggle-pill seasonal-work-pill" data-val="아니요">아니요</button>
+          </div>
+          <div id="seasonalWorkSubGroup" style="display:none; margin-top:8px;">
+            <input type="text" class="input-control" id="seasonalWorkDetail" placeholder="부업·겸업·계절업무 내용을 구체적으로 입력해 주세요" />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">운전여부(해당차량 모두 선택)</label>
+          <div class="chip-group" id="driveChips">
+            <label class="chip-label"><input type="checkbox" value="승용차(자가용)" /><span>승용차(자가용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="화물차(자가용)" /><span>화물차(자가용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="승용차(영업용)" /><span>승용차(영업용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="승합차(영업용)" /><span>승합차(영업용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="승합차(자가용)" /><span>승합차(자가용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="화물차(영업용)" /><span>화물차(영업용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="이륜자동차(영업용)" /><span>이륜자동차(영업용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="이륜자동차(자가용)" /><span>이륜자동차(자가용)</span></label>
+            <label class="chip-label"><input type="checkbox" value="건설기계" /><span>건설기계</span></label>
+            <label class="chip-label"><input type="checkbox" value="농기계" /><span>농기계</span></label>
+            <label class="chip-label"><input type="checkbox" value="원동기장치 자전거" /><span>원동기장치 자전거</span></label>
+            <label class="chip-label"><input type="checkbox" value="기타(직접기재)" /><span>기타(직접기재)</span></label>
+            <label class="chip-label"><input type="checkbox" value="운전 안함(해당 없음)" /><span>운전 안함(해당 없음)</span></label>
+          </div>
+          <div id="driveEtcWrap" style="display:none; margin-top:8px;">
+            <input type="text" class="input-control" id="driveEtcInput" placeholder="기타 차량/기계 직접 기재" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 주소 입력 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">3</span>
+          <h2 class="card-title">주소 입력</h2>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="custAddress">거주지 주소 (우편물 수령지)</label>
+          <input type="text" class="input-control" id="custAddress" placeholder="예: 충북 단양군 매포읍 oo-oo oo아파트101동101호" />
+        </div>
+      </section>
+
+      <!-- 4. 상담 희망 보험 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">4</span>
+          <h2 class="card-title">상담 희망 보험 (복수 선택 가능)</h2>
+        </div>
+        <div class="chip-group" id="insuranceChips">
+          <label class="chip-label"><input type="checkbox" value="자동차보험" /><span>자동차보험</span></label>
+          <label class="chip-label"><input type="checkbox" value="암·뇌·심장보험" /><span>암·뇌·심장보험</span></label>
+          <label class="chip-label"><input type="checkbox" value="간병인보험" /><span>간병인보험</span></label>
+          <label class="chip-label"><input type="checkbox" value="운전자보험" /><span>운전자보험</span></label>
+          <label class="chip-label"><input type="checkbox" value="치아보험" /><span>치아보험</span></label>
+          <label class="chip-label"><input type="checkbox" value="주택화재보험" /><span>주택화재보험</span></label>
+          <label class="chip-label"><input type="checkbox" value="태아·어린이보험" /><span>태아·어린이보험</span></label>
+          <label class="chip-label"><input type="checkbox" value="기존보험 점검" /><span>기존보험 점검</span></label>
+          <label class="chip-label"><input type="checkbox" value="실손의료보험" /><span>실손의료보험</span></label>
+        </div>
+      </section>
+
+      <!-- 5. 은행 및 계좌번호 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">5</span>
+          <h2 class="card-title">은행 및 계좌번호</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="custBank">은행명</label>
+            <input type="text" class="input-control" id="custBank" placeholder="예: 농협, 국민은행, 신한은행" />
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="custAccount">계좌번호</label>
+            <input type="text" class="input-control" id="custAccount" placeholder="숫자만 입력 또는 - 포함 입력" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 보험료 희망이체일 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">6</span>
+          <h2 class="card-title">보험료 희망이체일 (보험사별 상이)</h2>
+        </div>
+        <div class="toggle-pill-group" id="transferDayGroup">
+          <button type="button" class="toggle-pill day-pill" data-val="5일">5일</button>
+          <button type="button" class="toggle-pill day-pill" data-val="10일">10일</button>
+          <button type="button" class="toggle-pill day-pill" data-val="15일">15일</button>
+          <button type="button" class="toggle-pill day-pill" data-val="20일">20일</button>
+          <button type="button" class="toggle-pill day-pill" data-val="25일">25일</button>
+        </div>
+      </section>
+
+      <!-- 키 및 몸무게 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">7</span>
+          <h2 class="card-title">키 및 몸무게</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="custHeight">키 (cm)</label>
+            <input type="text" class="input-control" id="custHeight" placeholder="예: 170" inputmode="decimal" />
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="custWeight">몸무게 (kg)</label>
+            <input type="text" class="input-control" id="custWeight" placeholder="예: 65" inputmode="decimal" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. 이메일 및 희망 조건·상담 요청사항 (맨 아래) -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">8</span>
+          <h2 class="card-title">이메일 및 희망 조건·상담 요청사항 <span class="card-title-sub">( 24시간 언제든 문의 가능 )</span></h2>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="emailId">이메일</label>
+          <div class="rrn-row" style="flex-wrap: wrap;">
+            <input type="text" class="input-control" id="emailId" placeholder="이메일 아이디" style="flex: 1 1 150px;" />
+            <span class="rrn-dash">@</span>
+            <input
+              type="text"
+              class="input-control"
+              id="emailDomainCustom"
+              placeholder="도메인 직접 입력 (예: company.co.kr)"
+              style="flex: 1 1 160px; display: none;"
+            />
+            <select class="select-control" id="emailDomainSelect" style="flex: 1 1 130px;">
+              <option value="">도메인 선택</option>
+              <option value="naver.com">naver.com</option>
+              <option value="daum.net">daum.net</option>
+              <option value="hanmail.net">hanmail.net</option>
+              <option value="gmail.com">gmail.com</option>
+              <option value="kakao.com">kakao.com</option>
+              <option value="nate.com">nate.com</option>
+              <option value="직접입력">직접입력</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="custBudget">희망 월 보험료<br /><span style="font-size: 0.76rem; font-weight: 600; color: var(--accent-teal);">생활에 무리 없는 선이 좋아요(유지가 가장 중요합니다)</span></label>
+            <select class="select-control" id="custBudget">
+              <option value="">선택해 주세요</option>
+              <option value="5만원 이하">5만원 이하</option>
+              <option value="5~10만원">5~10만원</option>
+              <option value="10~15만원">10~15만원</option>
+              <option value="15~20만원">15~20만원</option>
+              <option value="20만원 이상">20만원 이상</option>
+              <option value="상담 후 결정">상담 후 결정</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="custTime">연락 편한 시간</label>
+            <select class="select-control" id="custTime">
+              <option value="">선택해 주세요</option>
+              <option value="오전 (09:00~12:00)">오전 (09:00~12:00)</option>
+              <option value="오후 (12:00~18:00)">오후 (12:00~18:00)</option>
+              <option value="저녁 (18:00 이후)">저녁 (18:00 이후)</option>
+              <option value="언제든 가능">언제든 가능</option>
+              <option value="문자·카톡 우선">문자·카톡 우선</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="custMemo">추가 요청사항 / 궁금한 점</label>
+          <textarea class="textarea-control" id="custMemo" placeholder="예: 기존 가입된 보험이 있고, 부족한 암·뇌·심장 진단비 위주로 보완하고 싶습니다."></textarea>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-box">
+      <div class="recipient-line">문자 수신인 · 이태화 설계사 · 010-7586-1239</div>
+      <p>입력 내용은 서버에 저장되지 않으며,<br />아래 버튼을 누르면 요약 내용을 확인하고 문자 앱으로 전송할 수 있습니다.</p>
+            <div class="privacy-consent-box">
+        <div class="privacy-consent-title">🔒 개인정보 보호 안내</div>
+        <div>
+          입력하신 정보는 <strong>웹사이트나 별도 서버에 저장되지 않습니다.</strong><br />
+          보험설계 및 상담 목적으로만 활용되며, 복사하신 내용을 고객님께서 <strong>담당 설계사 카카오톡이나 문자로 직접 붙여넣어 보내실 때만 전달</strong>됩니다.
+        </div>
+        <label class="privacy-checkbox-row" for="privacyAgree">
+          <input type="checkbox" id="privacyAgree" />
+          <span>개인정보 수집·이용에 동의합니다.</span>
+        </label>
+      </div>
+      <button type="button" class="btn-submit" id="btnSubmit">입력완료 →</button>
+    </footer>
+  </div>
+
+  <!-- 요약 및 문자 전송 모달 -->
+  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitle">고객정보 입력 요약</div>
+      <textarea class="summary-textarea" id="summaryText" readonly></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnCloseModal">닫기</button>
+        <button type="button" class="btn-copy" id="btnCopyText">내용 복사하기</button>
+        <a class="btn-sms" id="btnSendSms" href="#">문자 앱으로 전송하기</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DESIGNER_NAME = "이태화";
+    const DESIGNER_PHONE = "010-7586-1239";
+
+    let selectedCarrier = "";
+    let selectedPhoneOwner = "";
+    let selectedDrive = "";
+    let selectedTwoWheelType = "";
+    let selectedTransferDay = "";
+    let selectedSideWork = "";
+    let selectedSideJob = "";
+    let selectedSelfDelivery = "";
+    let selectedSeasonalWork = "";
+
+    // 주민등록번호 뒷자리 눈 아이콘 토글
+    const rrnBackInput = document.getElementById("rrnBack");
+    const btnToggleRrn = document.getElementById("btnToggleRrn");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    btnToggleRrn.addEventListener("click", () => {
+      const isHidden = rrnBackInput.type === "password";
+      rrnBackInput.type = isHidden ? "text" : "password";
+      if (isHidden) {
+        eyeIcon.innerHTML = `
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+        `;
+      } else {
+        eyeIcon.innerHTML = `
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        `;
+      }
+    });
+
+    // 숫자만 입력 허용
+    document.getElementById("rrnFront").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/[^0-9]/g, "");
+    });
+    rrnBackInput.addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/[^0-9]/g, "");
+    });
+
+    // 통신사 선택
+    document.querySelectorAll(".carrier-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedCarrier = btn.dataset.val;
+        document.querySelectorAll(".carrier-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+      });
+    });
+
+    // 휴대폰 본인명의 여부
+    document.querySelectorAll(".phone-owner-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedPhoneOwner = btn.dataset.val;
+        document.querySelectorAll(".phone-owner-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+      });
+    });
+
+    // 운전여부(해당차량 모두 선택 - 중복선택 가능)
+    const driveEtcWrap = document.getElementById("driveEtcWrap");
+    const driveEtcInput = document.getElementById("driveEtcInput");
+    const driveCheckboxes = Array.from(document.querySelectorAll("#driveChips input[type='checkbox']"));
+    const noDriveCb = driveCheckboxes.find((cb) => cb.value === "운전 안함(해당 없음)");
+    const etcDriveCb = driveCheckboxes.find((cb) => cb.value === "기타(직접기재)");
+
+    driveCheckboxes.forEach((cb) => {
+      cb.addEventListener("change", () => {
+        if (cb === noDriveCb && cb.checked) {
+          driveCheckboxes.forEach((other) => {
+            if (other !== noDriveCb) {
+              other.checked = false;
+              other.closest(".chip-label").classList.remove("active");
+            }
+          });
+          driveEtcWrap.style.display = "none";
+          driveEtcInput.value = "";
+        } else if (cb !== noDriveCb && cb.checked && noDriveCb) {
+          noDriveCb.checked = false;
+          noDriveCb.closest(".chip-label").classList.remove("active");
+        }
+
+        driveCheckboxes.forEach((item) => {
+          item.closest(".chip-label").classList.toggle("active", item.checked);
+        });
+
+        const isEtcChecked = !!(etcDriveCb && etcDriveCb.checked);
+        driveEtcWrap.style.display = isEtcChecked ? "block" : "none";
+        if (!isEtcChecked) driveEtcInput.value = "";
+      });
+    });
+
+    // 희망이체일
+    document.querySelectorAll(".day-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedTransferDay = btn.dataset.val;
+        document.querySelectorAll(".day-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+      });
+    });
+
+    // 희망 보험 체크박스 스타일
+    document.querySelectorAll("#insuranceChips input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        cb.closest(".chip-label").classList.toggle("active", cb.checked);
+      });
+    });
+
+    // 사무직 겸직/현장·화물차 보조 여부
+    const sideWorkSubGroup = document.getElementById("sideWorkSubGroup");
+    document.querySelectorAll(".side-work-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSideWork = btn.dataset.val;
+        document.querySelectorAll(".side-work-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+        if (selectedSideWork === "예") {
+          sideWorkSubGroup.style.display = "block";
+        } else {
+          sideWorkSubGroup.style.display = "none";
+          document.querySelectorAll("#sideWorkChips input[type='checkbox']").forEach((cb) => {
+            cb.checked = false;
+            cb.closest(".chip-label").classList.remove("active");
+          });
+          document.getElementById("sideWorkEtc").value = "";
+        }
+      });
+    });
+
+    document.querySelectorAll("#sideWorkChips input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        cb.closest(".chip-label").classList.toggle("active", cb.checked);
+      });
+    });
+
+    // 투잡 배달업/대리운전 여부
+    const sideJobSubGroup = document.getElementById("sideJobSubGroup");
+    const sideJobEtcWrap = document.getElementById("sideJobEtcWrap");
+    const sideJobEtcInput = document.getElementById("sideJobEtcInput");
+    document.querySelectorAll(".side-job-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSideJob = btn.dataset.val;
+        document.querySelectorAll(".side-job-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+        if (selectedSideJob === "예") {
+          sideJobSubGroup.style.display = "block";
+        } else {
+          sideJobSubGroup.style.display = "none";
+          document.querySelectorAll("#sideJobChips input[type='checkbox']").forEach((cb) => {
+            cb.checked = false;
+            cb.closest(".chip-label").classList.remove("active");
+          });
+          sideJobEtcWrap.style.display = "none";
+          sideJobEtcInput.value = "";
+        }
+      });
+    });
+
+    document.querySelectorAll("#sideJobChips input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        cb.closest(".chip-label").classList.toggle("active", cb.checked);
+        const etcChecked = Array.from(document.querySelectorAll("#sideJobChips input[type='checkbox']:checked"))
+          .some((x) => x.value === "기타 투잡");
+        sideJobEtcWrap.style.display = etcChecked ? "block" : "none";
+        if (!etcChecked) sideJobEtcInput.value = "";
+      });
+    });
+
+    // 자영업 직접 배달 여부
+    const selfDeliverySubGroup = document.getElementById("selfDeliverySubGroup");
+    const selfDeliveryEtcWrap = document.getElementById("selfDeliveryEtcWrap");
+    const selfDeliveryEtcInput = document.getElementById("selfDeliveryEtcInput");
+    document.querySelectorAll(".self-delivery-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSelfDelivery = btn.dataset.val;
+        document.querySelectorAll(".self-delivery-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+        if (selectedSelfDelivery === "예") {
+          selfDeliverySubGroup.style.display = "block";
+        } else {
+          selfDeliverySubGroup.style.display = "none";
+          document.querySelectorAll("#selfDeliveryChips input[type='checkbox']").forEach((cb) => {
+            cb.checked = false;
+            cb.closest(".chip-label").classList.remove("active");
+          });
+          selfDeliveryEtcWrap.style.display = "none";
+          selfDeliveryEtcInput.value = "";
+        }
+      });
+    });
+
+    document.querySelectorAll("#selfDeliveryChips input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        cb.closest(".chip-label").classList.toggle("active", cb.checked);
+        const etcChecked = Array.from(document.querySelectorAll("#selfDeliveryChips input[type='checkbox']:checked"))
+          .some((x) => x.value === "기타");
+        selfDeliveryEtcWrap.style.display = etcChecked ? "block" : "none";
+        if (!etcChecked) selfDeliveryEtcInput.value = "";
+      });
+    });
+
+    // 부업/겸업/계절업무 여부
+    const seasonalWorkSubGroup = document.getElementById("seasonalWorkSubGroup");
+    const seasonalWorkDetail = document.getElementById("seasonalWorkDetail");
+    document.querySelectorAll(".seasonal-work-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSeasonalWork = btn.dataset.val;
+        document.querySelectorAll(".seasonal-work-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+        if (selectedSeasonalWork === "예") {
+          seasonalWorkSubGroup.style.display = "block";
+        } else {
+          seasonalWorkSubGroup.style.display = "none";
+          seasonalWorkDetail.value = "";
+        }
+      });
+    });
+
+    function buildSummary() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const rrnFront = document.getElementById("rrnFront").value.trim();
+      const rrnBack = document.getElementById("rrnBack").value.trim();
+      const rrn = (rrnFront || rrnBack) ? `${rrnFront}-${rrnBack}` : "미입력";
+
+      const job = document.getElementById("custJob").value.trim();
+      const workplace = document.getElementById("custWorkplace").value.trim();
+      const workArea = document.getElementById("custWorkArea").value.trim();
+      const workDuty = document.getElementById("custWorkDuty").value.trim();
+
+      const address = document.getElementById("custAddress").value.trim();
+
+      const bank = document.getElementById("custBank").value.trim();
+      const accountRaw = document.getElementById("custAccount").value.trim();
+      const accountSlash = formatAccountSlash(accountRaw);
+
+      const heightRaw = document.getElementById("custHeight").value.trim();
+      const weightRaw = document.getElementById("custWeight").value.trim();
+      const heightText = heightRaw ? (heightRaw.endsWith("cm") ? heightRaw : `${heightRaw}cm`) : "미입력";
+      const weightText = weightRaw ? (weightRaw.endsWith("kg") ? weightRaw : `${weightRaw}kg`) : "미입력";
+
+      const email = getEmailAddress();
+      const budget = document.getElementById("custBudget").value;
+      const time = document.getElementById("custTime").value;
+      const memo = document.getElementById("custMemo").value.trim();
+
+      const insurances = Array.from(document.querySelectorAll("#insuranceChips input[type='checkbox']:checked"))
+        .map((cb) => cb.value);
+
+      const sideWorkChecks = Array.from(document.querySelectorAll("#sideWorkChips input[type='checkbox']:checked"))
+        .map((cb) => cb.value);
+      const sideWorkEtc = document.getElementById("sideWorkEtc").value.trim();
+      let sideWorkSummary = selectedSideWork || "미선택";
+      if (selectedSideWork === "예") {
+        const details = [...sideWorkChecks];
+        if (sideWorkEtc) details.push(`기타: ${sideWorkEtc}`);
+        sideWorkSummary = details.length > 0 ? `예 (${details.join(", ")})` : "예 (미기재)";
+      }
+
+      const lines = [
+        `[${name} 고객님] 고객정보 입력`,
+        `■성명 : ${name || "미입력"}`,
+        `■연락처 : ${phone || "미입력"}`,
+        `■주민등록번호 : ${rrn}`,
+        `■통신사 : ${selectedCarrier || "미선택"}`,
+        `■휴대폰 본인명의 여부 : ${selectedPhoneOwner || "미선택"}`,
+        `■직업/하시는일 : ${job || "미입력"}`,
+        `■회사명(상호명) : ${workplace || "미입력"}`,
+        `■근무지역 : ${workArea || "미입력"}`,
+        `■취급업무 : ${workDuty || "미입력"}`,
+        `■사무직 현장·화물차 보조/운전 : ${sideWorkSummary}`,
+        `■투잡 배달업/대리운전 : ${(() => {
+          if (!selectedSideJob) return "미선택";
+          if (selectedSideJob !== "예") return selectedSideJob;
+          const items = Array.from(document.querySelectorAll("#sideJobChips input[type='checkbox']:checked")).map((cb) => cb.value);
+          const etc = document.getElementById("sideJobEtcInput").value.trim();
+          const mapped = items.map((v) => (v === "기타 투잡" && etc ? `기타 투잡(${etc})` : v));
+          return mapped.length > 0 ? `예 (${mapped.join(", ")})` : "예 (미선택)";
+        })()}`,
+        `■자영업 직접 배달 : ${(() => {
+          if (!selectedSelfDelivery) return "미선택";
+          if (selectedSelfDelivery !== "예") return selectedSelfDelivery;
+          const items = Array.from(document.querySelectorAll("#selfDeliveryChips input[type='checkbox']:checked")).map((cb) => cb.value);
+          const etc = document.getElementById("selfDeliveryEtcInput").value.trim();
+          const mapped = items.map((v) => (v === "기타" && etc ? `기타(${etc})` : v));
+          return mapped.length > 0 ? `예 (${mapped.join(", ")})` : "예 (미선택)";
+        })()}`,
+        `■부업·겸업·계절업무 : ${(() => {
+          if (!selectedSeasonalWork) return "미선택";
+          if (selectedSeasonalWork !== "예") return selectedSeasonalWork;
+          const detail = document.getElementById("seasonalWorkDetail").value.trim();
+          return detail ? `예 (${detail})` : "예 (미기재)";
+        })()}`,
+        `■운전여부 : ${(() => {
+          const checked = Array.from(document.querySelectorAll("#driveChips input[type='checkbox']:checked")).map((cb) => cb.value);
+          if (checked.length === 0) return "미선택";
+          const etcVal = document.getElementById("driveEtcInput").value.trim();
+          const mapped = checked.map((v) => (v === "기타(직접기재)" && etcVal ? `기타(${etcVal})` : v));
+          return mapped.join(", ");
+        })()}`,
+        `■주소 : ${address || "미입력"}`,
+        `■희망보험 : ${insurances.length > 0 ? insurances.join(", ") : "미선택"}`,
+        `■금융기관 : ${bank || "미입력"}`,
+        `■자동이체번호 : ${accountSlash || "미입력"}`,
+        `■희망이체일 : ${selectedTransferDay || "미선택"}`,
+        `■키 (cm) : ${heightText}`,
+        `■체중 (kg) : ${weightText}`,
+        `■이메일 : ${email}`,
+        `■희망보험료 : ${budget || "미선택"}`,
+        `■연락편한시간 : ${time || "미선택"}`
+      ];
+
+      if (memo) {
+        lines.push(`■요청사항 :\n${memo}`);
+      }
+
+      return lines.join("\n");
+    }
+
+    document.getElementById("btnSubmit").addEventListener("click", () => {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const rrnFront = document.getElementById("rrnFront").value.trim();
+      const rrnBack = document.getElementById("rrnBack").value.trim();
+
+      const missing = [];
+      if (!name) missing.push("성함");
+      if (!phone) missing.push("연락처");
+      if (rrnFront.length !== 6 || rrnBack.length !== 7) missing.push("주민등록번호(앞6자리, 뒤7자리)");
+
+      const privacyAgree = document.getElementById("privacyAgree");
+      if (!privacyAgree.checked) {
+        alert("개인정보 수집·이용에 동의해 주세요.");
+        privacyAgree.focus();
+        return;
+      }
+
+      if (missing.length > 0) {
+        alert(`필수 항목을 확인해 주세요: ${missing.join(", ")}`);
+        return;
+      }
+
+      const summary = buildSummary();
+      const textarea = document.getElementById("summaryText");
+      textarea.value = summary;
+
+      const phoneDigits = DESIGNER_PHONE.replace(/[^0-9]/g, "");
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const sep = isIOS ? "&" : "?";
+      const smsLink = document.getElementById("btnSendSms");
+      smsLink.href = `sms:${phoneDigits}${sep}body=${encodeURIComponent(summary)}`;
+
+      document.getElementById("summaryModal").classList.add("open");
+    });
+
+    document.getElementById("btnCloseModal").addEventListener("click", () => {
+      document.getElementById("summaryModal").classList.remove("open");
+    });
+
+    // 이메일 도메인 직접입력 토글
+    const emailDomainSelect = document.getElementById("emailDomainSelect");
+    const emailDomainCustom = document.getElementById("emailDomainCustom");
+    emailDomainSelect.addEventListener("change", () => {
+      const isCustom = emailDomainSelect.value === "직접입력";
+      emailDomainCustom.style.display = isCustom ? "block" : "none";
+      if (!isCustom) {
+        emailDomainCustom.value = "";
+      }
+    });
+
+    // 계좌번호를 송금 버튼 오인 방지를 위해 '/' 구분 형태로 변환
+    function formatAccountSlash(rawAccount) {
+      const digits = rawAccount.replace(/[^0-9]/g, "");
+      if (!digits) return "";
+      if (digits.length <= 4) return digits;
+      // 3~4자리 단위로 끊어 슬래시(/) 삽입
+      const parts = [];
+      let idx = 0;
+      const firstLen = digits.length % 4 === 3 ? 3 : Math.min(4, digits.length);
+      parts.push(digits.slice(0, firstLen));
+      idx = firstLen;
+      while (idx < digits.length) {
+        parts.push(digits.slice(idx, idx + 4));
+        idx += 4;
+      }
+      return parts.join(" / ");
+    }
+
+    function getEmailAddress() {
+      const id = document.getElementById("emailId").value.trim();
+      const domain = emailDomainSelect.value === "직접입력"
+        ? emailDomainCustom.value.trim()
+        : emailDomainSelect.value.trim();
+      if (!id && !domain) return "미입력";
+      if (id && domain) return `${id}@${domain}`;
+      return id || `@${domain}`;
+    }
+
+    document.getElementById("btnCopyText").addEventListener("click", async () => {
+      const textarea = document.getElementById("summaryText");
+      try {
+        await navigator.clipboard.writeText(textarea.value);
+        alert("입력 내용이 클립보드에 복사되었습니다.");
+      } catch {
+        textarea.select();
+        document.execCommand("copy");
+        alert("입력 내용이 복사되었습니다.");
+      }
+    });
+  </script>
+</body>
+</html>
