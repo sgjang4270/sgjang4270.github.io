@@ -184,7 +184,7 @@
     .btn-submit { margin-top: 14px; width: 100%; padding: 15px 20px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--banner-start), var(--accent-teal)); color: #FFFFFF; font-size: 1.05rem; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 122, 96, 0.22); }
     .btn-submit:hover { filter: brightness(1.05); }
 
-    /* [모달] 요약 내용 확인 및 복사하기 모달 */
+    /* [모달] 요약 내용 확인 및 문자보내기 / 복사하기 모달 */
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 100; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
     .modal-card { background: #FFFFFF; width: 100%; max-width: 640px; max-height: 88vh; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); }
@@ -193,6 +193,8 @@
     .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
     .btn-secondary { padding: 9px 14px; border-radius: 9px; border: 1px solid #CBD5E1; background: #F8FAFC; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
     .btn-copy { padding: 9px 14px; border-radius: 9px; border: none; background: #334155; color: #FFFFFF; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .btn-sms { padding: 9px 16px; border-radius: 9px; border: none; background: #0B4A99; color: #FFFFFF; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+    .btn-sms:hover { background: #093975; }
 
     /* [모바일 최적화] 화면 폭 640px 이하 */
     @media (max-width: 640px) {
@@ -216,8 +218,8 @@
       .modal-backdrop { align-items: flex-end; padding: 10px 8px; }
       .modal-card { max-height: 90dvh; padding: 16px 14px; border-radius: 16px 16px 12px 12px; gap: 10px; }
       .summary-textarea { min-height: 210px; max-height: 44dvh; font-size: 0.82rem; }
-      .modal-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; position: sticky; bottom: 0; background: #FFFFFF; padding-top: 4px; }
-      .btn-secondary, .btn-copy { width: 100%; min-height: 46px; justify-content: center; padding: 9px 8px; }
+      .modal-actions { display: grid; grid-template-columns: 0.9fr 1.1fr 1.3fr; gap: 6px; position: sticky; bottom: 0; background: #FFFFFF; padding-top: 4px; }
+      .btn-secondary, .btn-copy, .btn-sms { width: 100%; min-height: 46px; justify-content: center; padding: 9px 6px; font-size: 0.82rem; }
     }
   
     /* [모바일 가독성·줄맞춤 보강 v3] */
@@ -297,11 +299,11 @@
         <div class="grid-2">
           <div class="field-group" style="margin-bottom:0;">
             <label class="field-label" for="designer-name-input">담당자 이름</label>
-            <input type="text" class="input-control" id="designer-name-input" placeholder="예: 김OO" value="이태화" readonly style="background:#F1F5F9; color:#334155; cursor:not-allowed;" />
+            <input type="text" class="input-control" id="designer-name-input" value="이태화" readonly style="background:#F1F5F9; color:#334155; cursor:not-allowed;" />
           </div>
           <div class="field-group" style="margin-bottom:0;">
             <label class="field-label" for="designer-phone-input">담당자 연락처</label>
-            <input type="tel" class="input-control" id="designer-phone-input" placeholder="예: 010-1234-5678" value="010-7586-1239" readonly style="background:#F1F5F9; color:#334155; cursor:not-allowed;" />
+            <input type="tel" class="input-control" id="designer-phone-input" value="010-7586-1239" readonly style="background:#F1F5F9; color:#334155; cursor:not-allowed;" />
           </div>
         </div>
       </div>
@@ -310,29 +312,30 @@
     <!-- 하단 안내 및 입력완료 버튼 -->
     <footer class="footer-box">
       <p>입력 내용은 서버에 저장되지 않습니다. 주민등록번호는 입력하지 마세요.</p>
-      <p>입력완료를 누르면 요약 내용을 확인한 뒤 복사해 전달할 수 있습니다.</p>
+      <p>입력완료를 누르면 요약 내용을 확인한 뒤 문자보내기 또는 복사로 전달할 수 있습니다.</p>
       <button type="button" class="btn-submit" id="btnSubmit">입력완료 →</button>
     </footer>
   </div>
 
-  <!-- 요약 내용 확인 및 복사하기 모달 (문자 발송 없이 복사하기 전용) -->
+  <!-- 요약 내용 확인 및 문자보내기 / 복사하기 모달 -->
   <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-title" id="modalTitle">계약 전 알릴의무사항 요약</div>
       <textarea class="summary-textarea" id="summaryText" readonly></textarea>
       <div id="copyOnlyNotice" style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; border-radius:10px; padding:8px 12px; font-size:0.81rem; line-height:1.45; font-weight:600;">
-        ※ <strong>내용 복사하기</strong>를 누른 뒤 카카오톡 또는 문자에 붙여넣어 전달해 주세요.
+        ※ <strong>문자보내기</strong>를 누르면 문자 앱이 열립니다. 마지막에 전송을 눌러주세요. (PC나 내용이 길 경우 <strong>내용 복사하기</strong> 후 카톡/문자에 붙여넣어 주세요.)
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-secondary" id="btnCloseModal">닫기</button>
         <button type="button" class="btn-copy" id="btnCopyText">내용 복사하기</button>
+        <button type="button" class="btn-sms" id="btnSendSms">문자보내기</button>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================
-    // [설정] 담당 설계사 기본 정보 (이형석 / 이종수 / 이태화 / 공용배포용)
+    // [설정] 담당 설계사 기본 정보
     // =========================================================
     const DESIGNER_NAME = "이태화";
     const DESIGNER_PHONE = "010-7586-1239";
@@ -516,7 +519,6 @@
       return state.planType === "simple" ? SIMPLE_VISIBLE : HEALTH_VISIBLE;
     }
 
-    // [진행률 업데이트] 완료 문항 수 및 상단 진행률 바 갱신
     function updateProgressBar() {
       const visible = getVisibleList();
       let doneCount = 0;
@@ -621,7 +623,6 @@
       return { condition: "예: 고혈압, 위염, 허리염좌", treatment: "예: 통원치료, 약물처방, 입원, 수술" };
     }
 
-    // [문항 렌더링] 전체 질문 카드 생성
     function renderQuestions() {
       const container = document.getElementById("questionsContainer");
       container.innerHTML = "";
@@ -1685,7 +1686,6 @@
 
     function formatQ1OptionLabel(opt) { return opt === "6) 투약" ? "투약(약처방)" : opt; }
 
-    // [요약 메시지 생성] 복사하기 버튼용 텍스트 조립
     function buildSummaryMessage() {
       const trimmedAuthor = (state.authorName || "").trim();
       const lines = [];
@@ -1902,7 +1902,7 @@
       return lines.join("\n");
     }
 
-    // [제출 및 복사하기 이벤트]
+    // [제출 및 문자보내기 / 복사하기 이벤트]
     document.getElementById("btnSubmit").addEventListener("click", () => {
       const incomplete = getVisibleList().filter((num) => !isDisplayCompleted(num)).map((num) => `${num}번`);
       if (incomplete.length > 0) alert(`아직 체크 또는 입력이 완료되지 않은 문항이 있습니다: ${incomplete.join(", ")}`);
@@ -1950,13 +1950,19 @@
       }
     });
 
-    // [초기 실행] 문항 생성 및 담당 설계사 기본값 반영
+    document.getElementById("btnSendSms").addEventListener("click", () => {
+      const phone = (state.designerPhone || DESIGNER_PHONE || "").replace(/[^0-9]/g, "");
+      const body = document.getElementById("summaryText").value;
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const sep = isIOS ? "&" : "?";
+      window.location.href = `sms:${phone}${sep}body=${encodeURIComponent(body)}`;
+    });
+
     renderStepDots();
     renderQuestions();
     applyPlanVisibility();
     updateProgressBar();
 
-    // 담당 설계사 입력칸에 고정값 자동 반영
     (function syncDefaultDesigner() {
       const nameEl = document.getElementById("designer-name-input");
       const phoneEl = document.getElementById("designer-phone-input");
