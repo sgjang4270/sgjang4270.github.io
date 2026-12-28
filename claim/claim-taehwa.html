@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이태화 설계사 - 보험금 청구시 고객정보 입력</title>
+  <meta property="og:title" content="이태화 설계사 - 보험금 청구시 고객정보 입력" />
+  <meta property="og:description" content="이태화 설계사 (010-7586-1239) 전 보험사 공통·추가항목 통합 대리청구 및 동의 입력" />
+  <style>
+    :root {
+      --bg-page: #FDFDF6;
+      --card-bg: #FFFFFF;
+      --card-border: #E5E1CE;
+      --banner-start: #0B4A99;
+      --banner-end: #1565C0;
+      --accent-teal: #007A60;
+      --accent-teal-light: #E6F4F0;
+      --info-bg: #EBF5F7;
+      --info-border: #B8DCE3;
+      --danger: #D32F2F;
+      --text-main: #1F2937;
+      --text-sub: #4B5563;
+      --border-light: #D1D5DB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 48px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    html { overflow-x: hidden; }
+    .container { max-width: 780px; margin: 0 auto; padding: 16px 14px 0; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--banner-start), var(--banner-end));
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(11, 74, 153, 0.16);
+    }
+    .hero-title-group { text-align: center; flex: 1; }
+    .hero-sub { font-size: 0.94rem; font-weight: 700; opacity: 0.96; margin-bottom: 4px; }
+    .hero-title { font-size: 1.48rem; font-weight: 900; color: #FFE033; letter-spacing: -0.5px; }
+    .hero-desc { font-size: 0.82rem; margin-top: 7px; opacity: 0.96; line-height: 1.5; }
+    .hero-desc-highlight {
+      color: #7EF9D4; font-weight: 800; background: rgba(0, 0, 0, 0.22);
+      padding: 1px 6px; border-radius: 6px; white-space: nowrap;
+    }
+    .hero-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; flex-shrink: 0;
+    }
+
+    .info-banner {
+      margin-top: 12px; background: var(--info-bg); border: 1.5px solid var(--info-border);
+      border-radius: 14px; padding: 12px 16px; font-size: 0.85rem; line-height: 1.55; color: #1E3A5F;
+    }
+    .info-banner strong { color: #0B4A99; }
+    .info-highlight { color: var(--accent-teal); font-weight: 800; }
+
+    .form-card {
+      background: var(--card-bg); border: 1.5px solid var(--card-border);
+      border-radius: 16px; padding: 18px 18px 20px; margin-top: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card-badge {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--accent-teal);
+      color: #FFFFFF; font-weight: 800; font-size: 0.92rem;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .card-title { font-size: 1.04rem; font-weight: 800; color: var(--text-main); }
+    .card-title-sub { font-size: 0.8rem; font-weight: 700; color: var(--accent-teal); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .field-group { margin-bottom: 12px; }
+    .field-label { display: block; font-size: 0.84rem; font-weight: 700; color: #374151; margin-bottom: 5px; }
+    .req { color: var(--danger); margin-left: 3px; }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-light);
+      border-radius: 10px; font-size: 0.92rem; background: #FFFFFF; color: var(--text-main); font-family: inherit;
+    }
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none; border-color: var(--accent-teal); box-shadow: 0 0 0 3px rgba(0, 122, 96, 0.12);
+    }
+    .textarea-control { min-height: 78px; resize: vertical; }
+
+    .rrn-row { display: flex; align-items: center; gap: 8px; }
+    .rrn-row > .input-control,
+    .rrn-row > .rrn-back-wrap { flex: 1 1 0; min-width: 0; width: auto; }
+    .rrn-dash { font-weight: 800; color: #6B7280; flex-shrink: 0; }
+    .rrn-back-wrap { position: relative; display: flex; align-items: center; }
+    .rrn-back-wrap .input-control { width: 100%; padding-right: 42px; }
+    .btn-eye {
+      position: absolute; right: 8px; background: none; border: none; cursor: pointer;
+      padding: 4px; color: #4B5563; border-radius: 6px;
+    }
+    .rrn-security-note {
+      margin-top: 6px; font-size: 0.79rem; line-height: 1.45; color: var(--accent-teal);
+      font-weight: 700; background: var(--accent-teal-light); border: 1px solid #B6DFD5;
+      border-radius: 8px; padding: 7px 10px;
+    }
+
+    .chip-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+    .chip-group-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+    .chip-label {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 6px; border: 1.5px solid var(--border-light); border-radius: 10px;
+      background: #FAFAFA; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      user-select: none; text-align: center; line-height: 1.25;
+    }
+    .chip-label.active {
+      background: var(--accent-teal-light); border-color: var(--accent-teal);
+      color: var(--accent-teal); font-weight: 700;
+    }
+
+    .toggle-pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .toggle-pill {
+      padding: 8px 13px; border-radius: 10px; border: 1.5px solid var(--border-light);
+      background: #FAFAFA; font-size: 0.84rem; font-weight: 700; cursor: pointer; color: var(--text-main);
+    }
+    .toggle-pill.selected { background: var(--accent-teal); border-color: var(--accent-teal); color: #FFFFFF; }
+
+    .sub-panel-yellow {
+      display: none; margin-top: 10px; padding: 12px;
+      background: #FFFDF2; border: 1px solid #F3E3A8; border-radius: 10px;
+    }
+    .sub-panel-green {
+      margin-top: 10px; padding: 12px;
+      background: #F3FBF9; border: 1px solid #B6DFD5; border-radius: 10px;
+    }
+    .doc-checklist { list-style: none; display: grid; gap: 5px; font-size: 0.84rem; color: #1F2937; }
+    .doc-checklist li { padding-left: 18px; position: relative; }
+    .doc-checklist li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-teal); font-weight: 900; }
+
+    .consent-all-row {
+      display: flex; align-items: center; gap: 8px; padding: 11px 12px;
+      background: #EFF6FF; border: 1.5px solid #BFDBFE; border-radius: 10px;
+      margin-bottom: 10px; cursor: pointer; font-weight: 800; font-size: 0.92rem; color: #1E3A8A;
+    }
+    .consent-item {
+      border: 1px solid #E5E7EB; border-radius: 10px; padding: 10px 12px;
+      margin-bottom: 8px; background: #FAFAFA;
+    }
+    .consent-item-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 0.85rem; font-weight: 800; color: #1F2937;
+    }
+    .consent-item-desc { font-size: 0.78rem; color: #4B5563; margin-top: 4px; line-height: 1.45; }
+    .consent-check-label {
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+      font-size: 0.82rem; font-weight: 700; color: var(--accent-teal); white-space: nowrap;
+    }
+
+    .sign-wrap {
+      border: 1.5px dashed #9CA3AF; border-radius: 10px; background: #FFFFFF;
+      position: relative; overflow: hidden; margin-top: 6px;
+    }
+    #signCanvas { width: 100%; height: 135px; display: block; touch-action: none; cursor: crosshair; }
+    .sign-placeholder {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #9CA3AF; font-size: 0.86rem; font-weight: 600; pointer-events: none;
+    }
+    .sign-actions { display: flex; justify-content: flex-end; margin-top: 6px; }
+    .btn-mini {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid #CBD5E1;
+      background: #F8FAFC; font-size: 0.8rem; font-weight: 700; cursor: pointer; color: #374151;
+    }
+
+    .privacy-consent-box {
+      margin-top: 16px; background: #F0F6FF; border: 1.5px solid #BFDBFE;
+      border-radius: 12px; padding: 14px 16px; text-align: left; font-size: 0.84rem; line-height: 1.55; color: #374151;
+    }
+    .privacy-consent-title { font-size: 0.92rem; font-weight: 800; color: #1D4ED8; margin-bottom: 6px; }
+    .footer-box { margin-top: 20px; text-align: center; font-size: 0.84rem; line-height: 1.55; color: var(--text-sub); }
+    .recipient-line { font-weight: 800; color: var(--banner-start); margin-bottom: 6px; font-size: 0.92rem; }
+    .btn-submit {
+      margin-top: 14px; width: 100%; padding: 15px 20px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, var(--banner-start), var(--accent-teal));
+      color: #FFFFFF; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+    }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 100; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; width: 100%; max-width: 620px; max-height: 88vh;
+      border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-title { font-size: 1.08rem; font-weight: 800; }
+    .summary-textarea {
+      width: 100%; min-height: 280px; padding: 12px; border: 1px solid #CBD5E1;
+      border-radius: 10px; font-size: 0.85rem; line-height: 1.5; font-family: inherit; resize: vertical;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .btn-secondary { padding: 9px 14px; border-radius: 9px; border: 1px solid #CBD5E1; background: #F8FAFC; font-weight: 700; cursor: pointer; }
+    .btn-copy { padding: 9px 14px; border-radius: 9px; border: none; background: #334155; color: #FFFFFF; font-weight: 700; cursor: pointer; }
+    .btn-sms {
+      padding: 9px 16px; border-radius: 9px; border: none; background: var(--accent-teal);
+      color: #FFFFFF; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 12px 12px 0; }
+      .form-card { padding: 15px 14px 16px; border-radius: 14px; }
+      .hero-banner { padding: 15px 12px; gap: 8px; border-radius: 15px; }
+      .hero-icon { width: 38px; height: 38px; font-size: 1.2rem; border-radius: 10px; }
+      .hero-sub { font-size: 0.82rem; }
+      .hero-title { font-size: 1.16rem; }
+      .hero-desc-highlight { font-size: 0.82rem !important; padding: 5px 10px !important; white-space: normal !important; line-height: 1.35; }
+      .info-banner { padding: 11px 13px; font-size: 0.83rem; }
+      .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+      .chip-group, .chip-group-4 { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .chip-label { min-height: 42px; padding: 8px 8px; font-size: 0.83rem; }
+      .toggle-pill-group { gap: 6px; }
+      .toggle-pill { flex: 1 1 0; min-width: 72px; min-height: 42px; text-align: center; display: inline-flex; align-items: center; justify-content: center; }
+      .btn-eye { min-width: 34px; min-height: 34px; display: inline-flex; align-items: center; justify-content: center; }
+      .rrn-row { gap: 6px; }
+      .rrn-security-note { font-size: 0.77rem; }
+      .custom-select-list { max-height: 42vh; }
+      .consent-all-row { padding: 12px; font-size: 0.88rem; line-height: 1.45; }
+      .btn-submit { padding: 14px 16px; font-size: 1rem; }
+      .modal-card { padding: 16px; max-height: 90vh; }
+      .summary-textarea { min-height: 230px; font-size: 0.82rem; }
+      .modal-actions { flex-direction: column; }
+      .modal-actions > * { width: 100%; justify-content: center; text-align: center; min-height: 44px; }
+    }
+
+
+
+    .selected-insurer-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      background: #FFFFFF; border: 1.5px solid var(--accent-teal);
+      color: var(--accent-teal); font-size: 0.82rem; font-weight: 700;
+    }
+    .selected-insurer-chip button {
+      background: none; border: none; color: #D32F2F; font-weight: 900;
+      cursor: pointer; font-size: 0.9rem; line-height: 1; padding: 0 2px;
+    }
+    .selected-insurer-list { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+    .selected-insurer-bar {
+      display: none; margin-top: 8px; padding: 8px 12px;
+      background: var(--accent-teal-light); border: 1px solid #B6DFD5;
+      border-radius: 10px; font-size: 0.84rem; color: var(--accent-teal);
+      font-weight: 700; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .selected-insurer-bar.has-value { display: flex; }
+    .custom-select-wrap { position: relative; width: 100%; }
+    .custom-select-trigger {
+      width: 100%; padding: 10px 32px 10px 12px; border: 1.5px solid var(--border-light);
+      border-radius: 10px; font-size: 0.92rem; background: #FFFFFF; color: var(--text-main);
+      font-family: inherit; text-align: left; cursor: pointer; position: relative;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .custom-select-trigger::after {
+      content: "▾"; position: absolute; right: 12px; color: #6B7280; font-size: 0.9rem;
+    }
+    .custom-select-trigger:focus {
+      outline: none; border-color: var(--accent-teal); box-shadow: 0 0 0 3px rgba(0, 122, 96, 0.12);
+    }
+    .custom-select-list {
+      display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+      max-height: 220px; overflow-y: auto; background: #FFFFFF;
+      border: 1.5px solid var(--accent-teal); border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); z-index: 60; list-style: none; padding: 4px 0;
+    }
+    .custom-select-wrap.open .custom-select-list { display: block; }
+    .custom-select-option {
+      padding: 9px 12px; font-size: 0.9rem; color: var(--text-main); cursor: pointer;
+    }
+    .custom-select-option:hover,
+    .custom-select-option.is-active {
+      background: var(--accent-teal-light); color: var(--accent-teal); font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero-banner">
+      <div class="hero-icon" aria-hidden="true">🧾</div>
+      <div class="hero-title-group">
+        <div class="hero-sub">더블유에셋 이태화 설계사와 함께하는</div>
+        <h1 class="hero-title">보험금 청구시 고객정보 입력</h1>
+        <div class="hero-desc">
+          <span class="hero-desc-highlight" style="font-size:0.9rem; padding:4px 12px; background:rgba(0,0,0,0.28); color:#7EF9D4; display:inline-block; border:1px solid rgba(126,249,212,0.5);">📸 서류 사진은 문자/카톡으로 따로 보내주세요.</span>
+        </div>
+      </div>
+      <div class="hero-icon" aria-hidden="true">🤝</div>
+    </header>
+
+    <div class="info-banner">
+      <strong>안내:</strong> 서버 미저장 · <strong>[입력완료]</strong> 후 문자/복사 전송<br />
+      <span style="display:inline-block; margin-top:4px; color:#B45309; font-weight:800;">💡 실비청구는 실손24에서 간편청구 가능 · 청구 전 담당 설계사에게 먼저 연락해 주세요.</span>
+    </div>
+
+    <main>
+      <!-- 1. 청구 보험사 및 서류 안내 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">1</span>
+          <h2 class="card-title">청구 보험사 선택</h2>
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="nonLifeSelect">손해보험사 선택</label>
+            <select class="select-control" id="nonLifeSelect">
+              <option value="">보험사를 선택</option>
+              <option value="현대해상">현대해상</option>
+              <option value="삼성화재">삼성화재</option>
+              <option value="DB손해보험">DB손해보험</option>
+              <option value="KB손해보험">KB손해보험</option>
+              <option value="메리츠화재">메리츠화재</option>
+              <option value="NH농협손보">NH농협손보</option>
+              <option value="흥국화재">흥국화재</option>
+              <option value="롯데손해보험">롯데손해보험</option>
+              <option value="AIG손해보험">AIG손해보험</option>
+              <option value="라이나손보">라이나손보</option>
+              <option value="하나손해보험">하나손해보험</option>
+              <option value="신한EZ손해보험">신한EZ손해보험</option>
+            </select>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="lifeSelect">생명보험사 선택</label>
+            <select class="select-control" id="lifeSelect">
+              <option value="">보험사를 선택</option>
+              <option value="삼성생명">삼성생명</option>
+              <option value="라이나생명">라이나생명</option>
+              <option value="교보생명">교보생명</option>
+              <option value="흥국생명">흥국생명</option>
+              <option value="동양생명">동양생명</option>
+              <option value="NH농협생명">NH농협생명</option>
+              <option value="KDB생명">KDB생명</option>
+              <option value="미래에셋생명">미래에셋생명</option>
+              <option value="DB생명">DB생명</option>
+              <option value="하나생명">하나생명</option>
+              <option value="ABL생명">ABL생명</option>
+              <option value="iM라이프생명">iM라이프생명</option>
+              <option value="CHUBB">CHUBB</option>
+              <option value="신한라이프">신한라이프</option>
+              <option value="푸본현대생명">푸본현대생명</option>
+              <option value="MetLife">MetLife</option>
+            </select>
+          </div>
+        </div>
+        <div class="selected-insurer-bar" id="selectedInsurerBar" aria-live="polite">
+          <div style="width:100%; font-size:0.8rem;">선택된 보험사 (여러 곳 선택 가능 · × 눌러 삭제):</div>
+          <div class="selected-insurer-list" id="selectedInsurerList"></div>
+        </div>
+
+        <div class="sub-panel-green" style="background:#FFFDF2; border-color:#F3C669;">
+          <div style="font-size:0.86rem; font-weight:800; color:#B45309; margin-bottom:6px;">
+            ⭐ 실손(실비) 청구 필수 기본 서류 (문자·카톡 별도 첨부)
+          </div>
+          <ul class="doc-checklist">
+            <li><strong>진료비 계산서·영수증</strong> (병원·약국) — <span style="color:#D32F2F; font-weight:800;">필수</span></li>
+            <li><strong>진료비 세부내역서</strong> (비급여 항목 확인용) — <span style="color:#D32F2F; font-weight:800;">필수</span></li>
+            <li>진단명(질병분류코드) 포함 서류 (입퇴원확인서·진단서·소견서·처방전 등)</li>
+            <li>대리인 청구 공통: 청구서(계좌 포함)·동의서·신분증/위임 관련 안내</li>
+          </ul>
+          <div style="font-size:0.78rem; color:#6B7280; margin-top:6px;">
+            ※ 아래 <strong>[3. 청구담보]</strong>를 선택하시면 해당 담보별 추가 필요 서류가 자동으로 표시됩니다.
+          </div>
+        </div>
+
+
+      </section>
+
+      <!-- 2. 인적사항 및 보상 안내 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">2</span>
+          <h2 class="card-title">인적사항 및 보상 안내 <span class="card-title-sub">(보험사 공통 통합)</span></h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="insuredName">피보험자(보장 대상자) 성명<span class="req">*</span></label>
+            <input type="text" class="input-control" id="insuredName" placeholder="예: 홍길동" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="insuredPhone">피보험자 연락처<span class="req">*</span></label>
+            <input type="tel" class="input-control" id="insuredPhone" placeholder="예: 010-1234-5678" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="rrnFront">피보험자 주민등록번호 (선택·뒷자리 숨김)</label>
+          <div class="rrn-row">
+            <input type="text" class="input-control" id="rrnFront" placeholder="앞 6자리" maxlength="6" inputmode="numeric" />
+            <span class="rrn-dash">-</span>
+            <div class="rrn-back-wrap">
+              <input type="password" class="input-control" id="rrnBack" placeholder="뒤 7자리" maxlength="7" inputmode="numeric" />
+              <button type="button" class="btn-eye" id="btnToggleRrn" aria-label="주민등록번호 뒷자리 보기/숨기기">👁</button>
+            </div>
+          </div>
+          <div class="rrn-security-note">※ 민감정보로 서버에 저장되지 않으며, 작성자 기기에서 문자 전송 시에만 사용됩니다.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="insuredJob">직장 / 직무</label>
+            <input type="text" class="input-control" id="insuredJob" placeholder="예: 자영업 / 사무직" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="contractorName">계약자(원칙적 청구권자) 성명 · 다를 때만</label>
+            <input type="text" class="input-control" id="contractorName" placeholder="동일하면 비워두세요" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="contractorRrnFront">계약자 주민등록번호 (다를 때·선택)</label>
+          <div class="rrn-row">
+            <input type="text" class="input-control" id="contractorRrnFront" placeholder="앞 6자리" maxlength="6" inputmode="numeric" />
+            <span class="rrn-dash">-</span>
+            <div class="rrn-back-wrap">
+              <input type="password" class="input-control" id="contractorRrnBack" placeholder="뒤 7자리" maxlength="7" inputmode="numeric" />
+              <button type="button" class="btn-eye" id="btnToggleContractorRrn" aria-label="계약자 주민등록번호 뒷자리 보기/숨기기">👁</button>
+            </div>
+          </div>
+          <div class="rrn-security-note">※ 민감정보로 서버에 저장되지 않으며, 작성자 기기에서 문자 전송 시에만 사용됩니다.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label">의료급여 수급권자</label>
+            <div class="toggle-pill-group">
+              <button type="button" class="toggle-pill medaid-pill" data-val="예">예</button>
+              <button type="button" class="toggle-pill medaid-pill" data-val="아니오">아니오</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">단체보험 가입여부</label>
+            <div class="toggle-pill-group">
+              <button type="button" class="toggle-pill groupins-pill" data-val="예">예</button>
+              <button type="button" class="toggle-pill groupins-pill" data-val="아니오">아니오</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label">보상 안내대상</label>
+            <div class="toggle-pill-group">
+              <button type="button" class="toggle-pill target-pill" data-val="피보험자">피보험자</button>
+              <button type="button" class="toggle-pill target-pill" data-val="계약자">계약자</button>
+              <button type="button" class="toggle-pill target-pill" data-val="기타">기타</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">플래너 문자안내</label>
+            <div class="toggle-pill-group">
+              <button type="button" class="toggle-pill planner-pill" data-val="예">예</button>
+              <button type="button" class="toggle-pill planner-pill" data-val="아니오">아니오</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">보상 처리 안내방법 (복수 선택)</label>
+          <div class="chip-group" id="notifyChips">
+            <label class="chip-label"><input type="checkbox" value="문자(카톡)" /><span>문자(카톡)</span></label>
+            <label class="chip-label"><input type="checkbox" value="전화" /><span>전화</span></label>
+            <label class="chip-label"><input type="checkbox" value="거부" /><span>거부</span></label>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="noticeContact">안내대상 성명/연락처 (다를 때)</label>
+          <input type="text" class="input-control" id="noticeContact" placeholder="예: 홍길동 / 010-0000-0000" />
+        </div>
+      </section>
+
+      <!-- 3. 청구사항 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">3</span>
+          <h2 class="card-title">청구사항 · 타보험</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="accidentDate">발병일시 / 사고일시<span class="req">*</span></label>
+            <input type="text" class="input-control" id="accidentDate" placeholder="예: 2026-12-27" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">접수구분</label>
+            <div class="toggle-pill-group">
+              <button type="button" class="toggle-pill claimtype-pill" data-val="신규접수">신규접수</button>
+              <button type="button" class="toggle-pill claimtype-pill" data-val="동일사고 추가접수">추가접수</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label">사고유형</label>
+            <div class="toggle-pill-group">
+              <button type="button" class="toggle-pill acctype-pill" data-val="질병">질병</button>
+              <button type="button" class="toggle-pill acctype-pill" data-val="상해">상해</button>
+              <button type="button" class="toggle-pill acctype-pill" data-val="교통사고">교통사고</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">치료형태</label>
+            <div class="toggle-pill-group">
+              <button type="button" class="toggle-pill caretype-pill" data-val="통원">통원</button>
+              <button type="button" class="toggle-pill caretype-pill" data-val="입원">입원</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="trafficPanel" class="sub-panel-yellow">
+          <div style="font-size:0.84rem; font-weight:800; color:#92400E; margin-bottom:8px;">교통사고 상세 확인</div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="carNumber">본인 차량번호</label>
+              <input type="text" class="input-control" id="carNumber" placeholder="예: 12가3456" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="seatPos">본인 탑승위치</label>
+              <input type="text" class="input-control" id="seatPos" placeholder="운전석/조수석/뒷좌석/보행중" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label">이륜차 탑승여부</label>
+              <div class="toggle-pill-group">
+                <button type="button" class="toggle-pill bike-pill" data-val="예">예</button>
+                <button type="button" class="toggle-pill bike-pill" data-val="아니오">아니오</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="autoInsMemo">자보 처리여부·담당자·연락처</label>
+              <input type="text" class="input-control" id="autoInsMemo" placeholder="예: 삼성화재 / 김담당 / 010-..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="hospitalName">병원명</label>
+            <input type="text" class="input-control" id="hospitalName" placeholder="예: OO병원" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="departmentName">진료과</label>
+            <input type="text" class="input-control" id="departmentName" placeholder="예: 정형외과" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="diagnosisName">진단명<span class="req">*</span></label>
+            <input type="text" class="input-control" id="diagnosisName" placeholder="예: 요추 염좌, 급성 위염" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="accidentPlace">사고장소 (상해·교통사고 시)</label>
+            <input type="text" class="input-control" id="accidentPlace" placeholder="예: 자택 계단, OO사거리 (정확한 주소 모를 경우 위치·교차로명 가능)" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="accidentDetail">치료경위 / 사고경위<span class="req">*</span></label>
+          <textarea class="textarea-control" id="accidentDetail" placeholder="내원 경위, 치료 내용 또는 사고 경위를 간략히 기재"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">청구담보 (복수 선택 · 선택 시 필요서류 자동 안내)</label>
+          <div class="chip-group" id="coverageChips">
+            <label class="chip-label"><input type="checkbox" value="실손의료비" /><span>실손의료비</span></label>
+            <label class="chip-label"><input type="checkbox" value="통원비" /><span>통원비</span></label>
+            <label class="chip-label"><input type="checkbox" value="입원일당" /><span>입원일당</span></label>
+            <label class="chip-label"><input type="checkbox" value="진단비" /><span>진단비</span></label>
+            <label class="chip-label"><input type="checkbox" value="수술비" /><span>수술비</span></label>
+            <label class="chip-label"><input type="checkbox" value="골절/깁스" /><span>골절/깁스</span></label>
+            <label class="chip-label"><input type="checkbox" value="후유장해" /><span>후유장해</span></label>
+            <label class="chip-label"><input type="checkbox" value="간병인일당" /><span>간병인일당</span></label>
+            <label class="chip-label"><input type="checkbox" value="치아/보철" /><span>치아/보철</span></label>
+            <label class="chip-label"><input type="checkbox" value="사망" /><span>사망</span></label>
+            <label class="chip-label"><input type="checkbox" value="기타" /><span>기타</span></label>
+          </div>
+          <div id="dynamicDocBox" class="sub-panel-green" style="display:none; margin-top:10px;">
+            <div style="font-size:0.84rem; font-weight:800; color:var(--accent-teal); margin-bottom:6px;">
+              📋 선택한 담보별 준비 서류 (문자·카톡 별도 첨부)
+            </div>
+            <ul class="doc-checklist" id="dynamicDocList"></ul>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px; gap:8px;">
+            <label class="field-label" style="margin-bottom:0;">타보험 가입사항 (선택 · 실손 비례보상 확인용)</label>
+            <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.82rem; font-weight:700; color:var(--accent-teal); cursor:pointer; white-space:nowrap;">
+              <input type="checkbox" id="otherInsUnknown" />
+              <span>모름/기억안남</span>
+            </label>
+          </div>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="field-group" style="margin-bottom:0;">
+              <select class="select-control" id="otherNonLifeSelect">
+                <option value="">손해보험사를 선택</option>
+                <option value="현대해상">현대해상</option>
+                <option value="삼성화재">삼성화재</option>
+                <option value="DB손해보험">DB손해보험</option>
+                <option value="KB손해보험">KB손해보험</option>
+                <option value="메리츠화재">메리츠화재</option>
+                <option value="NH농협손보">NH농협손보</option>
+                <option value="흥국화재">흥국화재</option>
+                <option value="롯데손해보험">롯데손해보험</option>
+                <option value="AIG손해보험">AIG손해보험</option>
+                <option value="라이나손보">라이나손보</option>
+                <option value="하나손해보험">하나손해보험</option>
+                <option value="신한EZ손해보험">신한EZ손해보험</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <select class="select-control" id="otherLifeSelect">
+                <option value="">생명보험사를 선택</option>
+                <option value="삼성생명">삼성생명</option>
+                <option value="라이나생명">라이나생명</option>
+                <option value="교보생명">교보생명</option>
+                <option value="흥국생명">흥국생명</option>
+                <option value="동양생명">동양생명</option>
+                <option value="NH농협생명">NH농협생명</option>
+                <option value="KDB생명">KDB생명</option>
+                <option value="미래에셋생명">미래에셋생명</option>
+                <option value="DB생명">DB생명</option>
+                <option value="하나생명">하나생명</option>
+                <option value="ABL생명">ABL생명</option>
+                <option value="iM라이프생명">iM라이프생명</option>
+                <option value="CHUBB">CHUBB</option>
+                <option value="신한라이프">신한라이프</option>
+                <option value="푸본현대생명">푸본현대생명</option>
+                <option value="MetLife">MetLife</option>
+              </select>
+            </div>
+          </div>
+          <div class="selected-insurer-bar" id="selectedOtherInsurerBar" aria-live="polite">
+            <div style="width:100%; font-size:0.8rem;">선택된 타보험사 (여러 곳 선택 가능 · × 눌러 삭제):</div>
+            <div class="selected-insurer-list" id="selectedOtherInsurerList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 수령계좌 -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-badge">4</span>
+          <h2 class="card-title">보험금 수령계좌</h2>
+        </div>
+
+        <div class="field-group">
+          <label class="consent-check-label">
+            <input type="checkbox" id="autoTransferReq" />
+            <span>자동이체 계좌 요청 (수익자와 예금주 동일 시)</span>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="bankName">금융기관명<span class="req">*</span></label>
+            <input type="text" class="input-control" id="bankName" placeholder="예: 농협, 국민은행" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="accountOwner">예금주<span class="req">*</span></label>
+            <input type="text" class="input-control" id="accountOwner" placeholder="예: 홍길동" />
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="accountNumber">계좌번호<span class="req">*</span></label>
+          <input type="text" class="input-control" id="accountNumber" placeholder="숫자 또는 - 포함 입력" />
+        </div>
+      </section>
+
+      <!-- 5. 필수 동의 -->
+      <section class="form-card">
+        <div class="card-header" style="justify-content:space-between;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="card-badge">5</span>
+            <h2 class="card-title">필수 동의</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <label for="writerName" style="font-size:0.84rem; font-weight:700; color:#374151; white-space:nowrap;">작성자(동의자) 성명<span class="req">*</span></label>
+            <input type="text" class="input-control" id="writerName" placeholder="예: 홍길동" style="width:130px; padding:7px 10px; font-size:0.88rem;" />
+          </div>
+        </div>
+
+        <label class="consent-all-row" for="agreeAll" style="margin-bottom:0; cursor:pointer; align-items:flex-start;">
+          <input type="checkbox" id="agreeAll" style="margin-top:3px; width:18px; height:18px; flex-shrink:0;" />
+          <span>개인정보 수집·이용, 조회, 제공 동의 및 민감정보·고유식별정보 동의에 동의합니다.<span class="req">*</span></span>
+        </label>
+      </section>
+    </main>
+
+    <footer class="footer-box">
+      <div class="recipient-line">문자 수신인 · 이태화 설계사 · 010-7586-1239</div>
+      <div class="privacy-consent-box">
+        <div class="privacy-consent-title">🔒 개인정보 보호 및 접수 안내</div>
+        <div>
+          입력하신 정보는 <strong>서버에 저장되지 않습니다.</strong> 원수사 전산·대리청구 기준에 따라 공식 전자동의 또는 별지 동의서·위임장이 추가로 요구될 수 있습니다.
+        </div>
+      </div>
+      <button type="button" class="btn-submit" id="btnSubmit">입력완료 →</button>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-title">통합 대리청구 입력 요약</div>
+      <textarea class="summary-textarea" id="summaryText" readonly></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnCloseModal">닫기</button>
+        <button type="button" class="btn-copy" id="btnCopyText">내용 복사하기</button>
+        <a class="btn-sms" id="btnSendSms" href="#">문자 앱으로 전송하기</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DESIGNER_PHONE = "010-7586-1239";
+
+
+    let state = { medAid: "", groupIns: "", target: "", plannerSms: "", claimType: "", accType: "", careType: "", bike: "", hasSigned: false, selectedNonLife: [], selectedLife: [], selectedOtherNonLife: [], selectedOtherLife: [] };
+
+    document.querySelectorAll(".chip-label input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", () => cb.closest(".chip-label").classList.toggle("active", cb.checked));
+    });
+
+    const docMap = {
+      "실손의료비": "실비 필수: 진료비계산서·영수증 + 진료비 세부내역서 (+ 진단명/질병코드 포함 서류, 약제비영수증·처방전)",
+      "통원비": "통원비: 진료비계산서·영수증 + 세부내역서 (+ 처방전·약제비영수증)",
+      "입원일당": "입원일당: 진단명(질병분류코드)·입원기간 포함 서류 (입퇴원확인서, 진단서 등)",
+      "진단비": "진단비: 진단서 + 검사결과지 (암: 조직검사결과지 / 뇌: CT·MRI 판독지 / 심장: 심전도·초음파·혈액검사 등)",
+      "수술비": "수술비: 진단명(질병분류코드)·수술명·수술일자 포함 서류 (수술확인서, 수술기록지, 진단서 등)",
+      "골절/깁스": "골절/깁스: 진단명·골절부위 포함 진단서 또는 소견서, 깁스·부목 확인 서류",
+      "후유장해": "후유장해: 후유장해진단서 (발급 전 보험사 콜센터·담당자 사전 문의 권장)",
+      "간병인일당": "간병인일당: 입퇴원확인서 + 간병인 사용확인서·영수증(사업자등록증 등)",
+      "치아/보철": "치아/보철: 치과치료확인서(치식·진단명·치료일자 기재), 진료비세부내역서",
+      "사망": "사망: 사망진단서(사체검안서) 원본 또는 사본(원본대조필), 상속관계 확인서류(미지정 시)",
+      "기타": "기타: 특약별 증빙 서류 (담당자 확인 후 추가 안내)"
+    };
+
+    function updateDynamicDocs() {
+      const selected = Array.from(document.querySelectorAll("#coverageChips input:checked")).map((c) => c.value);
+      const box = document.getElementById("dynamicDocBox");
+      const list = document.getElementById("dynamicDocList");
+      if (!selected.length) {
+        box.style.display = "none";
+        list.innerHTML = "";
+        return;
+      }
+      box.style.display = "block";
+      list.innerHTML = selected.map((k) => `<li>${docMap[k] || k}</li>`).join("");
+    }
+    document.querySelectorAll("#coverageChips input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", updateDynamicDocs);
+    });
+
+
+    function bindPill(sel, key) {
+      document.querySelectorAll(sel).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(sel).forEach((b) => b.classList.toggle("selected", b === btn));
+          state[key] = btn.dataset.val;
+          if (key === "accType") {
+            document.getElementById("trafficPanel").style.display = btn.dataset.val === "교통사고" ? "block" : "none";
+          }
+        });
+      });
+    }
+    bindPill(".medaid-pill", "medAid");
+    bindPill(".groupins-pill", "groupIns");
+    bindPill(".target-pill", "target");
+    bindPill(".planner-pill", "plannerSms");
+    bindPill(".claimtype-pill", "claimType");
+    bindPill(".caretype-pill", "careType");
+    bindPill(".bike-pill", "bike");
+    document.querySelectorAll(".acctype-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".acctype-pill").forEach((b) => b.classList.toggle("selected", b === btn));
+        state.accType = btn.dataset.val;
+        document.getElementById("trafficPanel").style.display = btn.dataset.val === "교통사고" ? "block" : "none";
+      });
+    });
+
+    const rrnFront = document.getElementById("rrnFront");
+    const rrnBack = document.getElementById("rrnBack");
+    [rrnFront, rrnBack, document.getElementById("contractorRrnFront"), document.getElementById("contractorRrnBack")].forEach((el) => {
+      el.addEventListener("input", (e) => { e.target.value = e.target.value.replace(/[^0-9]/g, ""); });
+    });
+    document.getElementById("btnToggleRrn").addEventListener("click", () => {
+      rrnBack.type = rrnBack.type === "password" ? "text" : "password";
+    });
+    const contractorRrnBack = document.getElementById("contractorRrnBack");
+    document.getElementById("btnToggleContractorRrn").addEventListener("click", () => {
+      contractorRrnBack.type = contractorRrnBack.type === "password" ? "text" : "password";
+    });
+
+    const agreeAll = document.getElementById("agreeAll");
+
+
+
+    const checkedVals = (sel) => Array.from(document.querySelectorAll(sel)).map((c) => c.value);
+
+    document.getElementById("btnSubmit").addEventListener("click", () => {
+      const insurers = [];
+      if (state.selectedNonLife.length) insurers.push(`손보: ${state.selectedNonLife.join(", ")}`);
+      if (state.selectedLife.length) insurers.push(`생보: ${state.selectedLife.join(", ")}`);
+      const name = document.getElementById("insuredName").value.trim();
+      const phone = document.getElementById("insuredPhone").value.trim();
+      const accDate = document.getElementById("accidentDate").value.trim();
+      const diagnosis = document.getElementById("diagnosisName").value.trim();
+      const place = document.getElementById("accidentPlace").value.trim();
+      const detail = document.getElementById("accidentDetail").value.trim();
+      const bank = document.getElementById("bankName").value.trim();
+      const owner = document.getElementById("accountOwner").value.trim();
+      const acct = document.getElementById("accountNumber").value.trim();
+
+      const missing = [];
+      if (!insurers.length) missing.push("청구 보험사");
+      if (!name) missing.push("피보험자 성명");
+      if (!phone) missing.push("연락처");
+      if (!accDate) missing.push("발병/사고일");
+      if (!diagnosis) missing.push("진단명");
+      if (!detail) missing.push("치료경위");
+      if (!bank || !owner || !acct) missing.push("수령계좌");
+      if (missing.length) return alert(`필수 항목을 확인해 주세요: ${missing.join(", ")}`);
+      const writerName = document.getElementById("writerName").value.trim();
+      if (!writerName) return alert("5번 필수 동의의 작성자(동의자) 성명을 입력해 주세요.");
+      if (!agreeAll.checked) return alert("필수 동의 항목에 체크(✓)해 주세요.");
+
+      const cRrn = (document.getElementById("contractorRrnFront").value.trim() || document.getElementById("contractorRrnBack").value.trim())
+        ? `${document.getElementById("contractorRrnFront").value.trim()}-${document.getElementById("contractorRrnBack").value.trim()}` : "미입력";
+      const lines = [
+        `[${name} 고객님] 보험금 청구 고객정보 입력`,
+        `■보험사 : ${insurers.join(", ")}`,
+        `■피보험자(보장대상) : ${name} (${phone})`,
+        `■주민번호 : ${(rrnFront.value.trim() || rrnBack.value.trim()) ? `${rrnFront.value.trim()}-${rrnBack.value.trim()}` : "미입력"}`,
+        `■직장/직무 : ${document.getElementById("insuredJob").value.trim() || "미입력"}`,
+        `■계약자(청구권자) : ${document.getElementById("contractorName").value.trim() || "동일"} (주민번호: ${cRrn})`,
+        `■의료급여/단체 : ${state.medAid || "미선택"} / ${state.groupIns || "미선택"}`,
+        `■안내대상/방법/플래너문자 : ${state.target || "미선택"} / ${checkedVals("#notifyChips input:checked").join(",") || "미선택"} / ${state.plannerSms || "미선택"}`,
+        `■안내연락 : ${document.getElementById("noticeContact").value.trim() || "-"}`,
+        `■발병/사고일 : ${accDate} (${state.claimType || "-"} / ${state.accType || "-"} / ${state.careType || "-"})`,
+        `■병원명 : ${document.getElementById("hospitalName").value.trim() || "미입력"} / 진료과 : ${document.getElementById("departmentName").value.trim() || "미입력"}`,
+        `■진단명 : ${diagnosis}`,
+        `■사고장소 : ${place || "-"}`,
+        `■치료경위 : ${detail}`
+      ];
+      if (state.accType === "교통사고") {
+        lines.push(`■교통사고 : 차량 ${document.getElementById("carNumber").value.trim() || "-"} / 위치 ${document.getElementById("seatPos").value.trim() || "-"} / 이륜차 ${state.bike || "-"} / 자보 ${document.getElementById("autoInsMemo").value.trim() || "-"}`);
+      }
+      lines.push(
+        `■청구담보 : ${checkedVals("#coverageChips input:checked").join(", ") || "미선택"}`,
+        `■타보험 : ${document.getElementById("otherInsUnknown").checked ? "모름/기억안남" : ([
+          state.selectedOtherNonLife.length ? `손보: ${state.selectedOtherNonLife.join(", ")}` : "",
+          state.selectedOtherLife.length ? `생보: ${state.selectedOtherLife.join(", ")}` : ""
+        ].filter(Boolean).join(", ") || "없음/미선택")}`,
+        `■수령계좌 : ${bank} / ${acct} / ${owner} (자동이체요청: ${document.getElementById("autoTransferReq").checked ? "예" : "아니오"})`,
+        `■필수동의 : 개인정보 수집·이용, 조회, 제공 및 민감·고유식별정보 동의 완료 (동의자: ${writerName})`,
+        (checkedVals("#coverageChips input:checked").includes("실손의료비")
+          ? `※ 실비 필수: 진료비영수증 + 세부내역서 사진은 꼭 별도 첨부해 주세요.`
+          : `※ 진단서·영수증·세부내역서 사진은 별도 첨부해 주세요.`)
+      );
+
+      const summary = lines.join("\n");
+      document.getElementById("summaryText").value = summary;
+      const digits = DESIGNER_PHONE.replace(/[^0-9]/g, "");
+      const sep = (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream) ? "&" : "?";
+      document.getElementById("btnSendSms").href = `sms:${digits}${sep}body=${encodeURIComponent(summary)}`;
+      document.getElementById("summaryModal").classList.add("open");
+    });
+
+    document.getElementById("btnCloseModal").addEventListener("click", () => document.getElementById("summaryModal").classList.remove("open"));
+    document.getElementById("btnCopyText").addEventListener("click", async () => {
+      const ta = document.getElementById("summaryText");
+      try { await navigator.clipboard.writeText(ta.value); alert("복사되었습니다."); }
+      catch { ta.select(); document.execCommand("copy"); alert("복사되었습니다."); }
+    });
+
+    // 1번 보험사 드롭다운: 열 때마다 스크롤·커서를 항상 맨 위로 이동
+    function initTopCursorDropdown(selectId) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      sel.style.display = "none";
+
+      const wrap = document.createElement("div");
+      wrap.className = "custom-select-wrap";
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "custom-select-trigger";
+      trigger.textContent = sel.options[sel.selectedIndex]?.text || "보험사를 선택";
+
+      const list = document.createElement("ul");
+      list.className = "custom-select-list";
+      list.setAttribute("role", "listbox");
+
+      Array.from(sel.options).forEach((opt, idx) => {
+        const li = document.createElement("li");
+        li.className = "custom-select-option";
+        li.textContent = opt.text;
+        li.dataset.value = opt.value;
+        li.dataset.index = idx;
+        li.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const val = opt.value;
+          if (val) {
+            if (selectId === "nonLifeSelect") {
+              if (!state.selectedNonLife.includes(val)) state.selectedNonLife.push(val);
+              updateSelectedInsurerBar();
+            } else if (selectId === "lifeSelect") {
+              if (!state.selectedLife.includes(val)) state.selectedLife.push(val);
+              updateSelectedInsurerBar();
+            } else if (selectId === "otherNonLifeSelect") {
+              if (!state.selectedOtherNonLife.includes(val)) state.selectedOtherNonLife.push(val);
+              document.getElementById("otherInsUnknown").checked = false;
+              updateSelectedOtherInsurerBar();
+            } else if (selectId === "otherLifeSelect") {
+              if (!state.selectedOtherLife.includes(val)) state.selectedOtherLife.push(val);
+              document.getElementById("otherInsUnknown").checked = false;
+              updateSelectedOtherInsurerBar();
+            }
+          }
+          // 드롭다운은 항상 맨 위 기본 문구로 유지하여 다음 보험사도 바로 추가 선택 가능
+          sel.value = "";
+          trigger.textContent = sel.options[0]?.text || "보험사를 선택";
+          wrap.classList.remove("open");
+        });
+        li.addEventListener("mouseenter", () => {
+          list.querySelectorAll(".custom-select-option").forEach((el) => el.classList.remove("is-active"));
+          li.classList.add("is-active");
+        });
+        list.appendChild(li);
+      });
+
+      function openMenu() {
+        document.querySelectorAll(".custom-select-wrap.open").forEach((w) => {
+          if (w !== wrap) w.classList.remove("open");
+        });
+        wrap.classList.add("open");
+        list.scrollTop = 0;
+        const items = list.querySelectorAll(".custom-select-option");
+        items.forEach((el) => el.classList.remove("is-active"));
+        if (items.length > 0) {
+          items[0].classList.add("is-active");
+        }
+      }
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (wrap.classList.contains("open")) {
+          wrap.classList.remove("open");
+        } else {
+          openMenu();
+        }
+      });
+
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+          if (!wrap.classList.contains("open")) {
+            e.preventDefault();
+            openMenu();
+          }
+        } else if (e.key === "Escape") {
+          wrap.classList.remove("open");
+        }
+      });
+
+      sel.parentNode.insertBefore(wrap, sel.nextSibling);
+      wrap.appendChild(trigger);
+      wrap.appendChild(list);
+    }
+
+    initTopCursorDropdown("nonLifeSelect");
+    initTopCursorDropdown("lifeSelect");
+    initTopCursorDropdown("otherNonLifeSelect");
+    initTopCursorDropdown("otherLifeSelect");
+
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".custom-select-wrap.open").forEach((w) => w.classList.remove("open"));
+    });
+
+    function updateSelectedInsurerBar() {
+      const bar = document.getElementById("selectedInsurerBar");
+      const list = document.getElementById("selectedInsurerList");
+      list.innerHTML = "";
+      const items = [
+        ...state.selectedNonLife.map((name) => ({ type: "nonLife", label: `[손보] ${name}`, name })),
+        ...state.selectedLife.map((name) => ({ type: "life", label: `[생보] ${name}`, name }))
+      ];
+      if (!items.length) {
+        bar.classList.remove("has-value");
+        return;
+      }
+      bar.classList.add("has-value");
+      items.forEach((item) => {
+        const chip = document.createElement("span");
+        chip.className = "selected-insurer-chip";
+        chip.textContent = item.label;
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.setAttribute("aria-label", `${item.name} 삭제`);
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", () => {
+          if (item.type === "nonLife") {
+            state.selectedNonLife = state.selectedNonLife.filter((x) => x !== item.name);
+          } else {
+            state.selectedLife = state.selectedLife.filter((x) => x !== item.name);
+          }
+          updateSelectedInsurerBar();
+        });
+        chip.appendChild(delBtn);
+        list.appendChild(chip);
+      });
+    }
+    function updateSelectedOtherInsurerBar() {
+      const bar = document.getElementById("selectedOtherInsurerBar");
+      const list = document.getElementById("selectedOtherInsurerList");
+      list.innerHTML = "";
+      const items = [
+        ...state.selectedOtherNonLife.map((name) => ({ type: "nonLife", label: `[손보] ${name}`, name })),
+        ...state.selectedOtherLife.map((name) => ({ type: "life", label: `[생보] ${name}`, name }))
+      ];
+      if (!items.length) {
+        bar.classList.remove("has-value");
+        return;
+      }
+      bar.classList.add("has-value");
+      items.forEach((item) => {
+        const chip = document.createElement("span");
+        chip.className = "selected-insurer-chip";
+        chip.textContent = item.label;
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.setAttribute("aria-label", `${item.name} 삭제`);
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", () => {
+          if (item.type === "nonLife") {
+            state.selectedOtherNonLife = state.selectedOtherNonLife.filter((x) => x !== item.name);
+          } else {
+            state.selectedOtherLife = state.selectedOtherLife.filter((x) => x !== item.name);
+          }
+          updateSelectedOtherInsurerBar();
+        });
+        chip.appendChild(delBtn);
+        list.appendChild(chip);
+      });
+    }
+
+    const otherInsUnknownCb = document.getElementById("otherInsUnknown");
+    if (otherInsUnknownCb) {
+      otherInsUnknownCb.addEventListener("change", () => {
+        if (otherInsUnknownCb.checked) {
+          state.selectedOtherNonLife = [];
+          state.selectedOtherLife = [];
+          updateSelectedOtherInsurerBar();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
